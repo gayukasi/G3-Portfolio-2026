@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk);
+  --font-heading: var(--font-space-grotesk);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Elegant italic serif accent used inside headings */
+.serif-accent {
+  font-family: var(--font-instrument-serif), serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* ── Thin scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.24); }
+
+/* Horizontal scroll strips hide scrollbar for a cleaner carousel feel */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Dotted grid background (case-study hero) ── */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+.dot-grid-light {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+
+/* ── Case-study theming (light / dark sections + accent) ──
+   Defaults are dark; .sect-light flips colours for light sections.
+   .accent-purple sets the Canva brand accent for the whole page. */
+:root {
+  --accent: #34d399;
+  --cs-fg: #ffffff;
+  --cs-soft: rgba(255, 255, 255, 0.74);
+  --cs-muted: rgba(255, 255, 255, 0.6);
+  --cs-dim: rgba(255, 255, 255, 0.42);
+  --cs-card: rgba(255, 255, 255, 0.03);
+  --cs-card-brd: rgba(255, 255, 255, 0.1);
+}
+.accent-purple {
+  --accent: #7d2ae7;
+}
+.accent-red {
+  --accent: #ba0001;
+}
+.accent-teal {
+  --accent: #0d9488;
+}
+.accent-green {
+  --accent: #16a34a;
+}
+.sect-dark {
+  background-color: #0b0b0c;
+}
+.sect-light {
+  --cs-fg: #16181d;
+  --cs-soft: #2f3037;
+  --cs-muted: #55565d;
+  --cs-dim: #8b8c92;
+  --cs-card: #ffffff;
+  --cs-card-brd: rgba(0, 0, 0, 0.09);
+  background-color: #ffffff;
+  color: #16181d;
+}
+.sect-light-2 {
+  --cs-fg: #16181d;
+  --cs-soft: #2f3037;
+  --cs-muted: #55565d;
+  --cs-dim: #8b8c92;
+  --cs-card: #ffffff;
+  --cs-card-brd: rgba(0, 0, 0, 0.09);
+  background-color: #f7f7f7;
+  color: #16181d;
+}
+
+.cs-fg { color: var(--cs-fg); }
+.cs-soft { color: var(--cs-soft); }
+.cs-muted { color: var(--cs-muted); }
+.cs-dim { color: var(--cs-dim); }
+.cs-accent { color: var(--accent); }
+.cs-border { border-color: var(--cs-card-brd); }
+.cs-card {
+  background: var(--cs-card);
+  border-color: var(--cs-card-brd);
+}
+
+/* ── "Currently" live pulse dot ── */
+.pulse-dot {
+  position: relative;
+  display: inline-flex;
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  background: #34d399;
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #34d399;
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.65; }
+  70% { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::before { animation: none; }
+}
+
+/* ── Floating boxes (About · design→ship→test cards) ── */
+@keyframes floatbox {
+  0%   { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%  { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+  100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+}
+.floatbox { animation: floatbox var(--dur, 4s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .floatbox { animation: none; }
+}
+
+/* ── Flowing connector dots (case-study tool chain) ── */
+@keyframes flowdot {
+  0%, 100% { opacity: 0.18; transform: scale(0.8); }
+  50%      { opacity: 1;    transform: scale(1); }
+}
+.flow-dot { animation: flowdot 1.4s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot { animation: none; opacity: 0.5; }
 }
