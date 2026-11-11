@@ -159,3 +159,30 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .flow-dot { animation: none; opacity: 0.5; }
 }
+
+/* ── Hero card marquee (glimpse cards) ── */
+@keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee-x var(--speed, 46s) linear infinite; width: max-content; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes mc-bars   { 0%,100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes mc-ripple { 0% { transform: scale(0.2); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes mc-toggle { 0%,42% { transform: translateX(0); } 58%,100% { transform: translateX(20px); } }
+@keyframes mc-caret  { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes mc-swatch { 0% { background: #0d9488; } 33% { background: #05bff2; } 66% { background: #7d2ae7; } 100% { background: #0d9488; } }
+@keyframes mc-check  { to { stroke-dashoffset: 0; } }
+@keyframes mc-dot    { 0%,100% { opacity: 0.25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+@keyframes mc-spin   { to { transform: rotate(360deg); } }
+
+.mc-bars   { transform-origin: bottom; animation: mc-bars 1.6s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.mc-ripple { animation: mc-ripple 2.2s ease-out infinite; animation-delay: var(--delay, 0s); }
+.mc-toggle { animation: mc-toggle 2.4s ease-in-out infinite; }
+.mc-caret  { animation: mc-caret 1s step-end infinite; }
+.mc-swatch { animation: mc-swatch 4.5s ease-in-out infinite; }
+.mc-check  { stroke-dasharray: 40; stroke-dashoffset: 40; animation: mc-check 1.6s ease-out 0.3s infinite; }
+.mc-dot    { animation: mc-dot 1.3s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.mc-spin   { animation: mc-spin 3s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .mc-bars, .mc-ripple, .mc-toggle, .mc-caret, .mc-swatch, .mc-check, .mc-dot, .mc-spin { animation: none; }
+}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import VideoReel from "./VideoReel";
+import CardMarquee from "./CardMarquee";
 
 /* ────────────────────────────────────────────────
    Data
@@ -147,10 +147,10 @@ function TopNav() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-14 md:pt-20">
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 md:px-8">
+    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden pt-14 md:pt-20">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-5 md:px-8">
         {/* Hero — bio headline (wide statement) */}
-        <div className="flex min-h-[380px] max-w-[1120px] flex-col justify-center md:min-h-[460px]">
+        <div className="flex max-w-[1120px] flex-col justify-center">
           <p className="mono mb-5 text-[11px] uppercase tracking-[0.22em] text-emerald-300/80">
             AI Product Designer
           </p>
@@ -181,6 +181,11 @@ function Hero() {
               style={{ height: "15px", width: "auto", opacity: 0.9 }}
             />
           </div>
+
+          <p className="mt-4 text-[13px] text-white/55 md:text-[14px]">
+            Open to <span className="text-emerald-300">Product Design</span> roles in{" "}
+            <span className="text-emerald-300">AI&nbsp;infrastructure</span>.
+          </p>
         </div>
 
         {/* Currently status — mobile */}
@@ -201,6 +206,11 @@ function Hero() {
           />
         </div>
 
+      </div>
+
+      {/* Glimpse cards — auto-scrolling strip of larger square tiles (~4 in view) */}
+      <div className="relative z-10 shrink-0 pb-10 pt-10 md:pb-12 md:pt-14">
+        <CardMarquee />
       </div>
     </section>
   );
@@ -623,7 +633,6 @@ export default function Home() {
     <div className="min-h-screen bg-[#0b0b0c]">
       <TopNav />
       <Hero />
-      <VideoReel />
       <IntroCards />
       <SelectedWork />
       <Statement />
