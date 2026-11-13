@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CardMarquee from "./CardMarquee";
+import LightHero from "./LightHero";
 
 /* ────────────────────────────────────────────────
    Data
@@ -631,8 +632,7 @@ function Contact() {
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#0b0b0c]">
-      <TopNav />
-      <Hero />
+      <LightHero />
       <IntroCards />
       <SelectedWork />
       <Statement />
