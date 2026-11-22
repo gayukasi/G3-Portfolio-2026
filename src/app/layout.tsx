@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Instrument_Serif, Instrument_Sans, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Space_Grotesk, Instrument_Serif, Instrument_Sans, JetBrains_Mono, Playfair_Display, DM_Sans, Inconsolata, Onest } from "next/font/google";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -15,6 +15,7 @@ const instrumentSerif = Instrument_Serif({
   weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
 const instrumentSans = Instrument_Sans({
@@ -22,6 +23,30 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  preload: false,
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const inconsolata = Inconsolata({
+  subsets: ["latin"],
+  variable: "--font-inconsolata",
+  weight: ["400", "500", "700"],
+  display: "swap",
+  preload: false,
+});
+
+const onest = Onest({
+  subsets: ["latin"],
+  variable: "--font-onest",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
 });
 
 const playfair = Playfair_Display({
@@ -37,6 +62,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -53,7 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${dmSans.variable} ${playfair.variable} ${jetbrainsMono.variable} ${inconsolata.variable} ${onest.variable}`}
     >
       <body className="bg-[#0b0b0c] text-white antialiased">{children}</body>
     </html>

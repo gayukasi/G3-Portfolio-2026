@@ -5,6 +5,15 @@
   --font-heading: var(--font-space-grotesk);
   --font-serif: var(--font-instrument-serif);
   --font-mono: var(--font-jetbrains-mono);
+
+  /* Figma exact-replica font aliases → generate font-dm / font-pf / … utilities */
+  --font-dm: var(--font-dm-sans), system-ui, sans-serif;
+  --font-pf: var(--font-playfair), Georgia, serif;
+  --font-sg: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-is: var(--font-instrument-serif), Georgia, serif;
+  --font-jb: var(--font-jetbrains-mono), monospace;
+  --font-ic: var(--font-inconsolata), monospace;
+  --font-on: var(--font-onest), system-ui, sans-serif;
 }
 
 * {
@@ -47,6 +56,12 @@ body {
   background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
   background-position: center;
+}
+.grid-paper {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--cs-fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--cs-fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 .dot-grid-light {
   background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
@@ -185,4 +200,83 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .mc-bars, .mc-ripple, .mc-toggle, .mc-caret, .mc-swatch, .mc-check, .mc-dot, .mc-spin { animation: none; }
+}
+
+/* ── Packet.ai intro (home card): card emerges from clouds ── */
+@keyframes pk-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1.03); }
+  100% { transform: translate3d(-1.6%, 0.8%, 0) scale(1.07); }
+}
+/* receipt-style: card pushes up out of a slot at its final bottom edge, in printer-like steps */
+@keyframes pk-reveal {
+  0%   { transform: translateY(100%); clip-path: inset(-120px -120px 100% -120px); }
+  14%  { transform: translateY(84%);  clip-path: inset(-120px -120px 84% -120px); }
+  20%  { transform: translateY(83%);  clip-path: inset(-120px -120px 83% -120px); }
+  38%  { transform: translateY(58%);  clip-path: inset(-120px -120px 58% -120px); }
+  44%  { transform: translateY(57%);  clip-path: inset(-120px -120px 57% -120px); }
+  62%  { transform: translateY(30%);  clip-path: inset(-120px -120px 30% -120px); }
+  68%  { transform: translateY(29%);  clip-path: inset(-120px -120px 29% -120px); }
+  100% { transform: translateY(0);    clip-path: inset(-120px -120px 0% -120px); }
+}
+@keyframes pk-mist {
+  0%   { opacity: 0.55; filter: blur(8px);  transform: scale(1) translateX(0); }
+  100% { opacity: 0;    filter: blur(22px); transform: scale(1.12) translateX(60px); }
+}
+@keyframes pk-item {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pk-glow {
+  0%   { transform: translate(-120px, -110px); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate(260px, 120px); opacity: 0.9; }
+  85%  { opacity: 1; }
+  100% { transform: translate(-60px, 360px); opacity: 0; }
+}
+
+.pk-clouds { animation: pk-drift 18s ease-in-out infinite alternate; will-change: transform; }
+
+/* wind: pixels drift sideways and a brighter gust sweeps through them */
+@keyframes pk-wind {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(22px, -5px, 0); }
+  100% { transform: translate3d(44px, 2px, 0); }
+}
+@keyframes pk-gust {
+  from { -webkit-mask-position: 120% 0; mask-position: 120% 0; }
+  to   { -webkit-mask-position: -20% 0; mask-position: -20% 0; }
+}
+.pk-pixels {
+  animation: pk-wind 7s ease-in-out infinite alternate, pk-gust 5.5s linear infinite;
+  -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0.75) 35%, #000 48%, #000 52%, rgba(0,0,0,0.75) 65%);
+          mask-image: linear-gradient(100deg, rgba(0,0,0,0.75) 35%, #000 48%, #000 52%, rgba(0,0,0,0.75) 65%);
+  -webkit-mask-size: 300% 100%;
+          mask-size: 300% 100%;
+  will-change: transform;
+}
+
+.pk-card { transform: translateY(100%); clip-path: inset(-120px -120px 100% -120px); }
+.pk-item { opacity: 1; }
+.pk-mist {
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+}
+.pk-glow {
+  opacity: 0;
+  background: radial-gradient(circle, rgba(155,110,243,0.38) 0%, rgba(155,110,243,0.12) 40%, rgba(155,110,243,0) 70%);
+  filter: blur(18px);
+  mix-blend-mode: screen;
+}
+
+.pk-play .pk-card { animation: pk-reveal 1.4s linear 0.2s forwards; }
+.pk-play .pk-mist { animation: pk-mist 3s ease-out 0.1s forwards; }
+
+.pk-play .pk-glow { animation: pk-glow 9s ease-in-out 1.8s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-clouds, .pk-pixels, .pk-play .pk-glow { animation: none; }
+  .pk-card, .pk-play .pk-card { animation: none; transform: none; clip-path: none; }
+  .pk-item, .pk-play .pk-item { animation: none; opacity: 1; }
+  .pk-mist, .pk-play .pk-mist { animation: none; opacity: 0; }
 }
