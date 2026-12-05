@@ -79,9 +79,21 @@ export default function PacketModal() {
                 <span className="pulse-dot shrink-0" />
                 <span className="font-dm text-[12px] font-medium leading-none text-white">Ongoing · since August</span>
               </span>
-              <span className="flex h-[28px] items-center rounded-full border border-white/20 bg-white/10 px-[11px] font-dm text-[12px] font-medium text-white backdrop-blur-md">
-                Research · Design · Branding · Front end
-              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-[7px]">
+              {[
+                { label: "Research", icon: <><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></> },
+                { label: "Design", icon: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></> },
+                { label: "Branding", icon: <><path d="M12 3l1.9 4.8L18.5 9.6l-4.6 1.8L12 16l-1.9-4.6L5.5 9.6l4.6-1.8Z" /></> },
+                { label: "Front end", icon: <><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></> },
+              ].map((r) => (
+                <span key={r.label} className="flex h-[28px] items-center gap-[6px] rounded-full border border-white/20 bg-white/10 pl-[9px] pr-[12px] font-dm text-[12px] font-medium text-white backdrop-blur-md">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    {r.icon}
+                  </svg>
+                  {r.label}
+                </span>
+              ))}
             </div>
           </div>
         </div>
