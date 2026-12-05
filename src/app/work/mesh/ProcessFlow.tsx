@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WireframeJam from "./WireframeJam";
+import SystemJam from "./SystemJam";
 
 const grotesk = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
 const spin = { animation: "mc-spin 4s linear infinite" } as React.CSSProperties;
@@ -172,9 +174,12 @@ export default function ProcessFlow() {
       <Chip icon={<Users />}>Research · me & PM</Chip>
     </Node>,
 
-    <Node key="fj" n="02" logo="figjam" title="FigJam wireframes" sub="Every product & UX decision on one shared board.">
-      <LoopChip>reviewed &amp; iterated · PM &amp; CTO</LoopChip>
-    </Node>,
+    <div key="fj">
+      <Node n="02" logo="figjam" title="FigJam wireframes" sub="Every product & UX decision on one shared board — rough first, then iterated live with the PM & CTO until it was ready for hi-fi." thumb={false}>
+        <LoopChip>reviewed &amp; iterated · PM &amp; CTO</LoopChip>
+      </Node>
+      <WireframeJam />
+    </div>,
 
     /* parallel pair */
     <div key="par">
@@ -189,11 +194,14 @@ export default function ProcessFlow() {
       </div>
     </div>,
 
-    <Node key="cc" n="03" logo="claude" title="Claude Code" sub="Frontend built straight into the codebase, against real APIs." tag="weeks 5–9">
-      <Chip icon={<Plug />}>Figma MCP</Chip>
-      <Chip icon={<Plug />}>Atlassian MCP</Chip>
-      <Chip icon={<Code />}>existing code</Chip>
-    </Node>,
+    <div key="cc">
+      <Node n="03" logo="claude" title="Design system → every screen" sub="Components pulled out of the final screen and the existing codebase, then reused to build the rest — straight into code with Claude Code, against real APIs." tag="weeks 5–9" thumb={false}>
+        <Chip icon={<Plug />}>Figma MCP</Chip>
+        <Chip icon={<Plug />}>Atlassian MCP</Chip>
+        <Chip icon={<Code />}>existing code</Chip>
+      </Node>
+      <SystemJam />
+    </div>,
 
     <Node key="mvp" n="04" logo="hostedai" title="MVP product" sub="Debuted at CloudFest 2026 — then kept improving." tag="week 10 · shipped">
       <LoopChip>test · review · iterate</LoopChip>

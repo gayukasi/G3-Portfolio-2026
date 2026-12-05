@@ -373,7 +373,7 @@ export default function MeshCase() {
       </section>
 
       {/* ── The Process (light, grid) ── */}
-      <section id="process" className="sect-light grid-paper border-y border-black/5 bg-[#fafafa] py-20 md:py-28">
+      <section id="process" className="sect-light grid-paper-tight border-y border-black/5 bg-[#fafafa] py-20 md:py-28">
         <div className="mx-auto max-w-[640px] px-5 text-center md:px-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async" src={`${A}/icons/process-gears.webp`} alt="" aria-hidden className="mx-auto mb-6 h-[112px] w-[112px] object-contain" />
