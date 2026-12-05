@@ -434,38 +434,30 @@ export default function MeshCase() {
         </div>
       </section>
 
-      {/* ── What I learned ── */}
-      <section id="lessons" className="sect-light grid-paper border-y border-black/5 bg-[#fafafa]">
+      {/* ── What I learned (two-column: label left, list right) ── */}
+      <section id="lessons" className="border-t border-black/5 bg-white">
        <div className="mx-auto max-w-[1180px] px-5 py-20 md:px-8 md:py-28">
-        <div className="mx-auto max-w-[640px] text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" decoding="async" src={`${A}/icons/lessons-bulb.webp`} alt="" aria-hidden className="mx-auto mb-4 h-[45px] w-[45px] object-contain" />
-          <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">Lessons learnt</p>
-          <h2 style={grotesk} className="mt-4 text-[26px] font-medium leading-[1.2] text-[#16181d] md:text-[34px]">My Key Takeaways/Learnings</h2>
-        </div>
-        {/* 3×2 grid: photo spans the left column (1×2), lessons fill the right 2×2 */}
-        <div className="mx-auto mt-10 grid max-w-[1080px] grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-2">
-          <div className="relative min-h-[360px] overflow-hidden rounded-2xl border border-black/10 md:row-span-2 md:min-h-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${A}/robot-sticker.webp`}
-              alt="“Off to my user journey” robot sticker on my desk mat"
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-[50%_62%]"
-            />
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[220px_1fr] md:gap-16 lg:gap-24">
+          {/* left: section label */}
+          <h2 style={grotesk} className="text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-[#16181d]">
+            Things I learned
+          </h2>
+          {/* right: lessons list */}
+          <div className="divide-y divide-black/10">
+            {LESSONS.map((l) => (
+              <div key={l.t} className="py-8 first:pt-0 last:pb-0">
+                <div className="flex items-center gap-3">
+                  <span className="shrink-0 text-[#16181d]" aria-hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      {LESSON_ICONS[l.n]}
+                    </svg>
+                  </span>
+                  <h3 style={grotesk} className="text-[20px] font-medium tracking-[-0.01em] text-[#16181d]">{l.t}</h3>
+                </div>
+                <p className="mt-2.5 max-w-[760px] pl-8 text-[16px] leading-[1.6] text-[#6b6c73]">{l.b}</p>
+              </div>
+            ))}
           </div>
-          {LESSONS.map((l) => (
-            <div key={l.t} className="rounded-2xl border border-black/10 bg-white/90 p-6 shadow-[0_6px_16px_rgba(0,0,0,0.04)] backdrop-blur-[2px]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#16181d] text-white" aria-hidden>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  {LESSON_ICONS[l.n]}
-                </svg>
-              </span>
-              <h3 style={grotesk} className="mt-3 text-[20px] font-medium text-[#16181d]">{l.t}</h3>
-              <p className="mt-2 text-[14px] leading-[1.65] text-[#55565d]">{l.b}</p>
-            </div>
-          ))}
         </div>
        </div>
       </section>
