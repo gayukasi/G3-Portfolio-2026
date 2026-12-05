@@ -48,7 +48,7 @@ export default async function Unlock({
           </span>
           <h1
             className="mt-6 text-[26px] font-medium tracking-[-0.02em] text-white"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
           >
             Private <span className="serif-accent text-emerald-200">preview</span>
           </h1>

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { CaseFooter } from "../_components";
 import SiteHeader from "../../SiteHeader";
+import MeshSideNav from "./MeshSideNav";
 import MeshGlobe from "./MeshGlobe";
 import LazyVideo from "../../LazyVideo";
 import ScrollRise from "./ScrollRise";
 import MarketplaceShowcase from "./MarketplaceShowcase";
 import ProcessFlow, { BrandLogo, type LogoName } from "./ProcessFlow";
 
-const dm = { fontFamily: "var(--font-dm-sans), sans-serif" } as React.CSSProperties;
-const grotesk = { fontFamily: "var(--font-space-grotesk), sans-serif" } as React.CSSProperties;
+const dm = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
+const grotesk = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
 const mono = { fontFamily: "var(--font-jetbrains-mono), monospace" } as React.CSSProperties;
 const inco = { fontFamily: "var(--font-inconsolata), monospace" } as React.CSSProperties;
 const A = "/work/mesh";
@@ -170,13 +171,13 @@ function PoolCard({ p }: { p: (typeof POOLS)[number] }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className="truncate text-[12px] font-semibold text-[#222]">{p.gpu}</span>
+            <span className="truncate text-[12px] font-medium text-[#222]">{p.gpu}</span>
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium" style={{ background: p.tbg, color: p.tc }}>
               <span className="h-1 w-1 rounded-full" style={{ background: p.tc }} />
               {p.tier}
             </span>
           </div>
-          <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold text-white" style={{ background: p.pbg }}>{p.price}</span>
+          <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium text-white" style={{ background: p.pbg }}>{p.price}</span>
         </div>
         <div className="mt-1 flex items-center gap-1 text-[10px] text-[#616161]"><span>{p.flag}</span>{p.loc}</div>
         <div className="mt-1 flex items-center gap-2 text-[9px] text-[#616161]">
@@ -195,16 +196,20 @@ function PoolCard({ p }: { p: (typeof POOLS)[number] }) {
 export default function MeshCase() {
   return (
     <div className="accent-green min-h-screen bg-white text-[#16181d]">
-      <SiteHeader light />
+      <SiteHeader light hideLogo />
+      <MeshSideNav />
+
+      {/* content column — offset right of the constant left rail at xl+ */}
+      <div className="xl:pl-[288px]">
 
       {/* ── Hero — globe banner (full-bleed) ── */}
-      <section className="mesh-hero w-full">
+      <section id="top" className="mesh-hero w-full">
         <div className="relative flex flex-col-reverse overflow-hidden bg-white md:block">
           <MeshGlobe />
           <div className="relative z-10 flex items-start pb-8 pt-8 md:absolute md:inset-0 md:pb-0 md:pt-24">
             <div className="mx-auto flex w-full max-w-[1100px] px-5 md:px-8">
               <div className="max-w-[680px]">
-                <h1 style={dm} className="text-[30px] font-semibold leading-[1.12] tracking-[-0.01em] text-[#1a1a1a] md:text-[48px] md:leading-[1.08]">
+                <h1 style={dm} className="text-[30px] font-medium leading-[1.12] tracking-[-0.01em] text-[#1a1a1a] md:text-[48px] md:leading-[1.08]">
                   Could idle GPUs become someone else’s cloud?{" "}
                   <span className="text-[#16a34a]">Designing a GPU marketplace</span> from zero to revenue in 10 weeks
                 </h1>
@@ -234,7 +239,7 @@ export default function MeshCase() {
           <div className="flex flex-col rounded-2xl border border-white/60 bg-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_-10px_rgba(16,24,40,0.18)] backdrop-blur-xl backdrop-saturate-150 p-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img loading="lazy" decoding="async" src={`${A}/hostedai-worldmap-sm.webp`} alt="hosted.ai global network" className="h-[150px] w-full rounded-lg object-cover mix-blend-multiply" />
-            <p style={dm} className="mt-4 text-[12px] font-semibold leading-[1.35] text-black">
+            <p style={dm} className="mt-4 text-[12px] font-medium leading-[1.35] text-black">
               Hosted.ai software to turn GPUs into high-margin AI cloud infrastructure (5× ROI)
             </p>
             <p style={dm} className="mt-2 text-[10.5px] leading-[1.4] text-black/60">
@@ -262,7 +267,7 @@ export default function MeshCase() {
       </section>
 
       {/* ── CloudFest banner (full-bleed, dark) ── */}
-      <section className="relative mt-12 w-full overflow-hidden bg-black text-white">
+      <section id="impact" className="relative mt-12 w-full overflow-hidden bg-black text-white">
         {/* keynote photo — bleeds off the right edge, fades into black */}
         <div className="relative h-[220px] w-full md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[42%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -291,7 +296,7 @@ export default function MeshCase() {
                   <span className="flex h-6 items-center">
                     <StatIcon name={s.icon} />
                   </span>
-                  <p style={grotesk} className="mt-3 text-[30px] font-semibold leading-none text-white">{s.n}</p>
+                  <p style={grotesk} className="mt-3 text-[30px] font-medium leading-none text-white">{s.n}</p>
                   <p className="mt-2 max-w-[180px] text-[12.5px] leading-[1.45] text-white/60">{s.l}</p>
                 </div>
               ))}
@@ -301,7 +306,7 @@ export default function MeshCase() {
       </section>
 
       {/* ── The Problem ── */}
-      <section className="mx-auto max-w-[1180px] px-5 py-20 md:px-8 md:py-28">
+      <section id="problem" className="mx-auto max-w-[1180px] px-5 py-20 md:px-8 md:py-28">
         <div className="mx-auto max-w-[640px] text-center">
           <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">The Problem</p>
           <h2 style={grotesk} className="mt-4 text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-[#16181d] md:text-[34px]">
@@ -343,7 +348,7 @@ export default function MeshCase() {
       </section>
 
       {/* ── The Challenges & Constraints ── */}
-      <section className="bg-[#f7f7f7] px-5 py-20 md:px-8 md:py-28">
+      <section id="constraints" className="bg-[#f7f7f7] px-5 py-20 md:px-8 md:py-28">
         <div className="mx-auto max-w-[680px] text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async" src={`${A}/icons/challenges-target.webp`} alt="" aria-hidden className="mx-auto mb-4 h-[45px] w-[45px] object-contain" />
@@ -368,7 +373,7 @@ export default function MeshCase() {
       </section>
 
       {/* ── The Process (light, grid) ── */}
-      <section className="sect-light grid-paper border-y border-black/5 bg-[#fafafa] py-20 md:py-28">
+      <section id="process" className="sect-light grid-paper border-y border-black/5 bg-[#fafafa] py-20 md:py-28">
         <div className="mx-auto max-w-[640px] px-5 text-center md:px-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img loading="lazy" decoding="async" src={`${A}/icons/process-gears.webp`} alt="" aria-hidden className="mx-auto mb-6 h-[112px] w-[112px] object-contain" />
@@ -387,7 +392,7 @@ export default function MeshCase() {
       <MarketplaceShowcase />
 
       {/* ── The Solution / Product ── */}
-      <section className="bg-[#f5f2f2] px-5 py-20 md:px-8 md:py-28">
+      <section id="solution" className="bg-[#f5f2f2] px-5 py-20 md:px-8 md:py-28">
         <div className="mx-auto max-w-[640px] text-center">
           <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">The Solution</p>
           <h2 style={grotesk} className="mt-4 text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-[#16181d] md:text-[34px]">
@@ -411,7 +416,7 @@ export default function MeshCase() {
             <div className="rounded-xl border border-[#e1e1e1] bg-white p-6">
               {CAPS.map(([title, items]) => (
                 <div key={title} className="mb-7 last:mb-0">
-                  <p style={dm} className="text-[14.5px] font-semibold text-black">{title}</p>
+                  <p style={dm} className="text-[14.5px] font-medium text-black">{title}</p>
                   <div className="mt-4 grid grid-cols-3 gap-3">
                     {items.map((it) => (
                       <div key={it.label} className="flex flex-col gap-2.5">
@@ -430,7 +435,7 @@ export default function MeshCase() {
       </section>
 
       {/* ── What I learned ── */}
-      <section className="sect-light grid-paper border-y border-black/5 bg-[#fafafa]">
+      <section id="lessons" className="sect-light grid-paper border-y border-black/5 bg-[#fafafa]">
        <div className="mx-auto max-w-[1180px] px-5 py-20 md:px-8 md:py-28">
         <div className="mx-auto max-w-[640px] text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -466,7 +471,7 @@ export default function MeshCase() {
       </section>
 
       {/* ── Work with me (dark, photo bleeding in from the right like the CloudFest banner) ── */}
-      <section className="relative w-full overflow-hidden bg-[#0e0e10] text-white">
+      <section id="contact" className="relative w-full overflow-hidden bg-[#0e0e10] text-white">
         <div className="relative h-[260px] w-full md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[44%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -543,6 +548,7 @@ export default function MeshCase() {
           </div>
         </div>
       </section>
+      </div>
 
       <CaseFooter
         next={{

@@ -71,7 +71,7 @@ export default function PacketModal() {
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(20,16,70,0.35)] via-[rgba(20,16,70,0.25)] to-[rgba(20,16,70,0.75)]" />
           <div className="relative flex flex-col items-start gap-[14px]">
             <img alt="packet.ai — a hosted.ai project" src="/figma/packet-logo.png" className="h-[28px] w-auto" />
-            <h2 id="packet-modal-title" className="font-sg text-[27px] font-semibold leading-[1.18] tracking-[-0.02em] text-white">
+            <h2 id="packet-modal-title" className="font-sg text-[27px] font-medium leading-[1.18] tracking-[-0.02em] text-white">
               Redesigning packet.ai, live and in progress
             </h2>
             <div className="flex flex-wrap items-center gap-[8px]">
@@ -102,7 +102,7 @@ export default function PacketModal() {
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex flex-1 flex-col gap-[30px] overflow-y-auto px-[38px] py-[34px]">
             <section className="flex flex-col gap-[6px]">
-              <h3 className="font-ic text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b5cf0]">The problem</h3>
+              <h3 className="font-ic text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b5cf0]">The problem</h3>
               <p className="font-dm text-[15px] leading-[1.6] text-[#1a2230]">
                 packet.ai started as our CEO&rsquo;s weekend project, and it found real product-market fit. I was brought in to
                 redesign it into a product that could grow with that demand.
@@ -110,7 +110,7 @@ export default function PacketModal() {
             </section>
 
             <section className="flex flex-col gap-[10px]">
-              <h3 className="font-ic text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b5cf0]">The focus &amp; wins</h3>
+              <h3 className="font-ic text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b5cf0]">The focus &amp; wins</h3>
               <div className="grid grid-cols-1 gap-[8px] sm:grid-cols-3">
                 {[
                   {
@@ -151,7 +151,7 @@ export default function PacketModal() {
                       </svg>
                     </span>
                     <div className="flex flex-col gap-[3px]">
-                      <p className="font-dm text-[14px] font-semibold leading-[1.3] text-[#1a2230]">{w.title}</p>
+                      <p className="font-dm text-[14px] font-medium leading-[1.3] text-[#1a2230]">{w.title}</p>
                       <p className="font-dm text-[13px] leading-[1.5] text-[#1a2230]/70">{w.body}</p>
                     </div>
                   </div>
@@ -160,7 +160,7 @@ export default function PacketModal() {
             </section>
 
             <section className="flex flex-col gap-[10px]">
-              <h3 className="font-ic text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b5cf0]">Competitive research</h3>
+              <h3 className="font-ic text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b5cf0]">Competitive research</h3>
               <div className="flex items-center gap-[12px]">
                 <span className="flex items-center">
                   {COMPETITORS.map((c, i) => (
@@ -188,7 +188,7 @@ export default function PacketModal() {
               href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] px-5 py-2.5 font-dm text-[13.5px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(110,90,240,0.6)] transition hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] px-5 py-2.5 font-dm text-[13.5px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(110,90,240,0.6)] transition hover:opacity-90"
             >
               View demo ↗
             </a>

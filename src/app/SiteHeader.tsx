@@ -60,7 +60,7 @@ function ResumeViewer({ open, onClose }: { open: boolean; onClose: () => void })
 }
 
 /* Shared site header — matches the homepage nav (used on case-study pages too). */
-export default function SiteHeader({ light = false }: { light?: boolean }) {
+export default function SiteHeader({ light = false, hideLogo = false }: { light?: boolean; hideLogo?: boolean }) {
   const [copied, setCopied] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const bar = light ? "border-black/10 bg-white/85" : "border-white/10 bg-[#0b0b0c]/85";
@@ -78,8 +78,8 @@ export default function SiteHeader({ light = false }: { light?: boolean }) {
   return (
     <>
       <header className={`sticky top-0 z-50 border-b backdrop-blur-md ${bar}`}>
-        <nav className="mx-auto flex h-16 max-w-[1100px] items-center justify-between px-5 md:px-8">
-          <Link href="/" className="flex items-center">
+        <nav className={`mx-auto flex h-16 max-w-[1100px] items-center justify-between px-5 md:px-8 ${hideLogo ? "xl:justify-end" : ""}`}>
+          <Link href="/" className={`flex items-center ${hideLogo ? "xl:hidden" : ""}`}>
             <img src={light ? "/images/g3-logo-dark.svg" : "/images/g3-logo.svg"} alt="G3 — Gayathri Kasilingam" style={{ height: 28, width: "auto" }} />
           </Link>
           <div className="flex items-center gap-3 md:gap-4">

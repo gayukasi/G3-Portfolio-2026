@@ -5,7 +5,7 @@ import { SiteNav } from "../work/_components";
 import CodeCards from "../CodeCards";
 
 const A = "/about";
-const grotesk = { fontFamily: "var(--font-space-grotesk), sans-serif" } as React.CSSProperties;
+const grotesk = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
 
 export const metadata: Metadata = {
   title: "About — Gayathri Kasilingam",
@@ -74,7 +74,7 @@ function BentoImg({
           />
           <div className="absolute inset-x-0 bottom-0 p-5">
             {title ? (
-              <p className="text-[17px] font-semibold leading-[1.2] text-white" style={grotesk}>{title}</p>
+              <p className="text-[17px] font-medium leading-[1.2] text-white" style={grotesk}>{title}</p>
             ) : null}
             {sub ? <p className="mt-1 text-[12.5px] leading-[1.45] text-white/75">{sub}</p> : null}
           </div>
@@ -98,7 +98,7 @@ export default function AboutPage() {
           {/* Left — text */}
           <div>
             <h1
-              className="text-[40px] font-semibold leading-[1.02] tracking-[-0.03em] text-[#16181d] md:text-[56px]"
+              className="text-[40px] font-medium leading-[1.02] tracking-[-0.03em] text-[#16181d] md:text-[56px]"
               style={grotesk}
             >
               Welcome. <span style={{ color: "var(--accent)" }}>வணக்கம்.</span>
@@ -112,7 +112,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2">
               {DESCRIPTORS.map((d) => (
                 <div key={d.title}>
-                  <p className="text-[15px] font-semibold text-[#16181d]" style={grotesk}>{d.title}</p>
+                  <p className="text-[15px] font-medium text-[#16181d]" style={grotesk}>{d.title}</p>
                   <p className="mt-1.5 text-[13px] leading-[1.55] text-[#55565d]">{d.sub}</p>
                 </div>
               ))}
@@ -188,7 +188,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.15fr]">
             <div className="flex h-[280px] flex-col justify-between rounded-3xl bg-white p-6 outline outline-1 -outline-offset-1 outline-black/10 md:h-[300px]">
               <div>
-                <p className="text-[18px] font-semibold text-[#16181d]" style={grotesk}>brands I&apos;ve worked with</p>
+                <p className="text-[18px] font-medium text-[#16181d]" style={grotesk}>brands I&apos;ve worked with</p>
                 <p className="mt-1.5 text-[13px] text-[#55565d]">a wide range of skills across domains</p>
               </div>
               <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -224,7 +224,7 @@ export default function AboutPage() {
                 className="pointer-events-none absolute inset-0"
                 style={{ background: "linear-gradient(to top, rgba(22,24,29,0.9) 0%, rgba(22,24,29,0.25) 55%, transparent 85%)" }}
               />
-              <p className="absolute bottom-5 left-6 max-w-[280px] text-[19px] font-semibold leading-[1.25] text-white" style={grotesk}>
+              <p className="absolute bottom-5 left-6 max-w-[280px] text-[19px] font-medium leading-[1.25] text-white" style={grotesk}>
                 I bring international experiences into my design craft
               </p>
             </div>
@@ -257,7 +257,7 @@ export default function AboutPage() {
           {/* Row 4 — how I work (tools / writing) */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex h-[220px] flex-col justify-between rounded-3xl bg-white p-6 outline outline-1 -outline-offset-1 outline-black/10">
-              <p className="text-[16px] font-semibold leading-[1.3] text-[#16181d]" style={grotesk}>
+              <p className="text-[16px] font-medium leading-[1.3] text-[#16181d]" style={grotesk}>
                 However many tools come, I love experimenting.
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -270,7 +270,7 @@ export default function AboutPage() {
               className="flex h-[220px] flex-col justify-between rounded-3xl p-6"
               style={{ background: "color-mix(in srgb, var(--accent) 9%, #ffffff)", outline: "1px solid color-mix(in srgb, var(--accent) 22%, transparent)", outlineOffset: "-1px" }}
             >
-              <p className="text-[16px] font-semibold leading-[1.3] text-[#16181d]" style={grotesk}>
+              <p className="text-[16px] font-medium leading-[1.3] text-[#16181d]" style={grotesk}>
                 Most ideas still start on paper.
               </p>
               {/* TODO: real Substack URL */}
@@ -296,7 +296,7 @@ export default function AboutPage() {
               style={{ background: "linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.4) 45%, transparent 75%)" }}
             />
             <div className="absolute inset-y-0 left-0 flex flex-col justify-center p-7 md:p-10">
-              <p className="max-w-[440px] text-[26px] font-semibold leading-[1.25] tracking-[-0.02em] text-white md:text-[34px]" style={grotesk}>
+              <p className="max-w-[440px] text-[26px] font-medium leading-[1.25] tracking-[-0.02em] text-white md:text-[34px]" style={grotesk}>
                 all these come together and make me the{" "}
                 <span className="line-through decoration-white/40">designer</span> human, I am.
               </p>

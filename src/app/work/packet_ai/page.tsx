@@ -16,8 +16,8 @@ export default function PacketCase() {
         <div className="mx-auto flex min-h-[72vh] max-w-[860px] flex-col items-center justify-center px-5 py-24 text-center md:px-8">
           <Kicker>packet.ai · a hosted.ai project</Kicker>
           <h1
-            className="mt-5 max-w-[780px] text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] text-white md:text-[52px]"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            className="mt-5 max-w-[780px] text-[34px] font-medium leading-[1.1] tracking-[-0.02em] text-white md:text-[52px]"
+            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
           >
             Designing the{" "}
             <span style={{ fontFamily: "var(--font-instrument-serif), serif", fontStyle: "italic" }}>

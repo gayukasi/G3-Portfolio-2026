@@ -90,7 +90,7 @@ export function CaseNav({ light = false }: { light?: boolean }) {
           >
             <span className={`h-2 w-2 rounded-full ${light ? "bg-[#0b0b0c]" : "bg-white"}`} />
           </span>
-          <span className="text-[14px] font-semibold tracking-tight">Gayathri</span>
+          <span className="text-[14px] font-medium tracking-tight">Gayathri</span>
         </Link>
         <div className="flex items-center gap-2">
           <Link
@@ -165,7 +165,7 @@ export function H2({ children }: { children: React.ReactNode }) {
   return (
     <h2
       className="cs-fg text-balance text-[26px] font-medium leading-[1.2] tracking-[-0.02em] md:text-[34px]"
-      style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+      style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
     >
       {children}
     </h2>
@@ -265,7 +265,7 @@ export function Quote({
       <span className="serif-accent cs-accent block text-[40px] leading-none opacity-60">“</span>
       <p
         className="cs-fg -mt-3 text-[17px] leading-[1.55] md:text-[19px]"
-        style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+        style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
       >
         {children}
       </p>
@@ -372,7 +372,7 @@ export function CaseFooter({
           </p>
           <h3
             className="mt-2 max-w-[760px] text-[24px] font-medium leading-[1.25] tracking-[-0.015em] text-white transition-colors group-hover:text-emerald-200 md:text-[32px]"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
           >
             {next.title}
           </h3>

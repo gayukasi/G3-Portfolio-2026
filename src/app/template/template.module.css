@@ -11,7 +11,7 @@
   /* Type */
   --t-display: clamp(64px, 8.3vw, 120px); --t-h1: 56px; --t-h2: 44px; --t-h3: 32px; --t-h4: 24px;
   --t-body: 16px; --t-small: 14px; --t-eyebrow: 13px; --t-tag: 11px;
-  --f-heading: var(--font-space-grotesk), sans-serif; --f-body: var(--font-space-grotesk), sans-serif;
+  --f-heading: var(--font-instrument-sans), sans-serif; --f-body: var(--font-instrument-sans), sans-serif;
   --f-serif: var(--font-instrument-serif), serif; --f-mono: var(--font-jetbrains-mono), monospace;
   /* Space */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 40px; --s8: 64px; --s9: 96px; --s10: 120px;

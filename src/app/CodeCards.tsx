@@ -107,7 +107,7 @@ function Chip({ step }: { step: number }) {
       <div className="mt-2.5 flex flex-col gap-1.5">
         {check("renders + a11y")}
         {check("interactions")}
-        <span className="mt-0.5 text-[11px] font-semibold" style={{ color: BLUE }}>42 passing</span>
+        <span className="mt-0.5 text-[11px] font-medium" style={{ color: BLUE }}>42 passing</span>
       </div>
     </div>
   );
@@ -127,7 +127,7 @@ export default function CodeCards() {
     <div>
       {/* section heading */}
       <div className="mb-5 flex items-end justify-between">
-        <p className="text-[20px] font-semibold text-[#16181d] md:text-[24px]" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+        <p className="text-[20px] font-medium text-[#16181d] md:text-[24px]" style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}>
           I design it, code it, ship it — and <span style={{ color: BLUE }}>run the tests.</span>
         </p>
         <span className="mono hidden text-[10px] uppercase tracking-[0.14em] text-[#9a9a98] sm:block">
@@ -162,8 +162,8 @@ export default function CodeCards() {
 
               {/* big faded index (collapsed state) */}
               <span
-                className="pointer-events-none absolute left-5 top-3 select-none text-[64px] font-semibold leading-none tracking-[-0.03em] transition-opacity duration-300"
-                style={{ fontFamily: "var(--font-space-grotesk), sans-serif", color: "rgba(22,24,29,0.10)", opacity: on ? 0 : 1 }}
+                className="pointer-events-none absolute left-5 top-3 select-none text-[64px] font-medium leading-none tracking-[-0.03em] transition-opacity duration-300"
+                style={{ fontFamily: "var(--font-instrument-sans), sans-serif", color: "rgba(22,24,29,0.10)", opacity: on ? 0 : 1 }}
               >
                 {s.n}
               </span>
@@ -173,7 +173,7 @@ export default function CodeCards() {
                 <span className="mono text-[10px] tracking-[0.14em]" style={{ color: on ? BLUE : "#9a9a98" }}>
                   {s.n}
                 </span>
-                <h4 className="mt-1 text-[20px] font-semibold leading-[1.15] text-[#16181d] md:text-[22px]" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>
+                <h4 className="mt-1 text-[20px] font-medium leading-[1.15] text-[#16181d] md:text-[22px]" style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}>
                   {s.title}
                 </h4>
                 <p
@@ -200,7 +200,7 @@ export default function CodeCards() {
             <Chip step={i} />
             <div className="absolute inset-x-0 bottom-0 p-5">
               <span className="mono text-[10px] tracking-[0.14em]" style={{ color: BLUE }}>{s.n}</span>
-              <h4 className="mt-1 text-[19px] font-semibold text-[#16181d]" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>{s.title}</h4>
+              <h4 className="mt-1 text-[19px] font-medium text-[#16181d]" style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}>{s.title}</h4>
               <p className="mt-1.5 text-[12.5px] leading-[1.55] text-[#55565d]">{s.desc}</p>
             </div>
           </div>

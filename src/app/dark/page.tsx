@@ -156,7 +156,7 @@ function Hero() {
           </p>
           <h1
             className="text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-white md:text-[62px]"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
           >
             I&apos;m globally shaped, endlessly curious, and wired to learn fast.{" "}
             <span className="text-white/45">
@@ -255,8 +255,8 @@ function IntroCards() {
 
             <div className="mt-auto">
               <h3
-                className="text-[30px] font-semibold leading-[1.05] tracking-[-0.02em] text-white md:text-[42px]"
-                style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                className="text-[30px] font-medium leading-[1.05] tracking-[-0.02em] text-white md:text-[42px]"
+                style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
               >
                 Amazon Nova <span className="serif-accent text-white/80">into</span> Canva
               </h3>
@@ -399,7 +399,7 @@ function SelectedWork() {
               <div className="flex min-h-[92px] flex-col gap-1.5">
                 <h3
                   className="text-[18px] font-medium leading-[1.25] tracking-[-0.01em]"
-                  style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                  style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
                 >
                   {p.title}
                 </h3>
@@ -441,7 +441,7 @@ function Statement() {
       <div className="mx-auto max-w-[820px] text-center">
         <p
           className="text-[28px] font-medium leading-[1.25] tracking-[-0.015em] md:text-[44px]"
-          style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+          style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
         >
           Partnering with <span className="serif-accent">ambitious</span> teams to build{" "}
           <span className="serif-accent">human</span> digital experiences in the age of
@@ -580,7 +580,7 @@ function Contact() {
         <div className="flex flex-col justify-center gap-4 px-6 py-12 md:px-12">
           <h2
             className="text-[32px] font-medium tracking-[-0.02em] md:text-[44px]"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
           >
             Let&apos;s <span className="serif-accent">chat</span>.
           </h2>

@@ -1,7 +1,7 @@
 import React from "react";
 import CardMarquee from "./CardMarquee";
 
-const dm = { fontFamily: "var(--font-dm-sans), system-ui, sans-serif" } as React.CSSProperties;
+const dm = { fontFamily: "var(--font-instrument-sans), system-ui, sans-serif" } as React.CSSProperties;
 const serif = { fontFamily: "var(--font-playfair), Georgia, serif" } as React.CSSProperties;
 
 function CopyIcon() {

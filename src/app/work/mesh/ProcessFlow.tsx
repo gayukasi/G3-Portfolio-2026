@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const grotesk = { fontFamily: "var(--font-space-grotesk), sans-serif" } as React.CSSProperties;
+const grotesk = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
 const spin = { animation: "mc-spin 4s linear infinite" } as React.CSSProperties;
 
 /* ── Brand marks (ported from the v1 case study) ── */

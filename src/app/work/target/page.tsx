@@ -31,8 +31,8 @@ export default function TargetCase() {
       <Section tone="light" className="dot-grid-light border-b border-black/5">
         <div className="mx-auto max-w-[860px] px-5 pb-14 pt-16 text-center md:px-8 md:pb-20 md:pt-24">
           <h1
-            className="cs-fg mx-auto max-w-[780px] text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] md:text-[48px]"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            className="cs-fg mx-auto max-w-[780px] text-[32px] font-medium leading-[1.12] tracking-[-0.02em] md:text-[48px]"
+            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
           >
             Pixels, Proof, Profit.
             <br />
@@ -178,7 +178,7 @@ export default function TargetCase() {
                 </p>
                 <p className="cs-fg">
                   That decision led directly to our{" "}
-                  <span className="cs-accent font-semibold">+3.2% uplift in revenue.</span>
+                  <span className="cs-accent font-medium">+3.2% uplift in revenue.</span>
                 </p>
               </div>
             </div>
@@ -237,8 +237,8 @@ export default function TargetCase() {
             <H2>A 3.2% leap in revenue — validating our ingenuity</H2>
             <div className="cs-card mt-6 rounded-2xl border p-8 text-center">
               <p
-                className="cs-accent text-[56px] font-semibold leading-none tracking-[-0.03em] md:text-[72px]"
-                style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                className="cs-accent text-[56px] font-medium leading-none tracking-[-0.03em] md:text-[72px]"
+                style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
               >
                 +3.2%
               </p>

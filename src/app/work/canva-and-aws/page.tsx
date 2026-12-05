@@ -68,7 +68,7 @@ export default function CanvaCase() {
           </div>
           <h1
             className="mx-auto max-w-[760px] text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-white md:text-[48px]"
-            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
           >
             Integrating Amazon Nova&apos;s Gen AI into Canva: Designing{" "}
             <span className="serif-accent cs-accent">AI-Powered</span> Image Editing
@@ -100,7 +100,7 @@ export default function CanvaCase() {
           <Prose className="mt-6 text-center">
             <p
               className="text-[18px] font-medium text-white md:text-[20px]"
-              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+              style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
             >
               App was presented at Canva Create 2025&apos;
             </p>
@@ -156,7 +156,7 @@ export default function CanvaCase() {
           <div className="grid gap-x-8 gap-y-4 md:grid-cols-[150px_1fr]">
             <h2
               className="cs-fg text-[24px] font-medium tracking-[-0.02em] md:text-[28px]"
-              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+              style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
             >
               My Role
             </h2>
@@ -173,8 +173,8 @@ export default function CanvaCase() {
           {/* And, how I went beyond */}
           <div className="mt-14 grid gap-x-8 gap-y-6 md:mt-16 md:grid-cols-[150px_1fr]">
             <h2
-              className="cs-accent text-balance text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[28px]"
-              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+              className="cs-accent text-balance text-[24px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[28px]"
+              style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
             >
               And, how I went beyond
             </h2>

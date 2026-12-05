@@ -23,7 +23,7 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
   weight: ["400", "500", "600", "700"],
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 const dmSans = DM_Sans({

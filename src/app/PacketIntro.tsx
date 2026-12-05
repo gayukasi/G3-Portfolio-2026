@@ -103,7 +103,7 @@ function SelectionCard() {
         <div className="w-full pt-[11.235px]">
           <div className="flex h-[70.923px] w-[430.298px] items-center justify-center gap-[12.64px] rounded-[8.426px] bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] p-[19.662px]">
             <img src={`${P}/icon-rocket.svg`} alt="" className="block size-[22.471px]" />
-            <p className="whitespace-nowrap text-center text-[21.066px] font-semibold leading-[31.599px] text-white" style={fv}>
+            <p className="whitespace-nowrap text-center text-[21.066px] font-medium leading-[31.599px] text-white" style={fv}>
               Review &amp; deploy
             </p>
           </div>

@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-space-grotesk);
-  --font-heading: var(--font-space-grotesk);
+  --font-sans: var(--font-instrument-sans);
+  --font-heading: var(--font-instrument-sans);
   --font-serif: var(--font-instrument-serif);
   --font-mono: var(--font-jetbrains-mono);
 
   /* Figma exact-replica font aliases → generate font-dm / font-pf / … utilities */
-  --font-dm: var(--font-dm-sans), system-ui, sans-serif;
+  --font-dm: var(--font-instrument-sans), system-ui, sans-serif;
   --font-pf: var(--font-playfair), Georgia, serif;
-  --font-sg: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sg: var(--font-instrument-sans), system-ui, sans-serif;
   --font-is: var(--font-instrument-serif), Georgia, serif;
   --font-jb: var(--font-jetbrains-mono), monospace;
   --font-ic: var(--font-inconsolata), monospace;
-  --font-on: var(--font-onest), system-ui, sans-serif;
+  --font-on: var(--font-instrument-sans), system-ui, sans-serif;
 }
 
 * {
@@ -25,7 +25,7 @@ html {
 }
 
 body {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-instrument-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
