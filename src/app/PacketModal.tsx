@@ -1,0 +1,188 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+/* Quick-win Packet modal. Any element can open it with:
+   window.dispatchEvent(new Event("open-packet-modal")) */
+export const OPEN_PACKET_MODAL = "open-packet-modal";
+export const openPacketModal = (e?: { preventDefault: () => void }) => {
+  e?.preventDefault();
+  window.dispatchEvent(new Event(OPEN_PACKET_MODAL));
+};
+
+const DEMO_URL = "https://packet-ui-refresh-demo.vercel.app/";
+
+const COMPETITORS = [
+  { name: "Together AI", domain: "together.ai" },
+  { name: "Fireworks AI", domain: "fireworks.ai" },
+  { name: "Baseten", domain: "baseten.co" },
+  { name: "RunPod", domain: "runpod.io" },
+  { name: "Nebius", domain: "nebius.com" },
+];
+
+export default function PacketModal() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_PACKET_MODAL, onOpen);
+    return () => window.removeEventListener(OPEN_PACKET_MODAL, onOpen);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm sm:p-8"
+      onClick={() => setOpen(false)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="packet-modal-title"
+        className="relative flex max-h-[92vh] w-full max-w-[1060px] flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl sm:flex-row"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* close */}
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="Close"
+          className="absolute right-[14px] top-[14px] z-20 rounded-full bg-black/30 p-2 text-white/85 backdrop-blur-md transition hover:bg-black/50 hover:text-white"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+
+        {/* LEFT — brand hero */}
+        <div className="relative shrink-0 overflow-hidden bg-[#3b3fb6] p-[36px] sm:flex sm:w-[400px] sm:flex-col sm:justify-start">
+          <img alt="" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(20,16,70,0.35)] via-[rgba(20,16,70,0.25)] to-[rgba(20,16,70,0.75)]" />
+          <div className="relative flex flex-col items-start gap-[14px]">
+            <img alt="packet.ai — a hosted.ai project" src="/figma/packet-logo.png" className="h-[28px] w-auto" />
+            <h2 id="packet-modal-title" className="font-sg text-[27px] font-semibold leading-[1.18] tracking-[-0.02em] text-white">
+              Redesigning packet.ai, live and in progress
+            </h2>
+            <div className="flex flex-wrap items-center gap-[8px]">
+              <span className="flex h-[28px] items-center gap-[7px] rounded-full border border-white/20 bg-black/25 px-[11px] backdrop-blur-md">
+                <span className="pulse-dot shrink-0" />
+                <span className="font-dm text-[12px] font-medium leading-none text-white">Ongoing · since August</span>
+              </span>
+              <span className="flex h-[28px] items-center rounded-full border border-white/20 bg-white/10 px-[11px] font-dm text-[12px] font-medium text-white backdrop-blur-md">
+                Research · Design · Branding · Front end
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* RIGHT — content */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex flex-1 flex-col gap-[30px] overflow-y-auto px-[38px] py-[34px]">
+            <section className="flex flex-col gap-[6px]">
+              <h3 className="font-ic text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b5cf0]">The problem</h3>
+              <p className="font-dm text-[15px] leading-[1.6] text-[#1a2230]">
+                packet.ai started as our CEO&rsquo;s weekend project, and it found real product-market fit. I was brought in to
+                redesign it into a product that could grow with that demand.
+              </p>
+            </section>
+
+            <section className="flex flex-col gap-[10px]">
+              <h3 className="font-ic text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b5cf0]">The focus &amp; wins</h3>
+              <div className="grid grid-cols-1 gap-[8px] sm:grid-cols-3">
+                {[
+                  {
+                    title: "Redesigned for scale",
+                    body: "MVP reshaped into a product built to scale.",
+                    icon: (
+                      <>
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 17 12 22 22 17" />
+                        <polyline points="2 12 12 17 22 12" />
+                      </>
+                    ),
+                  },
+                  {
+                    title: "Shipped the front end",
+                    body: "Designed it, then built & shipped the UI myself.",
+                    icon: (
+                      <>
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                      </>
+                    ),
+                  },
+                  {
+                    title: "Single-click deploy",
+                    body: "Token Factory flow: pick a model, deploy, done.",
+                    icon: (
+                      <>
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                      </>
+                    ),
+                  },
+                ].map((w) => (
+                  <div key={w.title} className="flex flex-col gap-[11px] rounded-[14px] border border-black/[0.08] bg-[#f7f7f9] p-[18px]">
+                    <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[11px] bg-[#6b5cf0]/10">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b5cf0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        {w.icon}
+                      </svg>
+                    </span>
+                    <div className="flex flex-col gap-[3px]">
+                      <p className="font-dm text-[14px] font-semibold leading-[1.3] text-[#1a2230]">{w.title}</p>
+                      <p className="font-dm text-[13px] leading-[1.5] text-[#1a2230]/70">{w.body}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="flex flex-col gap-[10px]">
+              <h3 className="font-ic text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b5cf0]">Competitive research</h3>
+              <div className="flex items-center gap-[12px]">
+                <span className="flex items-center">
+                  {COMPETITORS.map((c, i) => (
+                    <img
+                      key={c.name}
+                      alt=""
+                      src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
+                      className={`size-[30px] rounded-full bg-white object-contain p-[3px] ring-2 ring-white shadow-[0_2px_6px_rgba(26,34,48,0.18)] ${i === 0 ? "" : "-ml-[10px]"}`}
+                      style={{ zIndex: COMPETITORS.length - i }}
+                      loading="lazy"
+                    />
+                  ))}
+                </span>
+                <span className="font-dm text-[13px] leading-[1.5] text-[#1a2230]/70">
+                  {COMPETITORS.map((c) => c.name).join(" · ")}
+                </span>
+              </div>
+            </section>
+          </div>
+
+          {/* footer CTA */}
+          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-black/10 px-[38px] py-[20px]">
+            <span className="font-dm text-[12.5px] text-[#5c5c5c]">Opens the prototype in a new tab</span>
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] px-5 py-2.5 font-dm text-[13.5px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(110,90,240,0.6)] transition hover:opacity-90"
+            >
+              View demo ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

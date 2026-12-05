@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import MeshGlobe from "./work/mesh/MeshGlobe";
 import PacketIntro from "./PacketIntro";
 import HoverGlow from "./HoverGlow";
+import PacketModal, { openPacketModal } from "./PacketModal";
 
 /* Exact replica of Figma "Gayathri Kasilingam — simplified" (node 133:2067).
    1440-wide canvas, zoom-scaled to fit the viewport (zoom keeps position:sticky working).
@@ -49,6 +50,9 @@ function SkyVideo() {
         poster="/figma/sky-poster.jpg"
         className="absolute inset-0 h-full w-full object-cover"
       >
+        {/* sharper 1440 cut for tablet/desktop; light 720 cut for phones */}
+        <source src="/figma/sky.webm" type="video/webm" media="(min-width: 768px)" />
+        <source src="/figma/sky.mp4" type="video/mp4" media="(min-width: 768px)" />
         <source src="/figma/sky-720.webm" type="video/webm" />
         <source src="/figma/sky-720.mp4" type="video/mp4" />
       </video>
@@ -445,9 +449,9 @@ function MobileHome({ onResume }: { onResume: () => void }) {
           An <span className="font-pf text-[1.08em] font-normal italic tracking-[-0.04em]">endlessly curious</span> builder shipping interfaces that looked{" "}
           <span className="font-pf text-[1.08em] font-normal italic tracking-[-0.04em]">cared for,</span> while embracing AI as a core creative partner.
         </h1>
-        <div className="mt-[20px] flex items-center gap-[12px] pl-[2px]">
-          <span className="pulse-dot shrink-0" />
-          <p className="font-pf text-[clamp(13.5px,4vw,17px)] font-normal italic leading-[1.2] whitespace-nowrap">Open for product design roles, 📍 San Francisco</p>
+        <div className="mt-[20px] flex items-start gap-[10px] pl-[2px]">
+          <span className="pulse-dot mt-[4px] shrink-0" />
+          <p className="font-jb text-[12.5px] leading-[1.5] tracking-[0.8px] text-white/90">Open for <span className="uppercase">AI-native product builder / designer roles</span>, 📍 San Francisco</p>
         </div>
       </section>
 
@@ -472,7 +476,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         </a>
 
         {/* packet.ai */}
-        <a href="/work/packet_ai" aria-label="Open Packet.ai case study" className="relative block overflow-hidden rounded-[16px] bg-[#3b3fb6]" data-name="Card · Packet.ai (mobile)">
+        <a href="/work/packet_ai" onClick={openPacketModal} aria-label="Open Packet.ai case study" className="relative block overflow-hidden rounded-[16px] bg-[#3b3fb6]" data-name="Card · Packet.ai (mobile)">
           <img alt="" loading="lazy" decoding="async" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(20,16,70,0.45)] via-[rgba(20,16,70,0.15)] to-transparent" />
           <div className="relative flex flex-col items-start gap-[14px] px-[20px] pt-[22px]">
@@ -667,12 +671,15 @@ export default function FigmaHome() {
       </div>
 
       {/* ───────────────── FIXED NAV ───────────────── */}
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled ? "border-b border-black/[0.06] bg-white/90 backdrop-blur-md" : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-[20px] md:px-[40px]">
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className={scrolled ? "px-[18px] pt-[16px] md:px-[32px]" : ""}>
+          <div
+            className={`mx-auto flex items-center justify-between transition-all duration-300 ${
+              scrolled
+                ? "h-[60px] max-w-[1180px] rounded-full border border-white/50 bg-white/65 pl-[22px] pr-[14px] shadow-[0_12px_34px_-10px_rgba(20,30,50,0.28)] backdrop-blur-xl"
+                : "h-[68px] max-w-[1440px] bg-transparent px-[20px] md:px-[40px]"
+            }`}
+          >
           <a href="#top" aria-label="Home" className="flex items-center">
             <img alt="G3" src={scrolled ? "/images/g3-logo-dark.svg" : imgG3Logo} className="h-[36px] w-auto" />
           </a>
@@ -741,6 +748,7 @@ export default function FigmaHome() {
               <span><span className="hidden sm:inline">View </span>Resume</span>
             </button>
           </nav>
+          </div>
         </div>
       </header>
 
@@ -793,18 +801,16 @@ export default function FigmaHome() {
           </div>
 
           {/* tagline */}
-          <div className="absolute left-[53px] top-[356px] flex items-center gap-[16px] pl-[6px]">
+          <div className="absolute left-[53px] top-[356px] flex items-center gap-[14px] pl-[6px] drop-shadow-[0px_2px_4px_rgba(0,0,0,0.3)]">
             <span className="pulse-dot shrink-0" />
-            <p className="font-pf text-[22px] font-normal italic leading-[1.05] tracking-[0px] text-white whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 16, "wdth" 100' }}>
-              Open for product design roles, 📍 San Francisco
-            </p>
+            <p className="font-jb text-[12.5px] font-normal leading-none tracking-[0.9px] text-white/90 whitespace-nowrap">Open for <span className="uppercase">AI-native product builder / designer roles</span>, 📍 San Francisco</p>
           </div>
         </div>
 
         {/* ───────────────── WORK: sticky About (left) + scrolling cards (right) ───────────────── */}
         <div className="relative z-[1] mx-auto flex w-[1336px] items-start gap-[21px] pb-[64px]" style={{ marginLeft: 52 }}>
           {/* LEFT — sticky About card */}
-          <div className="sticky top-[24px] flex w-[374px] shrink-0 flex-col gap-[21px] self-start">
+          <div className="sticky top-[96px] flex w-[374px] shrink-0 flex-col gap-[21px] self-start">
             <svg aria-hidden width="0" height="0" className="pointer-events-none absolute">
               <filter id="glass-refract" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
                 <feTurbulence type="fractalNoise" baseFrequency="0.007 0.009" numOctaves="2" seed="7" result="noise" />
@@ -894,6 +900,7 @@ export default function FigmaHome() {
             {/* Card · Packet.ai (Token Factory) */}
             <a
               href="/work/packet_ai"
+              onClick={openPacketModal}
               aria-label="Open Packet.ai case study"
               className="group relative block h-[520px] w-full shrink-0 overflow-clip rounded-[16px]"
               style={{ cursor: gradientArrowCursor("#8a5cf0", "#46b6e6") }}
@@ -1044,6 +1051,7 @@ export default function FigmaHome() {
         </div>
       </div>
       )}
+      <PacketModal />
     </div>
   );
 }
