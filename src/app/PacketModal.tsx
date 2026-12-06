@@ -10,7 +10,7 @@ export const openPacketModal = (e?: { preventDefault: () => void }) => {
   window.dispatchEvent(new Event(OPEN_PACKET_MODAL));
 };
 
-const DEMO_URL = "https://packet-ui-refresh-demo.vercel.app/";
+const DEMO_URL = "https://packet-ui-refresh-demo.vercel.app/gayakasi-demo";
 
 const COMPETITORS = [
   { name: "Together AI", domain: "together.ai" },
@@ -66,35 +66,29 @@ export default function PacketModal() {
         </button>
 
         {/* LEFT — brand hero */}
-        <div className="relative shrink-0 overflow-hidden bg-[#3b3fb6] p-[36px] sm:flex sm:w-[400px] sm:flex-col sm:justify-start">
+        <div className="relative flex shrink-0 flex-col overflow-hidden bg-[#3b3fb6] p-[36px] sm:w-[400px] sm:justify-between">
           <img alt="" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(20,16,70,0.35)] via-[rgba(20,16,70,0.25)] to-[rgba(20,16,70,0.75)]" />
-          <div className="relative flex flex-col items-start gap-[14px]">
+          <div className="relative flex flex-col items-start gap-[16px]">
             <img alt="packet.ai — a hosted.ai project" src="/figma/packet-logo.png" className="h-[28px] w-auto" />
             <h2 id="packet-modal-title" className="font-sg text-[27px] font-medium leading-[1.18] tracking-[-0.02em] text-white">
               Redesigning packet.ai, live and in progress
             </h2>
-            <div className="flex flex-wrap items-center gap-[8px]">
-              <span className="flex h-[28px] items-center gap-[7px] rounded-full border border-white/20 bg-black/25 px-[11px] backdrop-blur-md">
-                <span className="pulse-dot shrink-0" />
-                <span className="font-dm text-[12px] font-medium leading-none text-white">Ongoing · since August</span>
+          </div>
+          <div className="relative mt-[28px] flex flex-wrap items-center gap-[7px] sm:mt-0">
+            {[
+              { label: "Research", icon: <><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></> },
+              { label: "Design", icon: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></> },
+              { label: "Branding", icon: <><path d="M12 3l1.9 4.8L18.5 9.6l-4.6 1.8L12 16l-1.9-4.6L5.5 9.6l4.6-1.8Z" /></> },
+              { label: "Front end", icon: <><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></> },
+            ].map((r) => (
+              <span key={r.label} className="flex h-[28px] items-center gap-[6px] rounded-full border border-white/20 bg-white/10 pl-[9px] pr-[12px] font-dm text-[12px] font-medium text-white backdrop-blur-md">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  {r.icon}
+                </svg>
+                {r.label}
               </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-[7px]">
-              {[
-                { label: "Research", icon: <><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></> },
-                { label: "Design", icon: <><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></> },
-                { label: "Branding", icon: <><path d="M12 3l1.9 4.8L18.5 9.6l-4.6 1.8L12 16l-1.9-4.6L5.5 9.6l4.6-1.8Z" /></> },
-                { label: "Front end", icon: <><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></> },
-              ].map((r) => (
-                <span key={r.label} className="flex h-[28px] items-center gap-[6px] rounded-full border border-white/20 bg-white/10 pl-[9px] pr-[12px] font-dm text-[12px] font-medium text-white backdrop-blur-md">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    {r.icon}
-                  </svg>
-                  {r.label}
-                </span>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
 
@@ -168,7 +162,7 @@ export default function PacketModal() {
                       key={c.name}
                       alt=""
                       src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
-                      className={`size-[30px] rounded-full bg-white object-contain p-[3px] ring-2 ring-white shadow-[0_2px_6px_rgba(26,34,48,0.18)] ${i === 0 ? "" : "-ml-[10px]"}`}
+                      className={`size-[30px] rounded-full bg-white object-contain p-[3px] ring-1 ring-black/5 shadow-[0_2px_8px_rgba(26,34,48,0.30)] ${i === 0 ? "" : "-ml-[10px]"}`}
                       style={{ zIndex: COMPETITORS.length - i }}
                       loading="lazy"
                     />
@@ -183,7 +177,10 @@ export default function PacketModal() {
 
           {/* footer CTA */}
           <div className="flex shrink-0 items-center justify-between gap-3 border-t border-black/10 px-[38px] py-[20px]">
-            <span className="font-dm text-[12.5px] text-[#5c5c5c]">Opens the prototype in a new tab</span>
+            <span className="flex h-[30px] items-center gap-[8px] rounded-full border border-black/10 bg-[#f7f7f9] px-[13px]">
+              <span className="pulse-dot shrink-0" />
+              <span className="font-dm text-[12.5px] font-medium leading-none text-[#1a2230]">Ongoing</span>
+            </span>
             <a
               href={DEMO_URL}
               target="_blank"
