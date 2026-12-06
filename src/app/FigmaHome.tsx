@@ -371,8 +371,7 @@ function HostedAiCard() {
               <img alt="" className="absolute inset-0 size-full max-w-none object-cover" style={{ filter: "brightness(0) saturate(100%)" }} src={imgHostedAiLogoHorisontalWhite} />
             </div>
             <span
-              className="font-dm block min-w-full text-[24px] font-medium leading-[30.24px] text-[#1a2230]"
-              style={{ fontVariationSettings: '"opsz" 14' }}
+              className="font-on text-[24px] font-medium leading-[30.24px] tracking-[0.48px] block min-w-full text-[#1a2230]"
             >
               {`Could `}
               <span className="font-pf font-medium italic tracking-[-0.02em]">idle GPUs</span>
@@ -461,7 +460,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         <a href="/work/mesh" className="block overflow-hidden rounded-[16px] bg-[#f9fafa] text-[#1a2230]" data-name="Card · hosted.ai (mobile)">
           <div className="flex flex-col items-start gap-[14px] px-[20px] pb-[18px] pt-[22px]">
             <img alt="hosted.ai" src={imgHostedAiLogoHorisontalWhite} className="h-[26px] w-auto" style={{ filter: "brightness(0) saturate(100%)" }} />
-            <h2 className="font-dm text-[21px] font-medium leading-[1.24]" style={{ fontVariationSettings: '"opsz" 14' }}>
+            <h2 className="font-on text-[21px] font-medium leading-[1.26] tracking-[0.01em]">
               Could <span className="font-pf font-medium italic tracking-[-0.02em]">idle GPUs</span> become someone else’s cloud? Designing a{" "}
               <span className="text-[#16a34a]">GPU marketplace</span> from <span className="font-pf font-medium italic tracking-[-0.02em]">zero to revenue</span> in 10 weeks
             </h2>
@@ -487,7 +486,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
                 <span className="font-dm text-[11.5px] font-medium leading-none text-white">Live &amp; ongoing</span>
               </span>
             </div>
-            <h2 className="font-sg text-[25px] font-medium leading-[1.18] tracking-[-0.02em] text-white">Designing GPU compute you can deploy, before your coffee cools.</h2>
+            <h2 className="font-on text-[21px] font-medium leading-[1.26] tracking-[0.01em] text-white">Designing GPU compute you can deploy, before your coffee cools.</h2>
             <MPill dark>SHIPPED BY ME · DEVELOPER TOOLS · RESEARCH</MPill>
             <p className="font-dm text-[13.5px] leading-[1.45] text-white/75">packet.ai — a hosted.ai project. Pick a model, run it serverless or on reserved GPUs, over one OpenAI‑compatible API.</p>
             <div className="flex w-full items-center justify-between">
@@ -530,7 +529,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
               <img alt="" loading="lazy" decoding="async" src={imgImage5} className="size-[40px] object-cover" />
               <p className="font-dm text-[14px] font-bold tracking-[0.02em] text-[#da2034]">TARGET AUSTRALIA</p>
             </div>
-            <h2 className="font-dm text-[21px] font-medium leading-[1.26]" style={{ fontVariationSettings: '"opsz" 14' }}>Could a few user‑generated content photos/videos boost trust, clicks, and revenue?</h2>
+            <h2 className="font-on text-[21px] font-medium leading-[1.26] tracking-[0.01em]">Could a few user‑generated content photos/videos boost trust, clicks, and revenue?</h2>
             <span className="font-ic inline-flex max-w-full items-center rounded-[12px] bg-white px-[12px] py-[7px] text-[11.5px] font-medium leading-[14px] text-black shadow-[3px_3px_10px_rgba(0,0,0,0.18)]">GROWTH DESIGN • A/B TESTS • DATA-DRIVEN UX</span>
             <p className="font-dm text-[13.5px] leading-[1.45] text-[#5c5c5c]">Customers doubt perfection. By showcasing real user photos instead of studio shots, we grounded expectations—and trust soared.</p>
           </div>
@@ -911,15 +910,7 @@ export default function FigmaHome() {
               {/* info — top-left (like the hosted.ai card) */}
               <div className="absolute left-[40px] top-[60px] flex w-[468px] flex-col items-start gap-[18px] text-left">
                 <img loading="lazy" decoding="async" alt="packet.ai — a hosted.ai project" src={imgPacketLogo} className="h-[32px] w-auto" />
-                <p className="font-sg text-[32px] font-medium leading-[38px] tracking-[-0.64px] text-white">
-                  {`Designing `}
-                  <span>GPU compute</span>
-                  {` you can `}
-                  <span>deploy, before your</span>
-                  <br />
-                  <span>coffee</span>
-                  {` cools.`}
-                </p>
+                <p className="font-on text-[24px] font-medium leading-[30.24px] tracking-[0.48px] w-[400px] text-white">Designing GPU compute you can deploy, before your coffee cools.</p>
                 <div className="flex h-[32px] items-center rounded-[14px] border border-white/15 bg-white/[0.07] px-[15px] backdrop-blur-sm">
                   <p className="font-ic text-[13px] font-medium leading-[16.8px] text-white/90 whitespace-nowrap" style={{ fontVariationSettings: '"wdth" 100' }}>SHIPPED BY ME · DEVELOPER TOOLS · RESEARCH</p>
                 </div>
@@ -988,7 +979,7 @@ export default function FigmaHome() {
                       <p className="font-dm shrink-0 text-[16px] font-bold leading-[20.16px] text-[#da2034] whitespace-nowrap" style={{ fontVariationSettings: '"opsz" 14' }}>TARGET AUSTRALIA</p>
                     </div>
                     <div className="flex w-[339px] shrink-0 flex-col items-start">
-                      <p className="font-dm w-[339px] shrink-0 text-[24px] font-medium leading-[30.24px] text-black" style={{ fontVariationSettings: '"opsz" 14' }}>Could a few user‑generated content photos/videos boost trust, clicks, and revenue?</p>
+                      <p className="font-on text-[24px] font-medium leading-[30.24px] tracking-[0.48px] w-[339px] shrink-0 text-black">Could a few user‑generated content photos/videos boost trust, clicks, and revenue?</p>
                     </div>
                     <div className="flex h-[31.797px] w-[331px] shrink-0 items-center rounded-[14px] bg-white px-[15px] pb-[7px] pt-[8px] drop-shadow-[6px_4px_7.2px_rgba(0,0,0,0.25)]">
                       <p className="font-ic shrink-0 text-center text-[14px] font-medium leading-[16.8px] text-black whitespace-pre" style={{ fontVariationSettings: '"wdth" 100' }}>{`GROWTH DESIGN  • A/B TESTS • DATA-DRIVEN UX`}</p>
