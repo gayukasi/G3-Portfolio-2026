@@ -78,11 +78,11 @@ export default function SiteHeader({ light = false, hideLogo = false }: { light?
   return (
     <>
       <header className={`sticky top-0 z-50 border-b backdrop-blur-md ${bar}`}>
-        <nav className={`mx-auto flex h-16 max-w-[1100px] items-center justify-between px-5 md:px-8 ${hideLogo ? "xl:justify-end" : ""}`}>
+        <nav className={`mx-auto flex h-16 max-w-[1100px] items-center justify-between px-5 md:px-8 ${hideLogo ? "xl:max-w-none xl:justify-end xl:px-10" : ""}`}>
           <Link href="/" className={`flex items-center ${hideLogo ? "xl:hidden" : ""}`}>
             <img src={light ? "/images/g3-logo-dark.svg" : "/images/g3-logo.svg"} alt="G3 — Gayathri Kasilingam" style={{ height: 28, width: "auto" }} />
           </Link>
-          <div className="flex items-center gap-3 md:gap-4">
+          <div className="flex items-center gap-2 md:gap-2.5">
             <Link href="/about" className={`hidden text-[13px] transition-colors sm:inline ${link}`}>
               About Me
             </Link>

@@ -208,8 +208,8 @@ export default function MeshCase() {
           <MeshGlobe />
           <div className="relative z-10 flex items-start pb-8 pt-8 md:absolute md:inset-0 md:pb-0 md:pt-24">
             <div className="mx-auto flex w-full max-w-[1100px] px-5 md:px-8">
-              <div className="max-w-[680px]">
-                <h1 style={dm} className="text-[30px] font-medium leading-[1.12] tracking-[-0.01em] text-[#1a1a1a] md:text-[48px] md:leading-[1.08]">
+              <div className="max-w-[500px] lg:max-w-[560px]">
+                <h1 style={dm} className="text-[24px] font-medium leading-[1.15] tracking-[-0.01em] text-[#1a1a1a] md:text-[40px] md:leading-[1.1] lg:text-[44px]">
                   Could idle GPUs become someone else’s cloud?{" "}
                   <span className="text-[#16a34a]">Designing a GPU marketplace</span> from zero to revenue in 10 weeks
                 </h1>
@@ -478,42 +478,43 @@ export default function MeshCase() {
 
         <div className="relative mx-auto max-w-[1100px] px-5 py-16 md:px-8 md:py-24">
           <div className="w-full md:max-w-[58%]">
-            <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#4ade80]">Work with me</p>
-            <h2 style={grotesk} className="mt-4 text-[30px] font-medium leading-[1.15] text-white md:text-[42px]">
-              Have a <span className="mr-[0.3em] text-[#4ade80]">0→1</span>idea? Let&rsquo;s get it{" "}
-              <span className="font-pf font-medium italic tracking-[-0.02em]">live.</span>
+            <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-white/50">Work with me</p>
+            <h2 style={grotesk} className="mt-4 text-[20px] font-medium leading-[1.3] text-white">
+              Have a <span className="mr-[0.3em]">0→1</span>idea? Let&rsquo;s build it together.
             </h2>
             <p className="mt-5 max-w-[520px] text-[15px] leading-[1.6] text-white/65">
               I take products from a fuzzy brief to real users: research, design, frontend and QA in one tight loop.
               Fast to ship, with no shortcuts on quality.
             </p>
 
-            <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="mt-10 max-w-[560px] divide-y divide-white/10">
               {[
                 {
-                  t: <>Ship in <span className="font-pf font-medium italic">weeks</span></>,
+                  t: <>Ship in weeks</>,
                   b: "Mesh went from a blank page to paying customers in 10 weeks.",
                   icon: <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />,
                 },
                 {
-                  t: <>Quality <span className="font-pf font-medium italic">built in</span></>,
+                  t: <>Quality built in</>,
                   b: "One owner from research to QA, so nothing gets lost in handoff.",
                   icon: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></>,
                 },
                 {
-                  t: <><span className="font-pf font-medium italic">Live,</span> not just Figma</>,
+                  t: <>Live, not just Figma</>,
                   b: "AI-assisted workflows turn designs into production code, fast.",
                   icon: <><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></>,
                 },
               ].map((s, i) => (
-                <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#4ade80]/10 text-[#4ade80]">
-                    <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      {s.icon}
-                    </svg>
-                  </span>
-                  <h3 style={grotesk} className="mt-4 text-[17px] font-medium text-white">{s.t}</h3>
-                  <p className="mt-2 text-[13px] leading-[1.55] text-white/60">{s.b}</p>
+                <div key={i} className="py-6 first:pt-0 last:pb-0">
+                  <div className="flex items-center gap-3">
+                    <span className="shrink-0 text-white" aria-hidden>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        {s.icon}
+                      </svg>
+                    </span>
+                    <h3 style={grotesk} className="text-[19px] font-medium text-white">{s.t}</h3>
+                  </div>
+                  <p className="mt-2 pl-8 text-[14px] leading-[1.6] text-white/60">{s.b}</p>
                 </div>
               ))}
             </div>
@@ -521,9 +522,9 @@ export default function MeshCase() {
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <a
                 href="mailto:gayathrikasilingam@gmail.com"
-                className="rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#0e0e10] transition-colors hover:bg-[#4ade80]"
+                className="rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#0e0e10] transition-colors hover:bg-white/90"
               >
-                Let&rsquo;s build together →
+                Let&rsquo;s talk →
               </a>
               <a
                 href="https://www.linkedin.com/in/gayathrikasilingam/"
