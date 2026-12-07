@@ -705,21 +705,54 @@ function CraftTile({ item, className = "", style }: { item: CraftItem; className
   );
 }
 
-/* Compact version of the About page's "Design it / Code it / Ship it / Run the tests" strip. */
-const MAKE_STEPS = ["Design it", "Code it", "Ship it", "Run the tests"];
-function MakeStrip({ className = "" }: { className?: string }) {
+/* ── Footer: label / value pairs + link row, on the same white dotted surface as the AI Slop section ── */
+const EMAIL = "gayathrikasilingam@gmail.com";
+function SiteFooter({ onResume, compact = false }: { onResume: () => void; compact?: boolean }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+  const label = `font-dm text-[#1a2230]/50 ${compact ? "text-[15px]" : "text-[17px]"}`;
+  const value = `font-dm font-medium text-[#1a2230] ${compact ? "text-[18px] leading-[1.35]" : "text-[21px] leading-[1.4]"}`;
+  const ext = "font-dm inline-flex items-center gap-[4px] font-medium text-[#1a2230] transition-opacity hover:opacity-60";
   return (
-    <ol className={`flex flex-wrap items-center gap-[6px] ${className}`} aria-label="How I work">
-      {MAKE_STEPS.map((t, i) => (
-        <li key={t} className="flex items-center gap-[6px]">
-          <span className="font-jb flex h-[28px] items-center gap-[7px] rounded-full border border-white/30 bg-white/10 px-[11px] text-[11px] uppercase tracking-[1.2px] text-white/90 backdrop-blur-sm">
-            <span className="text-white/55">{String(i + 1).padStart(2, "0")}</span>
-            {t}
-          </span>
-          {i < MAKE_STEPS.length - 1 && <span aria-hidden className="text-[11px] text-white/50">→</span>}
-        </li>
-      ))}
-    </ol>
+    <footer data-surface="light" data-name="Footer" className={`relative z-[1] ${compact ? "-mx-[16px] px-[20px] pb-[32px] pt-[72px]" : "w-[1440px] pb-[44px] pt-[120px]"}`}>
+      <div aria-hidden className={`absolute inset-y-0 -z-10 ${compact ? "inset-x-0" : "-left-[2000px] -right-[2000px]"}`} style={DOT_GRID} />
+      <div className={compact ? "" : "mx-auto w-[1336px]"} style={compact ? undefined : { marginLeft: 52 }}>
+        <dl className={`flex flex-col ${compact ? "gap-[26px]" : "gap-[34px]"}`} style={{ fontVariationSettings: '"opsz" 14' }}>
+          <div className="flex flex-col gap-[6px]">
+            <dt className={label}>Gayathri is open to</dt>
+            <dd className={value}>AI-native product builder / designer roles</dd>
+          </div>
+          <div className="flex flex-col gap-[6px]">
+            <dt className={label}>She&apos;s based in</dt>
+            <dd className={value}>San Francisco</dd>
+          </div>
+          <div className="flex flex-col gap-[6px]">
+            <dt className={label}>Get in touch</dt>
+            <dd className={`${value} flex items-center gap-[10px]`}>
+              <a href={`mailto:${EMAIL}`} className="transition-opacity hover:opacity-60">{EMAIL}</a>
+              <button type="button" onClick={copy} aria-label="Copy email" className="inline-flex items-center gap-[6px] rounded-md p-[4px] text-[#1a2230]/60 transition hover:bg-black/5 hover:text-[#1a2230]">
+                <CopyIcon />
+                {copied && <span className="font-dm text-[13px] font-normal">Copied</span>}
+              </button>
+            </dd>
+          </div>
+        </dl>
+        <div className={`flex border-t border-black/[0.08] ${compact ? "mt-[64px] flex-col-reverse gap-[18px] pt-[20px] text-[15px]" : "mt-[120px] items-center justify-between pt-[24px] text-[17px]"}`}>
+          <p className="font-dm text-[#1a2230]/70">© 2026 Gayathri Kasilingam + her hazelnut lattes ☕</p>
+          <nav className={`flex flex-wrap ${compact ? "gap-x-[22px] gap-y-[10px]" : "gap-[48px]"}`}>
+            <a href="https://www.linkedin.com/in/gayathrikasilingam/" target="_blank" rel="noopener noreferrer" className={ext}>LinkedIn <span aria-hidden>↗</span></a>
+            <a href="https://gayathrikasilingam.substack.com/" target="_blank" rel="noopener noreferrer" className={ext}>Substack <span aria-hidden>↗</span></a>
+            <button type="button" onClick={onResume} className={ext}>Resume <span aria-hidden>↗</span></button>
+          </nav>
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -762,7 +795,6 @@ function MobileHome({ onResume }: { onResume: () => void }) {
           <span className="pulse-dot mt-[4px] shrink-0" />
           <p className="font-jb text-[12.5px] leading-[1.5] tracking-[0.8px] text-white/90">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco</span></p>
         </div>
-        <MakeStrip className="mt-[16px]" />
       </section>
 
       {/* ── Work ── */}
@@ -899,22 +931,8 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         </a>
       </section>
 
-      {/* ── Let's chat ── */}
-      <footer className="relative -mx-[16px] border-t border-white/10 bg-gradient-to-b from-[rgba(6,9,16,0.32)] via-[rgba(6,9,16,0.55)] to-[rgba(6,9,16,0.85)] px-[24px] pt-[64px]" data-name="Let's chat (mobile footer)">
-        <p className="font-sg text-[40px] font-medium leading-[1.1] tracking-[-0.02em]">
-          Let&apos;s <span className="font-pf italic tracking-[-0.055em]">chat</span>.
-        </p>
-        <p className="font-sg mt-[16px] max-w-[320px] text-[14px] leading-[1.6] text-white/60">Let&apos;s talk about Design, Art, Music — or just drop in to say Hi! 👋</p>
-        <a href="mailto:gayathrikasilingam@gmail.com" className="font-sg mt-[18px] inline-block text-[14px] text-white/75 underline decoration-white/25 underline-offset-4">gayathrikasilingam@gmail.com</a>
-        <div className="mt-[22px] flex gap-[10px]">
-          <a href="https://www.linkedin.com/in/gayathrikasilingam/" target="_blank" rel="noopener noreferrer" className="font-sg inline-flex h-[44px] items-center rounded-full border border-white/25 px-[18px] text-[14px] font-medium">LinkedIn →</a>
-          <button type="button" onClick={onResume} className="font-sg inline-flex h-[44px] items-center rounded-full border border-white/25 px-[18px] text-[14px] font-medium">Resume →</button>
-        </div>
-        <div className="-mx-[24px] mt-[64px] flex flex-col gap-[6px] border-t border-white/10 px-[24px] py-[20px]">
-          <p className="font-sg text-[14px] font-medium tracking-[3px]">G. KASILINGAM</p>
-          <p className="font-jb text-[10.5px] text-white/35">© 2026 Gayathri Kasilingam + her hazelnut lattes ☕</p>
-        </div>
-      </footer>
+      {/* ── Footer ── */}
+      <SiteFooter onResume={onResume} compact />
     </div>
   );
 }
@@ -1015,7 +1033,6 @@ export default function FigmaHome() {
             <span className="pulse-dot shrink-0" />
             <p className="font-jb text-[12.5px] font-normal leading-none tracking-[0.9px] text-white/90 whitespace-nowrap">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco</span></p>
           </div>
-          <MakeStrip className="absolute left-[56px] top-[388px]" />
         </div>
 
         {/* ───────────────── WORK: sticky About (left) + scrolling cards (right) ───────────────── */}
@@ -1239,30 +1256,8 @@ export default function FigmaHome() {
           ))}
         </div>
 
-        {/* ───────────────── Footer "Let's chat" ───────────────── */}
-        <div className="relative h-[679px] w-[1440px]" data-name="Let's chat (footer)">
-          {/* sky shows through; dark gradient keeps the text legible */}
-          <div className="absolute inset-y-0 left-0 -right-[2000px] bg-gradient-to-b from-[rgba(6,9,16,0.32)] via-[rgba(6,9,16,0.55)] to-[rgba(6,9,16,0.85)]" />
-          <div className="absolute left-0 top-[24px] h-[655px] w-[1440px] border-t border-[rgba(255,255,255,0.1)] border-solid">
-            <p className="font-sg absolute left-[704.36px] top-[126.13px] text-[0px] font-medium leading-[0] tracking-[-0.88px] text-white whitespace-nowrap">
-              <span className="leading-[66px] text-[44px]">{`Let's `}</span>
-              <span className="font-pf italic leading-[66px] text-[44px] tracking-[-0.055em]">chat</span>
-              <span className="leading-[66px] text-[44px]">.</span>
-            </p>
-            <p className="font-sg absolute left-[704.36px] top-[208.13px] w-[320px] text-[13px] font-normal leading-[22.1px] text-[rgba(255,255,255,0.55)]">{`Let's talk about Design, Art, Music — or just drop in to say Hi! 👋`}</p>
-            <p className="font-sg absolute left-[704.36px] top-[269.13px] text-[13px] font-normal leading-[19.5px] text-[rgba(255,255,255,0.6)] whitespace-nowrap">gayathrikasilingam@gmail.com</p>
-            <div className="absolute left-[704.36px] top-[313.13px] h-[38px] w-[101px] rounded-[16777200px] border border-[rgba(255,255,255,0.2)] border-solid">
-              <p className="font-sg absolute left-[16px] top-[8px] text-[13px] font-medium leading-[19.5px] text-white whitespace-nowrap">LinkedIn →</p>
-            </div>
-            <div className="absolute left-[817.36px] top-[313.13px] h-[38px] w-[98px] rounded-[16777200px] border border-[rgba(255,255,255,0.2)] border-solid">
-              <p className="font-sg absolute left-[16px] top-[8px] text-[13px] font-medium leading-[19.5px] text-white whitespace-nowrap">Resume →</p>
-            </div>
-            <div className="absolute left-0 top-[477.27px] h-[64px] w-[1440px] border-t border-[rgba(255,255,255,0.1)] border-solid whitespace-nowrap">
-              <p className="font-sg absolute left-[32px] top-[20px] text-[15px] font-medium leading-[22.5px] tracking-[3px] text-white">G. KASILINGAM</p>
-              <p className="font-jb absolute left-[1089px] top-[23.5px] text-[10.5px] font-normal leading-[15.75px] text-[rgba(255,255,255,0.3)]">© 2026 Gayathri Kasilingam + her hazelnut lattes ☕</p>
-            </div>
-          </div>
-        </div>
+        {/* ───────────────── Footer ───────────────── */}
+        <SiteFooter onResume={openResume} />
       </div>
       )}
       <PacketModal />
