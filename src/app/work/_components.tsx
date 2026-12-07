@@ -257,7 +257,7 @@ export function CaseFooter({
   next: { href: string; kicker: string; title: string };
 }) {
   return (
-    <footer className="border-t border-white/10 bg-[#0c2b29]">
+    <footer className="border-t border-white/10 bg-[#0e0e10]">
       <div className="mx-auto max-w-[1100px] px-5 py-14 md:px-8 md:py-20">
         <Link href={next.href} className="group block">
           <span className="mono text-[11px] uppercase tracking-[0.2em] text-white/50">
@@ -280,7 +280,7 @@ export function CaseFooter({
               href="https://www.linkedin.com/in/gayathrikasilingam/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0c2b29]"
+              className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0e0e10]"
             >
               LinkedIn →
             </a>
@@ -288,13 +288,13 @@ export function CaseFooter({
               href="https://docs.google.com/document/d/1dlznaTSf9RsZ2UHsXq9CVpISUCR7dwRYrii5sN3JdMU/edit?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0c2b29]"
+              className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0e0e10]"
             >
               Resume →
             </a>
             <Link
               href="/"
-              className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0c2b29]"
+              className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0e0e10]"
             >
               ↑ Back to home
             </Link>

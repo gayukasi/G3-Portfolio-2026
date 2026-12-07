@@ -307,12 +307,12 @@ export default function AboutPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 bg-[#0c2b29]">
+      <footer className="border-t border-white/10 bg-[#0e0e10]">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-4 px-5 py-8 md:px-8">
           <div className="flex flex-wrap gap-3">
-            <a href="https://www.linkedin.com/in/gayathrikasilingam/" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0c2b29]">LinkedIn →</a>
-            <a href="https://docs.google.com/document/d/1dlznaTSf9RsZ2UHsXq9CVpISUCR7dwRYrii5sN3JdMU/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0c2b29]">Resume →</a>
-            <Link href="/" className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0c2b29]">↑ Back to home</Link>
+            <a href="https://www.linkedin.com/in/gayathrikasilingam/" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0e0e10]">LinkedIn →</a>
+            <a href="https://docs.google.com/document/d/1dlznaTSf9RsZ2UHsXq9CVpISUCR7dwRYrii5sN3JdMU/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0e0e10]">Resume →</a>
+            <Link href="/" className="rounded-full border border-white/20 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-white hover:text-[#0e0e10]">↑ Back to home</Link>
           </div>
           <p className="mono text-[10.5px] text-white/30">© 2026 Gayathri Kasilingam + her hazelnut lattes ☕</p>
         </div>
