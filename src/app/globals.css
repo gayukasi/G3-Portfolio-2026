@@ -286,3 +286,6 @@ body {
   .pk-item, .pk-play .pk-item { animation: none; opacity: 1; }
   .pk-mist, .pk-play .pk-mist { animation: none; opacity: 0; }
 }
+
+/* lock page scroll while the password gate is up */
+html:has(.gate-open) { overflow: hidden; }

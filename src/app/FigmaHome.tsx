@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import SiteHeader from "./SiteHeader";
 import MeshGlobe from "./work/mesh/MeshGlobe";
 import PacketIntro from "./PacketIntro";
 import HoverGlow from "./HoverGlow";
@@ -29,7 +30,6 @@ const imgVideo = "/figma/canva-video.webp";
 const imgImage5 = "/figma/target-logo5.webp";
 const imgImage6 = "/figma/target-img6.webp";
 const imgLetsChatFooter = "/figma/footer-bg.webp";
-const imgG3Logo = "/figma/g3-logo.svg";
 const imgVector = "/figma/v-copy1.svg";
 const imgVector1 = "/figma/v-copy2.svg";
 const imgVector2 = "/figma/v-file1.svg";
@@ -66,23 +66,6 @@ function CopyIcon() {
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-    </svg>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="m22 7-10 6L2 7" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
     </svg>
   );
 }
@@ -394,7 +377,7 @@ function HostedAiCard() {
             <BrandTrio />
           </div>
           <div className="flex h-[50px] w-[343px] shrink-0 flex-col items-start">
-            <p className="font-dm w-[343px] shrink-0 text-[14px] font-normal leading-[17.64px] tracking-[0.28px] text-[#5c5c5c]" style={{ fontVariationSettings: '"opsz" 14' }}>GPU Marketplace built for Cloudfest 2026, making revenue right away with 300+ signups.</p>
+            <p className="font-dm w-[343px] shrink-0 text-[14px] font-normal leading-[17.64px] tracking-[0.28px] text-[#5c5c5c]" style={{ fontVariationSettings: '"opsz" 14' }}>GPU Marketplace built for CloudFest 2026, making revenue right away with 350+ signups.</p>
           </div>
         </div>
       </div>
@@ -413,6 +396,332 @@ const glass: React.CSSProperties = {
   WebkitBackdropFilter: "blur(14px) saturate(1.6)",
   boxShadow: "0 18px 44px rgba(17,24,39,0.22)",
 };
+
+/* ── Craft: interaction + UI snippets shown after the project cards ──
+   Full-bleed justified grid: each row's tiles share one height and fill the width edge to edge. */
+type CraftItem = { kind: "video" | "image" | "youtube"; src: string; poster?: string; aspect: number; label: string };
+const CRAFT_ROWS: CraftItem[][] = [
+  [
+    { kind: "video", src: "/images/craft/gpuaas-promise.mp4", poster: "/images/craft/gpuaas-promise-poster.jpg", aspect: 1466 / 1080, label: "GPUaaS · five-point promise" },
+    { kind: "image", src: "/images/craft/sbh-home.webp", aspect: 1600 / 1060, label: "SBH · home" },
+  ],
+  [
+    { kind: "youtube", src: "CHLQYNqfcDY", aspect: 16 / 9, label: "Doodling · relax & unwind" },
+    { kind: "video", src: "/images/craft/bradman.mp4", poster: "/images/craft/bradman-poster.jpg", aspect: 810 / 1080, label: "Bradman" },
+  ],
+];
+const CRAFT = CRAFT_ROWS.flat();
+
+/** Runs `onChange(true/false)` as the element enters/leaves the viewport, so off-screen loops don't burn CPU/battery. */
+function useInView<T extends Element>(onChange: (visible: boolean) => void) {
+  const ref = useRef<T>(null);
+  const cb = useRef(onChange);
+  cb.current = onChange;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => cb.current(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
+function CraftVideo({ src, poster }: { src: string; poster?: string }) {
+  const ref = useInView<HTMLVideoElement>((on) => (on ? ref.current?.play().catch(() => {}) : ref.current?.pause()));
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" className="size-full object-cover" />;
+}
+
+/** Muted, looping, chrome-less YouTube embed; paused via the iframe API when off screen. */
+function CraftYouTube({ id, label }: { id: string; label: string }) {
+  const ref = useInView<HTMLIFrameElement>((on) =>
+    ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: on ? "playVideo" : "pauseVideo", args: [] }), "*"),
+  );
+  const qs = `autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
+  return (
+    <iframe
+      ref={ref}
+      title={label}
+      src={`https://www.youtube-nocookie.com/embed/${id}?${qs}`}
+      loading="lazy"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      className="pointer-events-none size-full scale-[1.01] border-0"
+    />
+  );
+}
+
+/* ── Kimi K3 launch-modal redesign: two clips in a carousel ──
+   Clip 1 plays as the section scrolls in, captions follow its playhead, then it slides to clip 2 and loops.
+   Caption times are the clip's real frame boundaries (the GIF-to-MP4 conversion keeps them). */
+type KimiSlide = { src: string; poster: string; alt: string; tab: string; captions: { t: number; text: string }[] };
+const KIMI_SLIDES: KimiSlide[] = [
+  {
+    src: "/images/craft/kimi-k3-before-after.mp4",
+    poster: "/images/craft/kimi-k3-before-after-poster.jpg",
+    alt: "The old Kimi K3 announcement modal is replaced, after a prompt to Claude Code, by a redesigned launch modal with use cases and clear calls to action.",
+    tab: "Before → after",
+    captions: [
+      { t: 0, text: "Before: one wall of text and a lone “Got it”" },
+      { t: 2.6, text: "What I asked for" },
+      { t: 7.05, text: "Claude builds it in the codebase" },
+      { t: 8.85, text: "Home opens" },
+      { t: 9.69, text: "After: a launch modal with a way in" },
+    ],
+  },
+  {
+    src: "/images/craft/kimi-k3-what-changed.mp4",
+    poster: "/images/craft/kimi-k3-what-changed-poster.jpg",
+    alt: "The redesigned Kimi K3 modal with seven numbered callouts explaining each design decision.",
+    tab: "What changed",
+    captions: [{ t: 0, text: "What changed: seven decisions in one modal" }],
+  },
+];
+
+/** White dotted-grid surface: the sky ends where the AI Slop section begins. */
+const DOT_GRID: React.CSSProperties = {
+  backgroundColor: "#ffffff",
+  backgroundImage: "radial-gradient(rgba(26,34,48,0.16) 1px, transparent 1.2px)",
+  backgroundSize: "22px 22px",
+};
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const f = () => setReduced(m.matches);
+    f();
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  return reduced;
+}
+
+const captionAt = (s: KimiSlide, t: number) => s.captions.reduce((i, c, j) => (t >= c.t ? j : i), 0);
+const fadeIn = (el: HTMLElement | null) => {
+  el?.animate([{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "ease-out" });
+};
+
+function KimiShowcase({ compact = false, title }: { compact?: boolean; title?: React.ReactNode }) {
+  const reduced = useReducedMotion();
+  const [slide, setSlide] = useState(0);
+  const [cap, setCap] = useState(0);
+  const wrap = useRef<HTMLDivElement>(null);
+  const vids = useRef<(HTMLVideoElement | null)[]>([]);
+  const bars = useRef<(HTMLSpanElement | null)[]>([]);
+  const active = useRef(0);
+
+  const play = (i: number) => {
+    active.current = i;
+    vids.current.forEach((v, j) => {
+      if (!v) return;
+      if (j === i) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      } else v.pause();
+    });
+    bars.current.forEach((b, j) => b && (b.style.transform = `scaleX(${j < i ? 1 : 0})`));
+    setSlide(i);
+    setCap(0);
+  };
+
+  // Scrolling in restarts from clip 1; scrolling out pauses.
+  useEffect(() => {
+    if (reduced) return;
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play(0) : vids.current.forEach((v) => v?.pause())), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduced]);
+
+  // Follow the playhead: caption index + tab progress bar (rAF for smoothness, timeupdate as a fallback when rAF is throttled).
+  const sync = () => {
+    const i = active.current;
+    const v = vids.current[i];
+    if (!v || !v.duration) return;
+    setCap(captionAt(KIMI_SLIDES[i], v.currentTime));
+    const b = bars.current[i];
+    if (b) b.style.transform = `scaleX(${v.currentTime / v.duration})`;
+  };
+  useEffect(() => {
+    if (reduced) return;
+    let raf = 0;
+    const tick = () => {
+      sync();
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reduced]);
+
+  // Desktop: the clip takes the right 75% and is sized from the window height so it fits one screen below the 68px nav.
+  const [clipW, setClipW] = useState(954);
+  useEffect(() => {
+    if (compact) return;
+    const fit = () => {
+      const z = Math.min(1, window.innerWidth / 1440); // matches the page's design zoom
+      const availH = (window.innerHeight - 68 - 56) / z;
+      setClipW(Math.round(Math.max(640, Math.min(954, availH * 1.6))));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [compact]);
+  const pad = compact ? "px-[20px]" : "";
+
+  if (reduced) {
+    // Static version: both clips stacked, user-started, every caption visible.
+    return (
+      <div className="flex flex-col gap-[32px]" data-name="Kimi K3 showcase (reduced motion)">
+        {title}
+        {KIMI_SLIDES.map((s) => (
+          <figure key={s.src} className="m-0">
+            <video src={s.src} poster={s.poster} aria-label={s.alt} controls muted playsInline preload="metadata" className="block aspect-[16/10] w-full bg-black" />
+            <figcaption className={`${pad} pt-[16px]`}>
+              <ol className="font-sg flex flex-col gap-[6px] text-[15px] leading-[1.45] text-[#1a2230]/85">
+                {s.captions.map((c) => <li key={c.text}>{c.text}</li>)}
+              </ol>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    );
+  }
+
+  const s = KIMI_SLIDES[slide];
+  const clip = (
+    <div
+      className={`relative overflow-hidden bg-black ${compact ? "" : "rounded-[12px] shadow-[0_24px_60px_-20px_rgba(17,24,39,0.35)] ring-1 ring-black/10"}`}
+      style={compact ? undefined : { width: clipW }}
+    >
+      <div className="flex transition-transform duration-700 ease-[cubic-bezier(.22,.61,.36,1)]" style={{ transform: `translateX(-${slide * 100}%)` }}>
+        {KIMI_SLIDES.map((k, i) => (
+          <video
+            key={k.src}
+            ref={(el) => { vids.current[i] = el; }}
+            src={k.src}
+            poster={k.poster}
+            aria-label={k.alt}
+            aria-hidden={i !== slide}
+            muted
+            playsInline
+            preload="metadata"
+            onTimeUpdate={sync}
+            onEnded={() => play((i + 1) % KIMI_SLIDES.length)}
+            className="block aspect-[16/10] w-full shrink-0 object-cover"
+          />
+        ))}
+      </div>
+    </div>
+  );
+  const caption = (
+    <p aria-live="polite" className={`font-sg text-[#1a2230] ${compact ? "min-h-[48px] text-[17px] leading-[1.4]" : "text-[22px] leading-[1.35] tracking-[-0.2px]"}`}>
+      <span key={`${slide}-${cap}`} ref={fadeIn} className="inline-block">{s.captions[cap].text}</span>
+    </p>
+  );
+  const bar = (i: number) => (
+    <span className="h-[2px] w-full overflow-hidden rounded-full bg-[#1a2230]/15">
+      <span ref={(el) => { bars.current[i] = el; }} className="block h-full w-full origin-left scale-x-0 bg-[#1a2230]" />
+    </span>
+  );
+  const tabClass = (i: number) =>
+    `font-jb flex flex-col gap-[8px] whitespace-nowrap text-left text-[10px] uppercase leading-[15px] tracking-[1.6px] transition-colors ${
+      i === slide ? "text-[#1a2230]" : "text-[#1a2230]/45 hover:text-[#1a2230]/75"
+    }`;
+
+  if (compact) {
+    // Mobile: clip, then caption, then tabs — stacked, captions below the clip.
+    return (
+      <div ref={wrap} data-name="Kimi K3 showcase">
+        {clip}
+        <div className="flex flex-col gap-[14px] px-[20px] pt-[18px]">
+          {caption}
+          <div className="flex gap-[18px]" role="tablist" aria-label="Kimi K3 clips">
+            {KIMI_SLIDES.map((k, i) => (
+              <button key={k.src} type="button" role="tab" aria-selected={i === slide} onClick={() => play(i)} className={`${tabClass(i)} min-w-0 flex-1`}>
+                <span>{String(i + 1).padStart(2, "0")} · {k.tab}</span>
+                {bar(i)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Desktop: 25 / 75 split — title, sections and subtitles on the left; the clip on the right.
+  return (
+    <div ref={wrap} className="flex items-stretch gap-[48px]" data-name="Kimi K3 showcase">
+      <div className="flex w-[25%] shrink-0 flex-col justify-between py-[4px]">
+        {title}
+        <div className="flex flex-col gap-[26px]" role="tablist" aria-label="Kimi K3 clips">
+          {KIMI_SLIDES.map((k, i) => (
+            <div key={k.src} className="flex flex-col gap-[14px]">
+              <button type="button" role="tab" aria-selected={i === slide} onClick={() => play(i)} className={tabClass(i)}>
+                <span>{String(i + 1).padStart(2, "0")} · {k.tab}</span>
+                {bar(i)}
+              </button>
+              {i === slide && caption}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex min-w-0 flex-1 justify-end">{clip}</div>
+    </div>
+  );
+}
+
+function CraftTitle({ className = "" }: { className?: string }) {
+  return (
+    <h2 className={`font-sg font-medium text-[#1a2230] ${className}`}>
+      AI <span className="font-pf italic tracking-[-0.055em]">Slop</span> to AI <span className="font-pf italic tracking-[-0.055em]">Slaps</span>
+    </h2>
+  );
+}
+
+function CraftBlurb({ className = "" }: { className?: string }) {
+  return (
+    <p className={`font-dm text-[15px] leading-[1.55] text-[#5c5c5c] ${className}`} style={{ fontVariationSettings: '"opsz" 14' }}>
+      I use AI-assisted workflows to de-slop-ify user experiences, in visual craft and usability, so they drive value and preserve trust and originality
+      without compromising on speed or efficiency.
+    </p>
+  );
+}
+
+function CraftTile({ item, className = "", style }: { item: CraftItem; className?: string; style?: React.CSSProperties }) {
+  return (
+    <figure className={`group relative m-0 overflow-hidden bg-black ${className}`} style={style}>
+      {item.kind === "video" ? (
+        <CraftVideo src={item.src} poster={item.poster} />
+      ) : item.kind === "youtube" ? (
+        <CraftYouTube id={item.src} label={item.label} />
+      ) : (
+        <img loading="lazy" decoding="async" alt={item.label} src={item.src} className="size-full object-cover" />
+      )}
+      <figcaption className="font-jb pointer-events-none absolute bottom-[14px] left-[14px] rounded-full bg-black/45 px-[10px] py-[5px] text-[10px] uppercase leading-none tracking-[1.2px] text-white/85 opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+        {item.label}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* Compact version of the About page's "Design it / Code it / Ship it / Run the tests" strip. */
+const MAKE_STEPS = ["Design it", "Code it", "Ship it", "Run the tests"];
+function MakeStrip({ className = "" }: { className?: string }) {
+  return (
+    <ol className={`flex flex-wrap items-center gap-[6px] ${className}`} aria-label="How I work">
+      {MAKE_STEPS.map((t, i) => (
+        <li key={t} className="flex items-center gap-[6px]">
+          <span className="font-jb flex h-[28px] items-center gap-[7px] rounded-full border border-white/30 bg-white/10 px-[11px] text-[11px] uppercase tracking-[1.2px] text-white/90 backdrop-blur-sm">
+            <span className="text-white/55">{String(i + 1).padStart(2, "0")}</span>
+            {t}
+          </span>
+          {i < MAKE_STEPS.length - 1 && <span aria-hidden className="text-[11px] text-white/50">→</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 function MPill({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
@@ -446,13 +755,14 @@ function MobileHome({ onResume }: { onResume: () => void }) {
           <MAvatar src={imgImage63} className="-ml-[10px] bg-[#2a1a49]" />
         </div>
         <h1 className="font-dm mt-[16px] text-[clamp(29px,8.4vw,38px)] font-medium leading-[1.14] tracking-[-0.01em]" style={{ fontVariationSettings: '"opsz" 14' }}>
-          An <span className="font-pf text-[1.08em] font-normal italic tracking-[-0.04em]">endlessly curious</span> builder shipping interfaces that looked{" "}
+          An <span className="font-pf text-[1.08em] font-normal italic tracking-[-0.04em]">endlessly curious</span> builder shipping interfaces that look{" "}
           <span className="font-pf text-[1.08em] font-normal italic tracking-[-0.04em]">cared for,</span> while embracing AI as a core creative partner.
         </h1>
         <div className="mt-[20px] flex items-start gap-[10px] pl-[2px]">
           <span className="pulse-dot mt-[4px] shrink-0" />
-          <p className="font-jb text-[12.5px] leading-[1.5] tracking-[0.8px] text-white/90">Open for <span className="uppercase">AI-native product builder / designer roles</span>, 📍 San Francisco</p>
+          <p className="font-jb text-[12.5px] leading-[1.5] tracking-[0.8px] text-white/90">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco</span></p>
         </div>
+        <MakeStrip className="mt-[16px]" />
       </section>
 
       {/* ── Work ── */}
@@ -469,7 +779,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
               <MPill>0 <b className="mx-[5px]">→</b> 1 • B2B Marketplace, AI Infra</MPill>
               <BrandTrio />
             </div>
-            <p className="font-dm text-[14px] leading-[1.45] text-[#5c5c5c]">GPU Marketplace built for Cloudfest 2026, making revenue right away with 300+ signups.</p>
+            <p className="font-dm text-[14px] leading-[1.45] text-[#5c5c5c]">GPU Marketplace built for CloudFest 2026, making revenue right away with 350+ signups.</p>
             <span className="font-dm text-[14px] font-medium text-[#16a34a]">Read case study ↗</span>
           </div>
           <MeshGlobe />
@@ -487,7 +797,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
                 <span className="font-dm text-[11.5px] font-medium leading-none text-white">Live &amp; ongoing</span>
               </span>
             </div>
-            <h2 className="font-sg text-[25px] font-medium leading-[1.18] tracking-[-0.02em] text-white">Designing GPU compute you can deploy, before your coffee cools.</h2>
+            <h2 className="font-dm text-[21px] font-medium leading-[1.24] text-white" style={{ fontVariationSettings: '"opsz" 14' }}>Designing GPU compute you can deploy, before your coffee cools.</h2>
             <MPill dark>SHIPPED BY ME · DEVELOPER TOOLS · RESEARCH</MPill>
             <p className="font-dm text-[13.5px] leading-[1.45] text-white/75">packet.ai — a hosted.ai project. Pick a model, run it serverless or on reserved GPUs, over one OpenAI‑compatible API.</p>
             <div className="flex w-full items-center justify-between">
@@ -514,9 +824,9 @@ function MobileHome({ onResume }: { onResume: () => void }) {
           <div aria-hidden className="absolute inset-0 opacity-60" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)", backgroundSize: "14px 14px" }} />
           <div className="relative flex flex-col items-start gap-[14px] px-[20px] pt-[24px]">
             <img alt="AWS × Canva" loading="lazy" decoding="async" src={imgImage4} className="h-[40px] w-auto" />
-            <h2 className="font-on text-[21px] font-medium leading-[1.26] tracking-[0.01em] text-white">Integrating Amazon Nova’s Gen AI into Canva: Enhancing Image Editing</h2>
+            <h2 className="font-dm text-[21px] font-medium leading-[1.24] text-white" style={{ fontVariationSettings: '"opsz" 14' }}>Integrating Amazon Nova’s Gen AI into Canva: Designing AI-Powered Image Editing</h2>
             <MPill dark>GEN AI • TOOLING • PROMPT ENGINEERING</MPill>
-            <p className="font-dm text-[13.5px] leading-[1.45] text-[#bcbcbc]">{`Creating a Canva app for AWS Nova ( Amazon's Gen AI platform ) into Canva - to help users apply GenAI effects to images directly: like Generate images from prompts, replace an object, create variations etc`}</p>
+            <p className="font-dm text-[13.5px] leading-[1.45] text-[#bcbcbc]">{`A Canva app for Amazon Nova’s gen-AI image tools, designed around unpredictable output: errors people can recognise and recover from, generated images they can keep editing, and flows tested with power users of gen-AI image tools.`}</p>
           </div>
           <div className="relative ml-[20px] mt-[22px] h-[210px] overflow-hidden rounded-tl-[12px]">
             <img alt="" loading="lazy" decoding="async" src={imgVideo} className="absolute left-0 top-0 h-[260px] w-auto max-w-none" />
@@ -530,14 +840,26 @@ function MobileHome({ onResume }: { onResume: () => void }) {
               <img alt="" loading="lazy" decoding="async" src={imgImage5} className="size-[40px] object-cover" />
               <p className="font-dm text-[14px] font-bold tracking-[0.02em] text-[#da2034]">TARGET AUSTRALIA</p>
             </div>
-            <h2 className="font-dm text-[21px] font-medium leading-[1.26]" style={{ fontVariationSettings: '"opsz" 14' }}>Could a few user‑generated content photos/videos boost trust, clicks, and revenue?</h2>
+            <h2 className="font-dm text-[21px] font-medium leading-[1.24]" style={{ fontVariationSettings: '"opsz" 14' }}>Could a few user‑generated content photos/videos boost trust, clicks, and revenue?</h2>
             <span className="font-ic inline-flex max-w-full items-center rounded-[12px] bg-white px-[12px] py-[7px] text-[11.5px] font-medium leading-[14px] text-black shadow-[3px_3px_10px_rgba(0,0,0,0.18)]">GROWTH DESIGN • A/B TESTS • DATA-DRIVEN UX</span>
-            <p className="font-dm text-[13.5px] leading-[1.45] text-[#5c5c5c]">Customers doubt perfection. By showcasing real user photos instead of studio shots, we grounded expectations—and trust soared.</p>
+            <p className="font-dm text-[13.5px] leading-[1.45] text-[#5c5c5c]">Customers doubt perfection. By showcasing real user photos instead of studio shots, we grounded expectations: +3.2% revenue per visitor in the test group, in three weeks.</p>
           </div>
           <div className="relative ml-[20px] mt-[20px] h-[220px] overflow-hidden">
             <img alt="" loading="lazy" decoding="async" src={imgImage6} className="absolute left-0 top-0 h-[270px] w-auto max-w-none" />
           </div>
         </a>
+      </section>
+
+      {/* ── Craft: interactions & UI details (stacked) ── */}
+      <section className="-mx-[16px] mt-[56px] pt-[64px]" style={DOT_GRID} data-name="Craft (mobile)" data-surface="light">
+        <CraftTitle className="px-[20px] text-center text-[30px] leading-[1.2] tracking-[-0.4px]" />
+        <CraftBlurb className="px-[24px] pb-[24px] pt-[12px] text-center text-[14px]" />
+        <div className="pb-[32px]"><KimiShowcase compact /></div>
+        <div className="flex flex-col">
+          {CRAFT.map((c) => (
+            <CraftTile key={c.src} item={c} className="w-full" style={{ aspectRatio: `${c.aspect}` }} />
+          ))}
+        </div>
       </section>
 
       {/* ── About + writing ── */}
@@ -546,7 +868,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
           <p className="font-pf border-b border-white/[0.18] px-[20px] py-[14px] text-[20px] italic leading-[1.1] tracking-[-0.055em] text-white/75">about Gayathri</p>
           <div className="px-[20px] pb-[20px] pt-[14px]">
             <p className="font-sg text-[14px] leading-[1.6] text-white/75">
-              I&apos;m globally shaped, endlessly curious, and wired to learn fast — <span className="text-white">a Product &amp; Visual Designer building for this evolving AI era.</span>
+              I&apos;m globally shaped, endlessly curious, and wired to learn fast — <span className="text-white">a Product Designer &amp; Design Engineer building for this evolving AI era.</span>
             </p>
             <img alt="Gayathri working at her laptop" loading="lazy" decoding="async" src={imgImage1} className="mt-[14px] aspect-[332/176] w-full object-cover" />
           </div>
@@ -565,7 +887,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
           </a>
         </div>
 
-        <a href="#" className="block overflow-hidden rounded-[16px]" style={glass} data-name="Card · substack (mobile)">
+        <a href="https://gayathrikasilingam.substack.com/p/fellow-designer-who-ships-ill-make" target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[16px]" style={glass} data-name="Card · substack (mobile)">
           <img alt="" loading="lazy" decoding="async" src={imgImage61} className="aspect-[374/176] w-full object-cover" />
           <div className="flex items-start justify-between gap-[12px] px-[20px] py-[16px]">
             <div className="flex flex-col gap-[6px]">
@@ -575,23 +897,6 @@ function MobileHome({ onResume }: { onResume: () => void }) {
             <span className="font-jb mt-[2px] shrink-0 text-[13px] text-white/55">→</span>
           </div>
         </a>
-      </section>
-
-      {/* ── Featured in ── */}
-      <section className="mt-[36px] px-[4px]">
-        <p className="font-jb text-[10px] uppercase leading-[15px] tracking-[2px] text-white/75">Featured in</p>
-        <div className="mt-[18px] flex items-center gap-[28px] opacity-70">
-          <div className="h-[20px] w-[72px] rounded bg-white/70" />
-          <div className="h-[40px] w-[86px] rounded bg-white/70" />
-          <div className="h-[20px] w-[64px] rounded bg-white/70" />
-        </div>
-      </section>
-
-      {/* ── Statement ── */}
-      <section className="px-[8px] py-[120px]">
-        <p className="font-sg text-center text-[27px] font-medium leading-[1.3] tracking-[-0.015em]">
-          Partnering with <span className="font-pf italic tracking-[-0.055em]">ambitious</span> teams to build <span className="font-pf italic tracking-[-0.055em]">human</span> digital experiences in the age of prompting.
-        </p>
       </section>
 
       {/* ── Let's chat ── */}
@@ -639,27 +944,11 @@ export default function FigmaHome() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  const [copied, setCopied] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   // phones can't show a PDF inside the modal's iframe — hand it to the native viewer instead
   const openResume = () => {
     if (window.matchMedia("(max-width: 767px)").matches) window.open("/resume.pdf", "_blank", "noopener");
     else setResumeOpen(true);
-  };
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText("gayathrikasilingam@gmail.com");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {}
   };
 
   return (
@@ -670,87 +959,8 @@ export default function FigmaHome() {
         <SkyVideo />
       </div>
 
-      {/* ───────────────── FIXED NAV ───────────────── */}
-      <header className="fixed inset-x-0 top-0 z-50">
-        <div className={scrolled ? "px-[18px] pt-[16px] md:px-[32px]" : ""}>
-          <div
-            className={`mx-auto flex items-center justify-between transition-all duration-300 ${
-              scrolled
-                ? "h-[60px] max-w-[1180px] rounded-full border border-white/50 bg-white/65 pl-[22px] pr-[14px] shadow-[0_12px_34px_-10px_rgba(20,30,50,0.28)] backdrop-blur-xl"
-                : "h-[68px] max-w-[1440px] bg-transparent px-[20px] md:px-[40px]"
-            }`}
-          >
-          <a href="#top" aria-label="Home" className="flex items-center">
-            <img alt="G3" src={scrolled ? "/images/g3-logo-dark.svg" : imgG3Logo} className="h-[36px] w-auto" />
-          </a>
-          <nav className="flex items-center gap-[8px] sm:gap-[12px]">
-            <a
-              href="/about"
-              className={`font-sg mr-[2px] hidden text-[15px] transition-colors sm:inline ${
-                scrolled ? "text-[#1a2230]/65 hover:text-[#1a2230]" : "text-white/85 hover:text-white"
-              }`}
-            >
-              About Me
-            </a>
-            <a
-              href="#work"
-              className={`font-sg mr-[6px] hidden text-[15px] transition-colors sm:inline ${
-                scrolled ? "text-[#1a2230]/65 hover:text-[#1a2230]" : "text-white/85 hover:text-white"
-              }`}
-            >
-              Work
-            </a>
-            <button
-              type="button"
-              onClick={copyEmail}
-              aria-label="Copy email"
-              className={`group font-sg inline-flex h-[44px] items-center overflow-hidden rounded-full border px-[13px] text-[15px] font-medium transition-all ${
-                scrolled
-                  ? "border-black/15 bg-black/[0.04] text-[#1a2230] hover:bg-black/[0.08]"
-                  : "border-white/50 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
-              }`}
-            >
-              <MailIcon />
-              <span
-                className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${
-                  copied
-                    ? "ml-[9px] max-w-[120px] opacity-100"
-                    : "ml-0 max-w-0 opacity-0 group-hover:ml-[9px] group-hover:max-w-[120px] group-hover:opacity-100"
-                }`}
-              >
-                {copied ? "Copied!" : "Copy Email"}
-              </span>
-            </button>
-            <a
-              href="https://www.linkedin.com/in/gayathrikasilingam/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className={`group font-sg inline-flex h-[44px] items-center overflow-hidden rounded-full border px-[13px] text-[15px] font-medium transition-all ${
-                scrolled
-                  ? "border-black/15 bg-black/[0.04] text-[#1a2230] hover:bg-black/[0.08]"
-                  : "border-white/50 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25"
-              }`}
-            >
-              <LinkedInIcon />
-              <span className="ml-0 max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:ml-[9px] group-hover:max-w-[120px] group-hover:opacity-100">
-                LinkedIn
-              </span>
-            </a>
-            <button
-              type="button"
-              onClick={openResume}
-              className={`font-sg inline-flex h-[44px] items-center gap-[9px] rounded-full px-[16px] text-[15px] font-medium transition hover:opacity-90 sm:px-[22px] ${
-                scrolled ? "bg-[#1a2230] text-white" : "bg-white text-[#1a2230]"
-              }`}
-            >
-              <FileIcon />
-              <span><span className="hidden sm:inline">View </span>Resume</span>
-            </button>
-          </nav>
-          </div>
-        </div>
-      </header>
+      {/* ───────────────── FIXED NAV (shared SiteHeader) ───────────────── */}
+      <SiteHeader mode="overlay" />
 
       {/* phones: dedicated layout */}
       {mobile !== false && (
@@ -793,7 +1003,7 @@ export default function FigmaHome() {
               <span className="font-dm font-medium leading-[55px] text-[50px]" style={{ fontVariationSettings: '"opsz" 14' }}>{` builder shipping `}</span>
             </p>
             <p className="mb-0 whitespace-nowrap">
-              <span className="font-dm font-medium leading-[55px] text-[50px]" style={{ fontVariationSettings: '"opsz" 14' }}>{`interfaces that looked `}</span>
+              <span className="font-dm font-medium leading-[55px] text-[50px]" style={{ fontVariationSettings: '"opsz" 14' }}>{`interfaces that look `}</span>
               <span className="font-pf font-normal italic leading-[55px] text-[55px] text-white tracking-[-3px]" style={{ fontVariationSettings: '"opsz" 12, "wdth" 100' }}>cared for</span>
               <span className="font-pf font-medium leading-[55px] text-[55px] tracking-[-3px]" style={{ fontVariationSettings: '"opsz" 12, "wdth" 100' }}>,</span>
             </p>
@@ -803,8 +1013,9 @@ export default function FigmaHome() {
           {/* tagline */}
           <div className="absolute left-[53px] top-[356px] flex items-center gap-[14px] pl-[6px] drop-shadow-[0px_2px_4px_rgba(0,0,0,0.3)]">
             <span className="pulse-dot shrink-0" />
-            <p className="font-jb text-[12.5px] font-normal leading-none tracking-[0.9px] text-white/90 whitespace-nowrap">Open for <span className="uppercase">AI-native product builder / designer roles</span>, 📍 San Francisco</p>
+            <p className="font-jb text-[12.5px] font-normal leading-none tracking-[0.9px] text-white/90 whitespace-nowrap">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco</span></p>
           </div>
+          <MakeStrip className="absolute left-[56px] top-[388px]" />
         </div>
 
         {/* ───────────────── WORK: sticky About (left) + scrolling cards (right) ───────────────── */}
@@ -836,7 +1047,7 @@ export default function FigmaHome() {
               </div>
               <p className="font-sg absolute left-[20px] top-[59px] w-[332px] text-[13px] font-normal leading-[0] text-[rgba(255,255,255,0.72)]">
                 <span className="leading-[21.45px]">{`I'm globally shaped, endlessly curious, and wired to learn fast — `}</span>
-                <span className="leading-[21.45px] text-white">{`a Product & Visual Designer building for this evolving AI era.`}</span>
+                <span className="leading-[21.45px] text-white">{`a Product Designer & Design Engineer building for this evolving AI era.`}</span>
               </p>
               <div className="absolute left-[20px] top-[140px] h-[176px] w-[332px]"><img alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImage1} /></div>
               <div className="absolute left-0 top-[336px] h-[67.5px] w-[505.688px] border-t border-[rgba(255,255,255,0.18)] border-solid">
@@ -869,7 +1080,9 @@ export default function FigmaHome() {
             </div>
             {/* Substack — its own card, full-width thumbnail */}
             <a
-              href="#"
+              href="https://gayathrikasilingam.substack.com/p/fellow-designer-who-ships-ill-make"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group relative block w-[374px] overflow-clip rounded-[16px]"
               style={{
                 background: "linear-gradient(140deg, rgba(255,255,255,0.3), rgba(255,255,255,0.12))",
@@ -911,12 +1124,11 @@ export default function FigmaHome() {
               {/* info — top-left (like the hosted.ai card) */}
               <div className="absolute left-[40px] top-[60px] flex w-[468px] flex-col items-start gap-[18px] text-left">
                 <img loading="lazy" decoding="async" alt="packet.ai — a hosted.ai project" src={imgPacketLogo} className="h-[32px] w-auto" />
-                <p className="font-sg text-[32px] font-medium leading-[38px] tracking-[-0.64px] text-white">
+                <p className="font-dm text-[24px] font-medium leading-[30.24px] text-white" style={{ fontVariationSettings: '"opsz" 14' }}>
                   {`Designing `}
                   <span>GPU compute</span>
                   {` you can `}
-                  <span>deploy, before your</span>
-                  <br />
+                  <span>deploy, before your</span>{" "}
                   <span>coffee</span>
                   {` cools.`}
                 </p>
@@ -960,12 +1172,12 @@ export default function FigmaHome() {
                 <div className="absolute left-[50px] top-[76.64px] flex h-[476.703px] w-[1075px] items-center gap-[64px] overflow-clip">
                   <div className="flex h-[476.703px] w-[351px] shrink-0 flex-col items-start gap-[26px] py-[40px]">
                     <div className="relative h-[54px] w-[200px] shrink-0"><img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-contain" src={imgImage4} /></div>
-                    <p className="font-on w-[339px] shrink-0 text-[24px] font-medium leading-[30.24px] tracking-[0.48px] text-white">{`Integrating Amazon Nova’s Gen AI into Canva: Enhancing Image Editing`}</p>
+                    <p className="font-dm w-[339px] shrink-0 text-[24px] font-medium leading-[30.24px] text-white" style={{ fontVariationSettings: '"opsz" 14' }}>{`Integrating Amazon Nova’s Gen AI into Canva: Designing AI-Powered Image Editing`}</p>
                     <div className="flex h-[31.797px] w-[296px] shrink-0 items-center rounded-[23px] bg-[rgba(192,192,192,0.15)] px-[15px] pb-[7px] pt-[8px] shadow-[6px_4px_14.4px_0px_rgba(0,0,0,0.25)]">
                       <p className="font-ic shrink-0 text-center text-[14px] font-medium leading-[16.8px] text-white whitespace-pre" style={{ fontVariationSettings: '"wdth" 100' }}>{`GEN AI  • TOOLING • PROMPT ENGINEERING`}</p>
                     </div>
                     <div className="flex w-[343px] shrink-0 flex-col items-start">
-                      <p className="font-dm w-[344px] shrink-0 text-[14px] font-normal leading-[17.64px] tracking-[0.28px] text-[#bcbcbc]" style={{ fontVariationSettings: '"opsz" 14' }}>{`Creating a Canva app for AWS Nova ( Amazon's Gen AI platform ) into Canva - to help users apply GenAI effects to images directly: like Generate images from prompts, replace an object, create variations etc`}</p>
+                      <p className="font-dm w-[344px] shrink-0 text-[14px] font-normal leading-[17.64px] tracking-[0.28px] text-[#bcbcbc]" style={{ fontVariationSettings: '"opsz" 14' }}>{`A Canva app for Amazon Nova’s gen-AI image tools, designed around unpredictable output: errors people can recognise and recover from, generated images they can keep editing, and flows tested with power users of gen-AI image tools.`}</p>
                     </div>
                   </div>
                   <div className="relative h-[385.875px] w-[660px] shrink-0 rounded-[12px]"><img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none rounded-[12px] object-cover" src={imgVideo} /></div>
@@ -994,7 +1206,7 @@ export default function FigmaHome() {
                       <p className="font-ic shrink-0 text-center text-[14px] font-medium leading-[16.8px] text-black whitespace-pre" style={{ fontVariationSettings: '"wdth" 100' }}>{`GROWTH DESIGN  • A/B TESTS • DATA-DRIVEN UX`}</p>
                     </div>
                     <div className="flex h-[50px] w-[343px] shrink-0 flex-col items-start">
-                      <p className="font-dm w-[343px] shrink-0 text-[14px] font-normal leading-[17.64px] tracking-[0.28px] text-[#5c5c5c]" style={{ fontVariationSettings: '"opsz" 14' }}>Customers doubt perfection. By showcasing real user photos instead of studio shots, we grounded expectations—and trust soared.</p>
+                      <p className="font-dm w-[343px] shrink-0 text-[14px] font-normal leading-[17.64px] tracking-[0.28px] text-[#5c5c5c]" style={{ fontVariationSettings: '"opsz" 14' }}>Customers doubt perfection. By showcasing real user photos instead of studio shots, we grounded expectations: +3.2% revenue per visitor in the test group, in three weeks.</p>
                     </div>
                   </div>
                   <div className="relative h-[434px] w-[700px] shrink-0"><img loading="lazy" decoding="async" alt="" className="absolute inset-0 size-full max-w-none object-cover" src={imgImage6} /></div>
@@ -1004,31 +1216,33 @@ export default function FigmaHome() {
           </div>
         </div>
 
-        {/* ───────────────── Featured in ───────────────── */}
-        <div className="relative z-[1] mx-auto w-[1336px] pb-[80px]" style={{ marginLeft: 52 }}>
-          <p className="font-jb text-[10px] font-normal uppercase leading-[15px] tracking-[2px] text-[rgba(255,255,255,0.75)]">Featured in</p>
-          <div className="mt-[28px] flex items-center gap-[40px] opacity-70">
-            <div className="h-[24px] w-[86px] rounded bg-white/70" />
-            <div className="h-[48px] w-[104px] rounded bg-white/70" />
-            <div className="h-[24px] w-[78px] rounded bg-white/70" />
+        {/* ───────────────── Craft: interactions & UI details (full-bleed, no gaps) ───────────────── */}
+        <div className="relative z-[1] w-[1440px] pb-[80px] pt-[120px]" data-name="Craft" data-surface="light">
+          {/* surface runs past the 1440 design width so wider screens get white edge to edge (outer wrapper clips overflow-x) */}
+          <div aria-hidden className="absolute inset-y-0 -left-[2000px] -right-[2000px] -z-10" style={DOT_GRID} />
+          <div className="mx-auto w-[1336px] pb-[64px]">
+            <KimiShowcase
+              title={
+                <div className="flex flex-col gap-[18px]">
+                  <CraftTitle className="text-left text-[44px] leading-[1.12] tracking-[-0.66px]" />
+                  <CraftBlurb className="max-w-[320px]" />
+                </div>
+              }
+            />
           </div>
-        </div>
-
-        {/* ───────────────── Statement (sky video band) ───────────────── */}
-        <div className="relative h-[900px] w-[1440px]">
-          <p className="font-sg absolute left-1/2 top-[298px] w-[820px] -translate-x-1/2 text-center text-[0px] font-medium leading-[0] tracking-[-0.66px] text-white">
-            <span className="leading-[55px] text-[44px]">{`Partnering with `}</span>
-            <span className="font-pf italic leading-[55px] text-[44px] tracking-[-0.055em]">ambitious</span>
-            <span className="leading-[55px] text-[44px]">{` teams to build `}</span>
-            <span className="font-pf italic leading-[55px] text-[44px] tracking-[-0.055em]">human</span>
-            <span className="leading-[55px] text-[44px]">{` digital experiences in the age of prompting.`}</span>
-          </p>
+          {CRAFT_ROWS.map((row, i) => (
+            <div key={i} className="flex w-full">
+              {row.map((c) => (
+                <CraftTile key={c.src} item={c} className="min-w-0" style={{ flex: `${c.aspect} 1 0`, aspectRatio: `${c.aspect}` }} />
+              ))}
+            </div>
+          ))}
         </div>
 
         {/* ───────────────── Footer "Let's chat" ───────────────── */}
         <div className="relative h-[679px] w-[1440px]" data-name="Let's chat (footer)">
           {/* sky shows through; dark gradient keeps the text legible */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,9,16,0.32)] via-[rgba(6,9,16,0.55)] to-[rgba(6,9,16,0.85)]" />
+          <div className="absolute inset-y-0 left-0 -right-[2000px] bg-gradient-to-b from-[rgba(6,9,16,0.32)] via-[rgba(6,9,16,0.55)] to-[rgba(6,9,16,0.85)]" />
           <div className="absolute left-0 top-[24px] h-[655px] w-[1440px] border-t border-[rgba(255,255,255,0.1)] border-solid">
             <p className="font-sg absolute left-[704.36px] top-[126.13px] text-[0px] font-medium leading-[0] tracking-[-0.88px] text-white whitespace-nowrap">
               <span className="leading-[66px] text-[44px]">{`Let's `}</span>

@@ -1,13 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function CopyIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  );
+}
+function MailIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-10 6L2 7" />
+    </svg>
+  );
+}
+function LinkedInIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
     </svg>
   );
 }
@@ -59,15 +74,58 @@ function ResumeViewer({ open, onClose }: { open: boolean; onClose: () => void })
   );
 }
 
-/* Shared site header — matches the homepage nav (used on case-study pages too). */
-export default function SiteHeader({ light = false, hideLogo = false }: { light?: boolean; hideLogo?: boolean }) {
+/* The one site header (G3 logo · About Me · Work · copy email · LinkedIn · View Resume), used on every page.
+   mode="overlay" — homepage: fixed and transparent over the sky, frosted once scrolled, white frosted
+                    with dark text while it sits over a section marked data-surface="light".
+   mode="light"   — white bar, dark text (light case studies, About).
+   mode="dark"    — dark bar, white text (dark case studies). */
+type Mode = "overlay" | "light" | "dark";
+
+export default function SiteHeader({ mode, light = false, hideLogo = false }: { mode?: Mode; light?: boolean; hideLogo?: boolean }) {
+  const m: Mode = mode ?? (light ? "light" : "dark");
   const [copied, setCopied] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const bar = light ? "border-black/10 bg-white/85" : "border-white/10 bg-[#0b0b0c]/85";
-  const link = light ? "text-black/60 hover:text-black" : "text-white/80 hover:text-white";
-  const copyBtn = light
-    ? "border border-black/15 text-[#1a2230] hover:bg-black/5"
-    : "border border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20";
+  const [scrolled, setScrolled] = useState(false);
+  const [onLight, setOnLight] = useState(false);
+
+  useEffect(() => {
+    if (m !== "overlay") return;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setOnLight(
+        [...document.querySelectorAll<HTMLElement>('[data-surface="light"]')].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.top < 68 && r.bottom > 0;
+        }),
+      );
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [m]);
+
+  const tone: "light" | "dark" = m === "light" || (m === "overlay" && onLight) ? "light" : "dark";
+  const bar =
+    m === "overlay"
+      ? `fixed inset-x-0 top-0 border-y ${
+          onLight
+            ? "border-black/[0.08] bg-white/70 backdrop-blur-2xl backdrop-saturate-150"
+            : scrolled
+            ? "border-white/15 bg-[rgba(40,46,58,0.28)] backdrop-blur-2xl backdrop-saturate-150"
+            : "border-transparent bg-transparent"
+        }`
+      : m === "light"
+      ? "sticky top-0 border-b border-black/[0.08] bg-white/80 backdrop-blur-2xl backdrop-saturate-150"
+      : "sticky top-0 border-b border-white/10 bg-[#0b0b0c]/80 backdrop-blur-2xl backdrop-saturate-150";
+  const link = tone === "light" ? "text-[#1a2230]/70 hover:text-[#1a2230]" : "text-white/85 hover:text-white";
+  const pill =
+    tone === "light"
+      ? "border-black/15 bg-black/[0.04] text-[#1a2230] hover:bg-black/[0.08]"
+      : "border-white/50 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25";
+  const cta = tone === "light" ? "bg-[#1a2230] text-white" : "bg-white text-[#1a2230]";
+  const home = m === "overlay" ? "#top" : "/";
+  const work = m === "overlay" ? "#work" : "/#work";
+
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText("gayathrikasilingam@gmail.com");
@@ -75,38 +133,63 @@ export default function SiteHeader({ light = false, hideLogo = false }: { light?
       setTimeout(() => setCopied(false), 1800);
     } catch {}
   };
+  // phones can't show a PDF inside the modal's iframe — hand it to the native viewer instead
+  const openResume = () => {
+    if (window.matchMedia("(max-width: 767px)").matches) window.open("/resume.pdf", "_blank", "noopener");
+    else setResumeOpen(true);
+  };
+
   return (
     <>
-      <header className={`sticky top-0 z-50 border-b backdrop-blur-md ${bar}`}>
-        <nav className={`mx-auto flex h-16 max-w-[1100px] items-center justify-between px-5 md:px-8 ${hideLogo ? "xl:max-w-none xl:justify-end xl:px-10" : ""}`}>
-          <Link href="/" className={`flex items-center ${hideLogo ? "xl:hidden" : ""}`}>
-            <img src={light ? "/images/g3-logo-dark.svg" : "/images/g3-logo.svg"} alt="G3 — Gayathri Kasilingam" style={{ height: 28, width: "auto" }} />
+      <header className={`z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${bar}`}>
+        <div className={`mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-[20px] md:px-[40px] ${hideLogo ? "xl:justify-end" : ""}`}>
+          <Link href={home} aria-label="Home" className={`flex items-center ${hideLogo ? "xl:hidden" : ""}`}>
+            <img alt="G3 — Gayathri Kasilingam" src={tone === "light" ? "/images/g3-logo-dark.svg" : "/figma/g3-logo.svg"} className="h-[36px] w-auto" />
           </Link>
-          <div className="flex items-center gap-2 md:gap-2.5">
-            <Link href="/about" className={`hidden text-[13px] transition-colors sm:inline ${link}`}>
+          <nav className="flex items-center gap-[8px] sm:gap-[12px]">
+            <Link href="/about" className={`font-sg mr-[2px] hidden text-[15px] transition-colors sm:inline ${link}`}>
               About Me
             </Link>
-            <Link href="/#work" className={`hidden text-[13px] transition-colors sm:inline ${link}`}>
+            <Link href={work} className={`font-sg mr-[6px] hidden text-[15px] transition-colors sm:inline ${link}`}>
               Work
             </Link>
             <button
               type="button"
               onClick={copyEmail}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-medium transition ${copyBtn}`}
+              aria-label="Copy email"
+              className={`group font-sg inline-flex h-[44px] items-center overflow-hidden rounded-full border px-[13px] text-[15px] font-medium transition-all ${pill}`}
             >
-              <CopyIcon />
-              {copied ? "Copied!" : "Copy Email"}
+              <MailIcon />
+              <span
+                className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${
+                  copied ? "ml-[9px] max-w-[120px] opacity-100" : "ml-0 max-w-0 opacity-0 group-hover:ml-[9px] group-hover:max-w-[120px] group-hover:opacity-100"
+                }`}
+              >
+                {copied ? "Copied!" : "Copy Email"}
+              </span>
             </button>
+            <a
+              href="https://www.linkedin.com/in/gayathrikasilingam/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className={`group font-sg inline-flex h-[44px] items-center overflow-hidden rounded-full border px-[13px] text-[15px] font-medium transition-all ${pill}`}
+            >
+              <LinkedInIcon />
+              <span className="ml-0 max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 group-hover:ml-[9px] group-hover:max-w-[120px] group-hover:opacity-100">
+                LinkedIn
+              </span>
+            </a>
             <button
               type="button"
-              onClick={() => setResumeOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[13px] font-medium text-[#1a2230] transition hover:opacity-90"
+              onClick={openResume}
+              className={`font-sg inline-flex h-[44px] items-center gap-[9px] rounded-full px-[16px] text-[15px] font-medium transition hover:opacity-90 sm:px-[22px] ${cta}`}
             >
               <FileIcon />
-              View Resume
+              <span><span className="hidden sm:inline">View </span>Resume</span>
             </button>
-          </div>
-        </nav>
+          </nav>
+        </div>
       </header>
       <ResumeViewer open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>

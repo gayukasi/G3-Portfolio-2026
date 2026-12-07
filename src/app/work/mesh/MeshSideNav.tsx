@@ -116,7 +116,7 @@ export default function MeshSideNav() {
         </p>
         <div className="mt-3 h-px w-full bg-black/15" />
         <p style={sans} className="mt-[18px] text-[14px] font-medium leading-[20px] text-[#16181d]">
-          0 → 1 • B2B Marketplace, AI Infra MCP driven built • Shipped by me
+          0 → 1 • B2B Marketplace, AI Infra MCP-driven build • Shipped by me
         </p>
         <div className="mt-[18px] flex items-center">
           {TOOLS.map((t, i) => (

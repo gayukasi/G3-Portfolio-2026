@@ -1,6 +1,6 @@
+import SiteHeader from "../../SiteHeader";
 import type { Metadata } from "next";
 import {
-  CaseNav,
   Section,
   Tag,
   Prose,
@@ -19,13 +19,13 @@ const A = "/work/target";
 export const metadata: Metadata = {
   title: "Target Australia — Growth Design — Gayathri Kasilingam",
   description:
-    "Pixels, proof, profit. Target's experiment-led revenue growth — a UGC experiment that drove a +3.2% revenue uplift.",
+    "Pixels, proof, profit. Target's experiment-led revenue growth — a UGC experiment that lifted revenue per visitor by 3.2% in the test group.",
 };
 
 export default function TargetCase() {
   return (
     <div className="accent-red min-h-screen bg-white">
-      <CaseNav light />
+      <SiteHeader mode="light" />
 
       {/* ── Hero (light, dotted) ── */}
       <Section tone="light" className="dot-grid-light border-b border-black/5">
@@ -169,7 +169,7 @@ export default function TargetCase() {
               <div className="cs-muted mt-4 flex flex-col gap-3 text-[14.5px] leading-[1.7]">
                 <p>
                   We wanted to include Instagram/Twitter posts related to the product on the display
-                  page to gain more user trust. But early on, we hit an API roadblock that enables
+                  page to gain more user trust. But early on, we hit a roadblock with the API we needed for
                   this.
                 </p>
                 <p>
@@ -178,7 +178,7 @@ export default function TargetCase() {
                 </p>
                 <p className="cs-fg">
                   That decision led directly to our{" "}
-                  <span className="cs-accent font-medium">+3.2% uplift in revenue.</span>
+                  <span className="cs-accent font-medium">+3.2% revenue per visitor in the test group.</span>
                 </p>
               </div>
             </div>
@@ -234,7 +234,7 @@ export default function TargetCase() {
         <div className="py-16 md:py-24">
           <Prose>
             <Kicker>The Results</Kicker>
-            <H2>A 3.2% leap in revenue — validating our ingenuity</H2>
+            <H2>+3.2% revenue per visitor — validating our ingenuity</H2>
             <div className="cs-card mt-6 rounded-2xl border p-8 text-center">
               <p
                 className="cs-accent text-[56px] font-medium leading-none tracking-[-0.03em] md:text-[72px]"
@@ -242,12 +242,12 @@ export default function TargetCase() {
               >
                 +3.2%
               </p>
-              <p className="cs-muted mt-3 text-[13px]">revenue uplift in just three weeks</p>
+              <p className="cs-muted mt-3 text-[13px]">revenue per visitor in the test group, in three weeks</p>
             </div>
             <div className="mt-6">
               <Body>
-                The impact was undeniable. In just three weeks, our UGC experiment led to a
-                remarkable 3.2% increase in overall revenue. This wasn&apos;t just a number; it was a
+                The impact was undeniable. In just three weeks, our UGC experiment lifted
+                revenue per visitor in the test group by 3.2%. This wasn&apos;t just a number; it was a
                 clear signal that prompted our investment decision, greenlighting a full-feature
                 rollout the very next month.
               </Body>

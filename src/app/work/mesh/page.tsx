@@ -118,7 +118,7 @@ function StatIcon({ name }: { name: string }) {
 
 const CONSTRAINTS = [
   { icon: "3dicon-02", title: "10 weeks", t: "From concept to design, build and testing." },
-  { icon: "3dicon-04", title: "A team of four", t: "Lead engineer, PM, CTO — and me as the only designer, owning the product experience end to end." },
+  { icon: "3dicon-04", title: "A team of four", t: "VP of Engineering, PM, CTO — and me as the only designer, owning the product experience end to end." },
   { icon: "3dicon-03", title: "AI-native, mid-flight", t: "Our first fully AI-native project. Figma MCP landed mid-project and reshaped how we worked." },
   { icon: "3dicon-05", title: "Many stakeholders", t: "Partnering with marketing, business and sales teams in parallel." },
 ]
@@ -214,10 +214,10 @@ export default function MeshCase() {
                   <span className="text-[#16a34a]">Designing a GPU marketplace</span> from zero to revenue in 10 weeks
                 </h1>
                 <p style={inco} className="mt-6 inline-flex items-center rounded-full border border-[#d7d7d7] bg-[rgba(34,34,34,0.06)] px-3 py-2 text-[11px] whitespace-nowrap text-[#333] md:px-4 md:text-[13.5px]">
-                  0&nbsp;<span className="font-bold text-[#16a34a]">→</span>&nbsp;1 • B2B Marketplace, AI Infra • MCP driven built
+                  0&nbsp;<span className="font-bold text-[#16a34a]">→</span>&nbsp;1 • B2B Marketplace, AI Infra • MCP-driven build
                 </p>
                 <p style={dm} className="mt-5 max-w-[400px] text-[15px] leading-[1.6] text-[#444]">
-                  GPU Marketplace built for CloudFest 2026, making revenue right away with 300+ signups.
+                  GPU Marketplace built for CloudFest 2026, making revenue right away with 350+ signups.
                 </p>
               </div>
             </div>
@@ -328,7 +328,7 @@ export default function MeshCase() {
             avatar="image-37.webp"
             foot="Significant GPU inventory sits idle — generating no revenue despite high capital costs."
             items={[
-              { icon: "downtrend.svg", label: "Low utilization — racks sit ~60% idle" },
+              { icon: "downtrend.svg", label: "Low utilization — racks sit 30–40% idle" },
               { icon: "image-39-trim.webp", label: "No way to monetize spare capacity" },
               { icon: "image-42-trim.webp", label: "Orchestration & billing overhead" },
             ]}
@@ -480,7 +480,7 @@ export default function MeshCase() {
           <div className="w-full md:max-w-[58%]">
             <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-white/50">Work with me</p>
             <h2 style={grotesk} className="mt-4 text-[20px] font-medium leading-[1.3] text-white">
-              Have a <span className="mr-[0.3em]">0→1</span>idea? Let&rsquo;s build it together.
+              Have a <span className="mr-[0.3em]">0→1</span> idea? Let&rsquo;s build it together.
             </h2>
             <p className="mt-5 max-w-[520px] text-[15px] leading-[1.6] text-white/65">
               I take products from a fuzzy brief to real users: research, design, frontend and QA in one tight loop.
@@ -541,7 +541,6 @@ export default function MeshCase() {
           </div>
         </div>
       </section>
-      </div>
 
       <CaseFooter
         next={{
@@ -550,6 +549,7 @@ export default function MeshCase() {
           title: "Could a few user-generated content photos boost trust, clicks, and revenue?",
         }}
       />
+      </div>
     </div>
   );
 }

@@ -48,22 +48,33 @@ export default function PacketModal() {
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm sm:p-8"
       onClick={() => setOpen(false)}
     >
+      <PacketCard onClose={() => setOpen(false)} />
+    </div>
+  );
+}
+
+/* The Packet case-study card. Rendered inside the homepage modal, and inline on /work/packet_ai
+   so a shared link / new tab shows the same content and demo link. */
+export function PacketCard({ onClose }: { onClose?: () => void }) {
+  const inModal = Boolean(onClose);
+  return (
       <div
-        role="dialog"
-        aria-modal="true"
+        role={inModal ? "dialog" : undefined}
+        aria-modal={inModal ? true : undefined}
         aria-labelledby="packet-modal-title"
-        className="relative flex max-h-[92vh] w-full max-w-[1060px] flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl sm:flex-row"
+        className={`relative flex w-full max-w-[1060px] flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl sm:flex-row ${inModal ? "max-h-[92vh]" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* close */}
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close"
-          className="absolute right-[14px] top-[14px] z-20 rounded-full bg-black/30 p-2 text-white/85 backdrop-blur-md transition hover:bg-black/50 hover:text-white"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M18 6 6 18M6 6l12 12" /></svg>
-        </button>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute right-[14px] top-[14px] z-20 rounded-full bg-black/30 p-2 text-white/85 backdrop-blur-md transition hover:bg-black/50 hover:text-white"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        )}
 
         {/* LEFT — brand hero */}
         <div className="relative flex shrink-0 flex-col overflow-hidden bg-[#3b3fb6] p-[36px] sm:w-[400px] sm:justify-between">
@@ -192,6 +203,5 @@ export default function PacketModal() {
           </div>
         </div>
       </div>
-    </div>
   );
 }

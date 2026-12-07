@@ -1,7 +1,7 @@
+import SiteHeader from "../SiteHeader";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SiteNav } from "../work/_components";
 import CodeCards from "../CodeCards";
 
 const A = "/about";
@@ -10,11 +10,11 @@ const grotesk = { fontFamily: "var(--font-instrument-sans), sans-serif" } as Rea
 export const metadata: Metadata = {
   title: "About — Gayathri Kasilingam",
   description:
-    "About Gayathri Kasilingam (call me G3?) — Product Designer bringing users, tech & businesses together. Masters in Design & HCI, ex-CS engineer, artist & doodler.",
+    "About Gayathri Kasilingam (call me G3?) — Product Designer & Design Engineer bringing users, tech & businesses together. Masters in Design & HCI, ex-CS engineer, artist & doodler.",
 };
 
 const DESCRIPTORS = [
-  { title: "Product Designer", sub: "Bringing users, tech & businesses together." },
+  { title: "Product Designer & Design Engineer", sub: "Bringing users, tech & businesses together." },
   { title: "Masters grad in Design & HCI", sub: "From the University of Washington — one of the most competitive programs." },
   { title: "Computer Science Engineer", sub: "Ex-engineer, which gives me a strong technical grasp." },
   { title: "Artist / Doodler", sub: "Helps me storytell & create impact via these mediums." },
@@ -90,7 +90,7 @@ export default function AboutPage() {
       className="min-h-screen bg-white"
       style={{ ["--accent" as string]: "#0d9488" } as React.CSSProperties}
     >
-      <SiteNav light />
+      <SiteHeader mode="light" />
 
       {/* ══ INTRO (not bento) ══ */}
       <section className="bg-white">
@@ -273,8 +273,7 @@ export default function AboutPage() {
               <p className="text-[16px] font-medium leading-[1.3] text-[#16181d]" style={grotesk}>
                 Most ideas still start on paper.
               </p>
-              {/* TODO: real Substack URL */}
-              <a href="#substack" className="text-[13px] font-medium" style={{ color: "var(--accent)" }}>Read the Substack →</a>
+              <a href="https://gayathrikasilingam.substack.com" target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium" style={{ color: "var(--accent)" }}>Read the Substack →</a>
             </div>
           </div>
 
@@ -297,8 +296,7 @@ export default function AboutPage() {
             />
             <div className="absolute inset-y-0 left-0 flex flex-col justify-center p-7 md:p-10">
               <p className="max-w-[440px] text-[26px] font-medium leading-[1.25] tracking-[-0.02em] text-white md:text-[34px]" style={grotesk}>
-                all these come together and make me the{" "}
-                <span className="line-through decoration-white/40">designer</span> human, I am.
+                All of this together makes me the designer — and the human — I am.
               </p>
               <a href="mailto:gayathrikasilingam@gmail.com" className="mt-4 text-[13px] text-white/70 transition-colors hover:text-white">
                 gayathrikasilingam@gmail.com

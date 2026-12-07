@@ -1,7 +1,7 @@
+import SiteHeader from "../../SiteHeader";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
-  CaseNav,
   Section,
   Tag,
   Prose,
@@ -50,7 +50,7 @@ const BEYOND = [
 export default function CanvaCase() {
   return (
     <div className="accent-purple min-h-screen bg-[#0b0b0c]">
-      <CaseNav />
+      <SiteHeader mode="dark" />
 
       {/* ── Hero (dark) ── */}
       <Section tone="dark" className="dot-grid border-b border-white/5">
@@ -102,10 +102,10 @@ export default function CanvaCase() {
               className="text-[18px] font-medium text-white md:text-[20px]"
               style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
             >
-              App was presented at Canva Create 2025&apos;
+              App was presented at Canva Create 2025
             </p>
             <p className="mt-2 text-[14px] leading-[1.7] text-white/50">
-              The app we created was showcased by Amazon in the Canva conference in LA, 2025&apos;
+              The app we created was showcased by Amazon in the Canva conference in LA, 2025
             </p>
           </Prose>
           <Wide className="mt-8">

@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 /**
  * Site-wide gate. Access is granted only via an httpOnly cookie that is set
- * server-side (see /unlock). The password is checked in a server action and
+ * server-side (see app/_gate). The password is checked in a server action and
  * never reaches the client — nothing about it is visible in DevTools.
  */
 const COOKIE = "gk_access";
@@ -12,15 +12,18 @@ const SECRET = process.env.GATE_SECRET ?? "gk-dev-secret-token";
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // The unlock screen must be reachable without a cookie.
-  if (pathname === "/unlock") return NextResponse.next();
+  // The homepage renders for everyone (blurred, with the glass password modal on top),
+  // so it and its own assets (/figma, /images) must be reachable without a cookie.
+  if (pathname === "/" || pathname === "/unlock" || pathname.startsWith("/figma/") || pathname.startsWith("/images/")) {
+    return NextResponse.next();
+  }
 
   if (req.cookies.get(COOKIE)?.value === SECRET) {
     return NextResponse.next();
   }
 
   const url = req.nextUrl.clone();
-  url.pathname = "/unlock";
+  url.pathname = "/";
   url.search = "";
   return NextResponse.redirect(url);
 }
