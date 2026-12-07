@@ -2,7 +2,6 @@ import SiteHeader from "../SiteHeader";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import CodeCards from "../CodeCards";
 
 const A = "/about";
 const grotesk = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
@@ -276,9 +275,6 @@ export default function AboutPage() {
               <a href="https://gayathrikasilingam.substack.com" target="_blank" rel="noopener noreferrer" className="text-[13px] font-medium" style={{ color: "var(--accent)" }}>Read the Substack →</a>
             </div>
           </div>
-
-          {/* Row 5 — the hands-on-in-frontend story, as expanding cards */}
-          <CodeCards />
 
           {/* Closing tile */}
           <div className="relative h-[380px] overflow-hidden rounded-3xl outline outline-1 -outline-offset-1 outline-black/10 md:h-[440px]">

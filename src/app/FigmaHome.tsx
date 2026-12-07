@@ -397,20 +397,40 @@ const glass: React.CSSProperties = {
   boxShadow: "0 18px 44px rgba(17,24,39,0.22)",
 };
 
-/* ── Craft: interaction + UI snippets shown after the project cards ──
-   Full-bleed justified grid: each row's tiles share one height and fill the width edge to edge. */
-type CraftItem = { kind: "video" | "image" | "youtube"; src: string; poster?: string; aspect: number; label: string };
-const CRAFT_ROWS: CraftItem[][] = [
-  [
-    { kind: "video", src: "/images/craft/gpuaas-promise.mp4", poster: "/images/craft/gpuaas-promise-poster.jpg", aspect: 1466 / 1080, label: "GPUaaS · five-point promise" },
-    { kind: "image", src: "/images/craft/sbh-home.webp", aspect: 1600 / 1060, label: "SBH · home" },
-  ],
-  [
-    { kind: "youtube", src: "CHLQYNqfcDY", aspect: 16 / 9, label: "Doodling · relax & unwind" },
-    { kind: "video", src: "/images/craft/bradman.mp4", poster: "/images/craft/bradman-poster.jpg", aspect: 810 / 1080, label: "Bradman" },
-  ],
+/* ── Craft carousel: UI snippets + doodles on a looping marquee at the very bottom (after the footer).
+   Tiles share one height and keep their own shape; the list is rendered twice so the loop is seamless.
+   Uses the shared .marquee-wrap/.marquee-track styles (pause on hover, still under reduced motion). */
+type CraftItem = { kind: "video" | "image"; src: string; poster?: string; aspect: number; label: string; bg?: string };
+const CRAFT: CraftItem[] = [
+  { kind: "video", src: "/images/craft/gpuaas-promise.mp4", poster: "/images/craft/gpuaas-promise-poster.jpg", aspect: 1466 / 1080, label: "GPUaaS · five-point promise" },
+  { kind: "image", src: "/images/craft/september.webp", aspect: 1, label: "September" },
+  { kind: "image", src: "/images/craft/sbh-home.webp", aspect: 1600 / 1060, label: "StoryBoxHub · home" },
+  { kind: "image", src: "/images/craft/doodle-sketch.webp", aspect: 1, label: "Doodle", bg: "#ffffff" }, // transparent PNG
+  { kind: "video", src: "/images/craft/bradman-web.mp4", poster: "/images/craft/bradman-web-poster.jpg", aspect: 1672 / 1080, label: "Bradman Foundation · web" },
 ];
-const CRAFT = CRAFT_ROWS.flat();
+
+function CraftStrip() {
+  return (
+    <section
+      className="marquee-wrap relative z-10 overflow-hidden bg-black motion-reduce:overflow-x-auto"
+      data-name="Craft strip"
+      data-surface="light"
+      aria-label="Craft: UI snippets and doodles"
+    >
+      <div className="marquee-track flex" style={{ ["--speed" as string]: "60s" }}>
+        {[...CRAFT, ...CRAFT].map((c, i) => (
+          <CraftTile
+            key={`${c.src}-${i}`}
+            item={c}
+            className="h-[220px] shrink-0 md:h-[340px]"
+            style={{ aspectRatio: `${c.aspect}` }}
+            hidden={i >= CRAFT.length}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 /** Runs `onChange(true/false)` as the element enters/leaves the viewport, so off-screen loops don't burn CPU/battery. */
 function useInView<T extends Element>(onChange: (visible: boolean) => void) {
@@ -430,24 +450,6 @@ function useInView<T extends Element>(onChange: (visible: boolean) => void) {
 function CraftVideo({ src, poster }: { src: string; poster?: string }) {
   const ref = useInView<HTMLVideoElement>((on) => (on ? ref.current?.play().catch(() => {}) : ref.current?.pause()));
   return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" className="size-full object-cover" />;
-}
-
-/** Muted, looping, chrome-less YouTube embed; paused via the iframe API when off screen. */
-function CraftYouTube({ id, label }: { id: string; label: string }) {
-  const ref = useInView<HTMLIFrameElement>((on) =>
-    ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: on ? "playVideo" : "pauseVideo", args: [] }), "*"),
-  );
-  const qs = `autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
-  return (
-    <iframe
-      ref={ref}
-      title={label}
-      src={`https://www.youtube-nocookie.com/embed/${id}?${qs}`}
-      loading="lazy"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      className="pointer-events-none size-full scale-[1.01] border-0"
-    />
-  );
 }
 
 /* ── Kimi K3 launch-modal redesign: two clips in a carousel ──
@@ -688,13 +690,11 @@ function CraftBlurb({ className = "" }: { className?: string }) {
   );
 }
 
-function CraftTile({ item, className = "", style }: { item: CraftItem; className?: string; style?: React.CSSProperties }) {
+function CraftTile({ item, className = "", style, hidden = false }: { item: CraftItem; className?: string; style?: React.CSSProperties; hidden?: boolean }) {
   return (
-    <figure className={`group relative m-0 overflow-hidden bg-black ${className}`} style={style}>
+    <figure aria-hidden={hidden || undefined} className={`group relative m-0 overflow-hidden bg-black ${className}`} style={{ ...style, ...(item.bg ? { background: item.bg } : {}) }}>
       {item.kind === "video" ? (
         <CraftVideo src={item.src} poster={item.poster} />
-      ) : item.kind === "youtube" ? (
-        <CraftYouTube id={item.src} label={item.label} />
       ) : (
         <img loading="lazy" decoding="async" alt={item.label} src={item.src} className="size-full object-cover" />
       )}
@@ -887,11 +887,6 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         <CraftTitle className="px-[20px] text-center text-[30px] leading-[1.2] tracking-[-0.4px]" />
         <CraftBlurb className="px-[24px] pb-[24px] pt-[12px] text-center text-[14px]" />
         <div className="pb-[32px]"><KimiShowcase compact /></div>
-        <div className="flex flex-col">
-          {CRAFT.map((c) => (
-            <CraftTile key={c.src} item={c} className="w-full" style={{ aspectRatio: `${c.aspect}` }} />
-          ))}
-        </div>
       </section>
 
       {/* ── About + writing ── */}
@@ -1234,10 +1229,10 @@ export default function FigmaHome() {
         </div>
 
         {/* ───────────────── Craft: interactions & UI details (full-bleed, no gaps) ───────────────── */}
-        <div className="relative z-[1] w-[1440px] pb-[80px] pt-[120px]" data-name="Craft" data-surface="light">
+        <div className="relative z-[1] w-[1440px] pb-[40px] pt-[120px]" data-name="Craft" data-surface="light">
           {/* surface runs past the 1440 design width so wider screens get white edge to edge (outer wrapper clips overflow-x) */}
           <div aria-hidden className="absolute inset-y-0 -left-[2000px] -right-[2000px] -z-10" style={DOT_GRID} />
-          <div className="mx-auto w-[1336px] pb-[64px]">
+          <div className="mx-auto w-[1336px]">
             <KimiShowcase
               title={
                 <div className="flex flex-col gap-[18px]">
@@ -1247,19 +1242,15 @@ export default function FigmaHome() {
               }
             />
           </div>
-          {CRAFT_ROWS.map((row, i) => (
-            <div key={i} className="flex w-full">
-              {row.map((c) => (
-                <CraftTile key={c.src} item={c} className="min-w-0" style={{ flex: `${c.aspect} 1 0`, aspectRatio: `${c.aspect}` }} />
-              ))}
-            </div>
-          ))}
         </div>
 
         {/* ───────────────── Footer ───────────────── */}
         <SiteFooter onResume={openResume} />
       </div>
       )}
+
+      {/* ───────────────── Craft strip (after the footer, full width) ───────────────── */}
+      <CraftStrip />
       <PacketModal />
     </div>
   );
