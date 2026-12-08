@@ -413,11 +413,13 @@ const CRAFT: CraftItem[] = [
 function CraftStrip() {
   return (
     <section
-      className="marquee-wrap relative z-10 overflow-hidden bg-black motion-reduce:overflow-x-auto"
+      className="marquee-wrap relative z-10 overflow-hidden bg-black shadow-[0_-8px_24px_-12px_rgba(26,34,48,0.12)] motion-reduce:overflow-x-auto"
       data-name="Craft strip"
       data-surface="light"
       aria-label="Craft: UI snippets and doodles"
     >
+      {/* soft shade along the top edge, so white tiles separate from the white footer above */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[16px] bg-gradient-to-b from-[rgba(26,34,48,0.09)] to-transparent" />
       <div className="marquee-track flex" style={{ ["--speed" as string]: "60s" }}>
         {[...CRAFT, ...CRAFT].map((c, i) => (
           <CraftTile
