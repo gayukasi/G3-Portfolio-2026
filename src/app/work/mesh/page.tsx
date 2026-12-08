@@ -410,10 +410,10 @@ export default function MeshCase() {
 
               {/* grace period / edge cases */}
               <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
-                <div className="flex w-full items-center justify-center overflow-hidden bg-white sm:w-[65%]">
+                <div className="flex w-full items-center justify-center overflow-hidden bg-[#eef1f2] sm:w-[65%]">
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
-                    className="block h-auto w-full"
+                    className="block h-auto w-full mix-blend-multiply"
                     poster={`${A}/expiring-soon-poster.webp`}
                     style={{ aspectRatio: "1600 / 710" }}
                     sources={[
