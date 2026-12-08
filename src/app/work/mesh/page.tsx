@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseFooter } from "../_components";
+import Link from "next/link";
 import SiteHeader from "../../SiteHeader";
 import MeshSideNav from "./MeshSideNav";
 import MeshGlobe from "./MeshGlobe";
@@ -555,13 +555,19 @@ export default function MeshCase() {
         </div>
       </section>
 
-      <CaseFooter
-        next={{
-          href: "/work/target",
-          kicker: "TARGET RETAIL · Growth Design",
-          title: "Could a few user-generated content photos boost trust, clicks, and revenue?",
-        }}
-      />
+      {/* just a way back home */}
+      <footer className="border-t border-white/10 bg-[#0e0e10] py-10">
+        <div className="mx-auto flex max-w-[1100px] justify-center px-5 md:px-8">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            title="Back to home"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white hover:text-[#0e0e10]"
+          >
+            <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+          </Link>
+        </div>
+      </footer>
       </div>
     </div>
   );
