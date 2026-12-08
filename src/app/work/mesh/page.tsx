@@ -139,7 +139,7 @@ export default function MeshCase() {
           <div className="relative z-10 flex items-start pb-8 pt-8 md:absolute md:inset-0 md:pb-0 md:pt-24">
             <div className="mx-auto flex w-full max-w-[1100px] px-5 md:px-8">
               <div className="max-w-[500px] lg:max-w-[560px]">
-                <h1 style={dm} className="text-[24px] font-medium leading-[1.15] tracking-[-0.01em] text-[#1a1a1a] md:text-[40px] md:leading-[1.1] lg:text-[44px]">
+                <h1 style={dm} className="text-[19px] font-medium leading-[1.15] tracking-[-0.01em] text-[#1a1a1a] md:text-[32px] md:leading-[1.1] lg:text-[35px]">
                   Could idle GPUs become someone else’s cloud?{" "}
                   <span className="text-[#16a34a]">Designing a GPU marketplace</span> from zero to revenue in 10 weeks
                 </h1>
@@ -382,12 +382,12 @@ export default function MeshCase() {
             <div className="flex flex-col gap-5">
               {/* supplier transparency */}
               <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
-                <div className="flex w-full items-center justify-center overflow-hidden bg-[#eef1f2] sm:w-[56%]">
+                <div className="flex w-full items-center justify-center overflow-hidden bg-[#eef1f2] sm:w-[65%]">
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
                     className="block h-auto w-full"
                     poster={`${A}/supplier-hover-poster.webp`}
-                    style={{ aspectRatio: "660 / 360" }}
+                    style={{ aspectRatio: "660 / 360", transform: "scale(1.6)", transformOrigin: "60% 22%" }}
                     sources={[
                       [`${A}/supplier-hover.webm`, "video/webm"],
                       [`${A}/supplier-hover.mp4`, "video/mp4"],
@@ -410,7 +410,7 @@ export default function MeshCase() {
 
               {/* grace period / edge cases */}
               <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
-                <div className="flex w-full items-center justify-center overflow-hidden bg-white sm:w-[56%]">
+                <div className="flex w-full items-center justify-center overflow-hidden bg-white sm:w-[65%]">
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
                     className="block h-auto w-full"

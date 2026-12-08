@@ -168,7 +168,7 @@ export default function ProcessFlow() {
       </div>
     </div>,
 
-    <Node key="in" n="01" logo="atlassian" title="The inputs" sub="Where the project started — vision, a rough build, and research." tag="week 0">
+    <Node key="in" n="01" logo="atlassian" title="The inputs" sub="Where the project started — vision, a rough build, and research." tag="week 0" thumb={false}>
       <Chip icon={<Doc />}>CEO’s PRD doc</Chip>
       <Chip icon={<Spark />}>Vibe-coded low-fi prototype</Chip>
       <Chip icon={<Users />}>Research · me & PM</Chip>
