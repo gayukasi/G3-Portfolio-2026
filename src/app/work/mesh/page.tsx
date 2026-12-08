@@ -382,7 +382,7 @@ export default function MeshCase() {
             <div className="flex flex-col gap-5">
               {/* supplier transparency */}
               <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
-                <div className="flex w-full items-center justify-center overflow-hidden bg-[#eef1f2] sm:w-[65%]">
+                <div className="flex w-full items-center justify-center overflow-hidden sm:w-[65%]" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
                     className="block h-auto w-full"
@@ -410,10 +410,10 @@ export default function MeshCase() {
 
               {/* grace period / edge cases */}
               <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
-                <div className="flex w-full items-center justify-center overflow-hidden bg-[#eef1f2] sm:w-[65%]">
+                <div className="flex w-full items-center justify-center overflow-hidden p-5 sm:w-[65%] md:p-6" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
-                    className="block h-auto w-full mix-blend-multiply"
+                    className="block h-auto w-full rounded-lg bg-white shadow-[0_10px_30px_-14px_rgba(0,0,0,0.25)]"
                     poster={`${A}/expiring-soon-poster.webp`}
                     style={{ aspectRatio: "1600 / 710" }}
                     sources={[
