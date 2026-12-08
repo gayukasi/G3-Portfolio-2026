@@ -793,7 +793,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         </h1>
         <div className="mt-[20px] flex items-start gap-[10px] pl-[2px]">
           <span className="pulse-dot mt-[4px] shrink-0" />
-          <p className="font-jb text-[12.5px] leading-[1.5] tracking-[0.8px] text-white/90">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco</span></p>
+          <p className="font-jb text-[12.5px] leading-[1.5] tracking-[0.8px] text-white/90">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco Bay Area</span></p>
         </div>
       </section>
 
@@ -1026,7 +1026,7 @@ export default function FigmaHome() {
           {/* tagline */}
           <div className="absolute left-[53px] top-[356px] flex items-center gap-[14px] pl-[6px] drop-shadow-[0px_2px_4px_rgba(0,0,0,0.3)]">
             <span className="pulse-dot shrink-0" />
-            <p className="font-jb text-[12.5px] font-normal leading-none tracking-[0.9px] text-white/90 whitespace-nowrap">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco</span></p>
+            <p className="font-jb text-[12.5px] font-normal leading-none tracking-[0.9px] text-white/90 whitespace-nowrap">Open for <span className="uppercase">AI-native product builder / designer roles</span>, <span className="whitespace-nowrap">📍 San Francisco Bay Area</span></p>
           </div>
         </div>
 
