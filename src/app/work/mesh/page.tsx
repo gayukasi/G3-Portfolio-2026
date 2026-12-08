@@ -167,8 +167,14 @@ export default function MeshCase() {
             </div>
           </div>
           <div className="flex flex-col rounded-2xl border border-white/60 bg-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_-10px_rgba(16,24,40,0.18)] backdrop-blur-xl backdrop-saturate-150 p-5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={`${A}/hostedai-worldmap-sm.webp`} alt="hosted.ai global network" className="h-[150px] w-full rounded-lg object-cover mix-blend-multiply" />
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img loading="lazy" decoding="async" src={`${A}/hostedai-worldmap-sm.webp`} alt="hosted.ai global network" className="h-[150px] w-full rounded-lg object-cover mix-blend-multiply" />
+              <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-[#0e0e10] px-5 py-2.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)] ring-1 ring-white/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/figma/hostedai-logo-white.svg?v=2" alt="hosted.ai" className="h-[20px] w-auto" />
+              </span>
+            </div>
             <p style={dm} className="mt-4 text-[12px] font-medium leading-[1.35] text-black">
               Hosted.ai software to turn GPUs into high-margin AI cloud infrastructure (5× ROI)
             </p>
