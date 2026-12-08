@@ -937,7 +937,7 @@ export default function FigmaHome() {
 
       {/* tablet / desktop: the 1440 canvas, zoom-scaled */}
       {mobile !== true && (
-      <div style={{ width: DESIGN_W, zoom }} className="relative z-10 hidden md:block">
+      <div style={{ width: DESIGN_W, zoom }} className="relative z-10 mx-auto hidden md:block">
         {/* ───────────────── HERO (nav + headline over the fixed sky) ───────────────── */}
         <div className="relative h-[453px] w-[1440px]">
           {/* nav + logo now live in the fixed <FixedNav> bar above */}

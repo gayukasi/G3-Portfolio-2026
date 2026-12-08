@@ -123,76 +123,6 @@ const CONSTRAINTS = [
   { icon: "3dicon-05", title: "Many stakeholders", t: "Partnering with marketing, business and sales teams in parallel." },
 ]
 
-const POOLS = [
-  { gpu: "Nvidia H100", tier: "Premium", tc: "#209144", tbg: "#e2ffeb", price: "$2.40/hr", pbg: "#28b655", flag: "🇩🇪", loc: "Frankfurt, EU Central", vgpu: "12 vGPUs available", util: "72% AVG UTIL", img: `${A}/gpu_h200-sm.webp` },
-  { gpu: "Nvidia B200", tier: "Basic", tc: "#426eff", tbg: "#e1e8ff", price: "$3.00/hr", pbg: "#426eff", flag: "🇺🇸", loc: "Dallas, US East", vgpu: "4 vGPUs available", util: "40% AVG UTIL", img: `${A}/b200-hero-sm.webp` },
-  { gpu: "Nvidia B200", tier: "Standard", tc: "#e59402", tbg: "#fff6e6", price: "$1.10/hr", pbg: "#e59402", flag: "🇸🇬", loc: "Singapore, APAC", vgpu: "8 vGPUs available", util: "58% AVG UTIL", img: `${A}/gpu_rtx6000-sm.webp` },
-];
-
-const CAPS: [string, { ic: string; label: string }[]][] = [
-  ["Buyers can", [
-    { ic: "layers", label: "Subscribe to GPU pools — a wide range of GPU types & locations" },
-    { ic: "tag", label: "Set your retail pricing and resell under your own brand" },
-    { ic: "usage", label: "Pay the wholesale price only when customers consume GPU" },
-  ]],
-  ["Suppliers can", [
-    { ic: "upload", label: "Publish GPU pools to Mesh, get paid for Mesh consumption" },
-    { ic: "channel", label: "Keep selling direct — Mesh is an extra revenue channel, not exclusive" },
-    { ic: "coins", label: "Monetize spare GPU capacity with zero effort" },
-  ]],
-];
-
-function CapIcon({ k }: { k: string }) {
-  const a = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  const map: Record<string, React.ReactNode> = {
-    layers: (<><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></>),
-    tag: (<><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7.01" y2="7" /></>),
-    usage: (<path d="M22 12h-4l-3 9L9 3l-3 9H2" />),
-    upload: (<><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24" /><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /></>),
-    channel: (<><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></>),
-    coins: (<><circle cx="12" cy="12" r="10" /><path d="M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5" /><path d="M12 6.5v1.5m0 8v1.5" /></>),
-  };
-  return <svg {...a} aria-hidden>{map[k]}</svg>;
-}
-
-function Toggle() {
-  return (
-    <span className="relative inline-block h-[14px] w-[24px] rounded-full bg-[#28b655]">
-      <span className="absolute right-[2px] top-[2px] h-[10px] w-[10px] rounded-full bg-white" />
-    </span>
-  );
-}
-
-function PoolCard({ p }: { p: (typeof POOLS)[number] }) {
-  return (
-    <div className="flex w-[300px] max-w-full items-center gap-3 rounded-xl border border-black/5 bg-white p-3 shadow-[1px_2px_12px_rgba(34,34,34,0.07)]" style={dm}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img loading="lazy" decoding="async" src={p.img} alt="" className="h-[62px] w-[72px] shrink-0 rounded-md bg-[#f5f5f5] object-cover" />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-1.5">
-            <span className="truncate text-[12px] font-medium text-[#222]">{p.gpu}</span>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium" style={{ background: p.tbg, color: p.tc }}>
-              <span className="h-1 w-1 rounded-full" style={{ background: p.tc }} />
-              {p.tier}
-            </span>
-          </div>
-          <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium text-white" style={{ background: p.pbg }}>{p.price}</span>
-        </div>
-        <div className="mt-1 flex items-center gap-1 text-[10px] text-[#616161]"><span>{p.flag}</span>{p.loc}</div>
-        <div className="mt-1 flex items-center gap-2 text-[9px] text-[#616161]">
-          <span className="rounded-full bg-[#f5f5f5] px-1.5 py-0.5">{p.vgpu}</span>
-          <span>{p.util}</span>
-        </div>
-        <div className="mt-1.5 flex items-center justify-between">
-          <span className="text-[9px] text-[#808080]">Tier-1 Supplier, 99.99% uptime</span>
-          <span className="flex items-center gap-1 text-[10px] text-[#616161]">Subscribe <Toggle /></span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function MeshCase() {
   return (
     <div className="accent-green min-h-screen bg-white text-[#16181d]">
@@ -257,11 +187,11 @@ export default function MeshCase() {
         <LazyVideo
           className="w-full rounded-xl border border-black/10 shadow-[0px_8px_30px_rgba(0,0,0,0.08)]"
           controls
-          poster={`${A}/marketplace-intro-poster.webp`}
+          poster={`${A}/marketplace-hero-poster.webp`}
           style={{ aspectRatio: "1920 / 1132" }}
           sources={[
-            [`${A}/marketplace-intro-1440.webm`, "video/webm"],
-            [`${A}/marketplace-intro-1440.mp4`, "video/mp4"],
+            [`${A}/marketplace-hero.webm`, "video/webm"],
+            [`${A}/marketplace-hero.mp4`, "video/mp4"],
           ]}
         />
       </section>
@@ -404,32 +334,115 @@ export default function MeshCase() {
             The same capacity serves a supplier’s own customers and Mesh buyers at once, first come, first served.
           </p>
         </div>
+        {/* live marketplace walkthrough — the browse / procurement view */}
+        <div className="mx-auto mt-12 max-w-[1100px]">
+          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+          <LazyVideo
+            className="w-full rounded-xl border border-black/10 shadow-[0px_8px_30px_rgba(0,0,0,0.08)]"
+            controls
+            poster={`${A}/marketplace-list-poster.webp`}
+            style={{ aspectRatio: "1920 / 1132" }}
+            sources={[
+              [`${A}/marketplace-list.webm`, "video/webm"],
+              [`${A}/marketplace-list.mp4`, "video/mp4"],
+            ]}
+          />
+        </div>
+
+        {/* ── product-detail trailer: tiers · supplier trust · grace period ── */}
         <div className="mx-auto mt-10 max-w-[1100px]">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="flex flex-col gap-3">
-              {POOLS.map((p, i) => (
-                <div key={i} style={{ marginLeft: i * 22 }}>
-                  <PoolCard p={p} />
-                </div>
-              ))}
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {/* LEFT — tiers (tall card: animation fills top, copy below) */}
+            <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white">
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+              <LazyVideo
+                className="block w-full"
+                poster={`${A}/tier-modal-poster.webp`}
+                style={{ aspectRatio: "920 / 636" }}
+                sources={[
+                  [`${A}/tier-modal.webm`, "video/webm"],
+                  [`${A}/tier-modal.mp4`, "video/mp4"],
+                ]}
+              />
+              <div className="flex flex-1 flex-col justify-center border-t border-black/[0.06] p-6 md:p-7">
+                <span className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a]/10 text-[#16a34a]" aria-hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 9 4.5-9 4.5-9-4.5L12 2Z" /><path d="m3 12 9 4.5L21 12" /><path d="m3 17 9 4.5L21 17" /></svg>
+                </span>
+                <h4 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">
+                  Renamed Tier 1 / 2 / 3 into names that mean something
+                </h4>
+                <p className="mt-2.5 text-[14px] leading-[1.65] text-[#55565d]">
+                  Premium, Standard, and Agile each name the sharing ratio and what the tier optimizes for — security, balance, or
+                  raw performance — so the price-vs-performance trade-off is clear before anyone commits.
+                </p>
+              </div>
             </div>
-            <div className="rounded-xl border border-[#e1e1e1] bg-white p-6">
-              {CAPS.map(([title, items]) => (
-                <div key={title} className="mb-7 last:mb-0">
-                  <p style={dm} className="text-[14.5px] font-medium text-black">{title}</p>
-                  <div className="mt-4 grid grid-cols-3 gap-3">
-                    {items.map((it) => (
-                      <div key={it.label} className="flex flex-col gap-2.5">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a]/10 text-[#16a34a]">
-                          <CapIcon k={it.ic} />
-                        </span>
-                        <span className="text-[11.5px] leading-[1.45] text-black/70">{it.label}</span>
-                      </div>
-                    ))}
-                  </div>
+
+            {/* RIGHT — supplier trust + grace period (animation beside copy) */}
+            <div className="flex flex-col gap-5">
+              {/* supplier transparency */}
+              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
+                <div className="flex w-full items-center justify-center overflow-hidden bg-[#eef1f2] sm:w-[56%]">
+                  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                  <LazyVideo
+                    className="block h-auto w-full"
+                    poster={`${A}/supplier-hover-poster.webp`}
+                    style={{ aspectRatio: "660 / 360" }}
+                    sources={[
+                      [`${A}/supplier-hover.webm`, "video/webm"],
+                      [`${A}/supplier-hover.mp4`, "video/mp4"],
+                    ]}
+                  />
                 </div>
-              ))}
+                <div className="flex flex-1 flex-col justify-center p-6">
+                  <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a]/10 text-[#16a34a]" aria-hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+                  </span>
+                  <h4 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">
+                    Upfront about every supplier
+                  </h4>
+                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[#55565d]">
+                    Every pool shows verified identity, SLA-backed uptime, and 24/7 monitoring — so buyers can trust who they’re
+                    backing.
+                  </p>
+                </div>
+              </div>
+
+              {/* grace period / edge cases */}
+              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
+                <div className="flex w-full items-center justify-center overflow-hidden bg-white sm:w-[56%]">
+                  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                  <LazyVideo
+                    className="block h-auto w-full"
+                    poster={`${A}/expiring-soon-poster.webp`}
+                    style={{ aspectRatio: "1600 / 710" }}
+                    sources={[
+                      [`${A}/expiring-soon.webm`, "video/webm"],
+                      [`${A}/expiring-soon.mp4`, "video/mp4"],
+                    ]}
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-center p-6">
+                  <span className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a]/10 text-[#16a34a]" aria-hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                  </span>
+                  <h4 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">
+                    No one gets stranded
+                  </h4>
+                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[#55565d]">
+                    When a supplier pulls a pool, a 14-day countdown gives buyers time to move their workloads before it’s gone.
+                  </p>
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* short-trailer note */}
+          <div className="mt-9 flex justify-center">
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-[#16a34a]/25 bg-[#16a34a]/[0.06] px-5 py-2.5 text-center text-[13.5px] font-medium leading-snug text-[#15803d]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden><path d="m6 4 14 8-14 8V4Z" /></svg>
+              A short trailer — I’d love to walk through the full details live in a portfolio presentation.
+            </span>
           </div>
         </div>
       </section>
