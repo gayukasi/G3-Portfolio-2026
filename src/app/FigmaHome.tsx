@@ -882,15 +882,8 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         </a>
       </section>
 
-      {/* ── Craft: interactions & UI details (stacked) ── */}
-      <section className="-mx-[16px] mt-[56px] pt-[64px]" style={DOT_GRID} data-name="Craft (mobile)" data-surface="light">
-        <CraftTitle className="px-[20px] text-center text-[30px] leading-[1.2] tracking-[-0.4px]" />
-        <CraftBlurb className="px-[24px] pb-[24px] pt-[12px] text-center text-[14px]" />
-        <div className="pb-[32px]"><KimiShowcase compact /></div>
-      </section>
-
       {/* ── About + writing ── */}
-      <section className="mt-[16px] flex flex-col gap-[16px]">
+      <section className="mt-[40px] flex flex-col gap-[16px]">
         <div className="overflow-hidden rounded-[16px]" style={glass} data-name="Card · about Gayathri (mobile)">
           <p className="font-pf border-b border-white/[0.18] px-[20px] py-[14px] text-[20px] italic leading-[1.1] tracking-[-0.055em] text-white/75">about Gayathri</p>
           <div className="px-[20px] pb-[20px] pt-[14px]">
@@ -924,6 +917,13 @@ function MobileHome({ onResume }: { onResume: () => void }) {
             <span className="font-jb mt-[2px] shrink-0 text-[13px] text-white/55">→</span>
           </div>
         </a>
+      </section>
+
+      {/* ── Craft: interactions & UI details (stacked) ── */}
+      <section className="-mx-[16px] mt-[56px] pt-[64px]" style={DOT_GRID} data-name="Craft (mobile)" data-surface="light">
+        <CraftTitle className="px-[20px] text-center text-[30px] leading-[1.2] tracking-[-0.4px]" />
+        <CraftBlurb className="px-[24px] pb-[24px] pt-[12px] text-center text-[14px]" />
+        <div className="pb-[32px]"><KimiShowcase compact /></div>
       </section>
 
       {/* ── Footer ── */}

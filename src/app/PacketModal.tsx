@@ -62,7 +62,7 @@ export function PacketCard({ onClose }: { onClose?: () => void }) {
         role={inModal ? "dialog" : undefined}
         aria-modal={inModal ? true : undefined}
         aria-labelledby="packet-modal-title"
-        className={`relative flex w-full max-w-[1060px] flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl sm:flex-row ${inModal ? "max-h-[92vh]" : ""}`}
+        className={`relative flex w-full max-w-[1060px] flex-col overflow-y-auto overscroll-contain rounded-[24px] bg-white shadow-2xl sm:flex-row sm:overflow-hidden ${inModal ? "max-h-[92dvh]" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         {onClose && (
@@ -105,7 +105,7 @@ export function PacketCard({ onClose }: { onClose?: () => void }) {
 
         {/* RIGHT — content */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex flex-1 flex-col gap-[30px] overflow-y-auto px-[38px] py-[34px]">
+          <div className="flex flex-1 flex-col gap-[30px] px-[38px] py-[34px] sm:overflow-y-auto">
             <section className="flex flex-col gap-[6px]">
               <h3 className="font-ic text-[11px] font-medium uppercase tracking-[0.12em] text-[#6b5cf0]">The problem</h3>
               <p className="font-dm text-[15px] leading-[1.6] text-[#1a2230]">
