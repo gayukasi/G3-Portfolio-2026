@@ -19,15 +19,16 @@ const DESCRIPTORS = [
   { title: "Artist / Doodler", sub: "Helps me storytell & create impact via these mediums." },
 ];
 
-/* Hero collage — scattered personal photos */
+/* Hero collage — 3 cols x 4 rows, fully packed (no holes):
+   A B B / C B B / D E F / D E G */
 const COLLAGE = [
   { src: "7ig0lpLKXDI4EvQ51WsUmNtm14.jpg", span: "" },
   { src: "j059s5L0kjxMFnpbGBgzr55f9VQ.jpg", span: "col-span-2 row-span-2" },
   { src: "VXcoVGSLvXDZ6p9Z35sGni15HU.jpg", span: "" },
-  { src: "MtcouwvxSFXyaoBIyit9EO8sqbE.jpg", span: "" },
+  { src: "MtcouwvxSFXyaoBIyit9EO8sqbE.jpg", span: "row-span-2" },
   { src: "LVfiQuJnT4x21PIljsIsG1CqGU.jpg", span: "row-span-2" },
   { src: "ax4fMGSOv9loso3RAqpnK445IE.jpg", span: "" },
-  { src: "YJyUrlB4P1PeDJE3xU777dx0sIQ.jpg", span: "col-span-2" },
+  { src: "YJyUrlB4P1PeDJE3xU777dx0sIQ.jpg", span: "", pos: "50% 62%" },
 ];
 
 const PRESS = [
@@ -100,7 +101,21 @@ export default function AboutPage() {
               className="text-[40px] font-medium leading-[1.02] tracking-[-0.03em] text-[#16181d] md:text-[56px]"
               style={grotesk}
             >
-              Welcome. <span style={{ color: "var(--accent)" }}>வணக்கம்.</span>
+              Welcome.{" "}
+              {/* the homepage's sky, clipped into the letters */}
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: "url(/figma/sky-poster.jpg)",
+                  backgroundSize: "150% auto",
+                  backgroundPosition: "38% 30%",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextStroke: "0.5px rgba(30,70,150,0.35)",
+                  filter: "drop-shadow(0 1px 1px rgba(15,45,110,0.22))",
+                }}
+              >
+                வணக்கம்.
+              </span>
             </h1>
             <p className="mt-4 text-[15px] text-[#55565d]">
               About Gayathri Kasilingam — call me <span className="font-medium text-[#16181d]">G3</span>?
@@ -150,6 +165,7 @@ export default function AboutPage() {
                   unoptimized
                   priority={i < 3}
                   className="h-full w-full object-cover"
+                  style={"pos" in p ? { objectPosition: p.pos } : undefined}
                 />
               </div>
             ))}
