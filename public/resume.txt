@@ -1,41 +1,78 @@
-﻿___  
-Gayathri Kasilingam  
-UX & Product Designer with AI Focus
-	gayathrikasilingam@gmail.com
-Linkedin | Gayathri’s Portfolio Site 
-+91 9787959863
 
+Gayathri Kasilingam
+AI-native Product Designer / Builder
+gayathrikasilingam@gmail.com
+LinkedIn | Gayathri’s Portfolio Site
++1-(531)-369-3569
 
-	Selected Experience
-Hosted.ai, San Jose, US (Remote) -  Product Designer & Design Engineer
+Selected Experience
+hosted.ai, San Jose, US (Remote) - Product Designer & AI
+Design Engineer
 JAN 2026 - PRESENT
-Led design and frontend for Mesh, a 0→1 two-sided B2B GPU marketplace, taking it from CEO prototype to launch at CloudFest 2026 in 10 weeks on a 3-person team, generating revenue at launch.
-Everest Engineering, Australia (Remote) -  Sr. Product Designer
-MAR 2024 - DEC 2025
-Sr. Product Design Consultant who worked with startups to enterprises to revolutionize their business. Key experiences below:
+Led design and frontend for Mesh, a 0→1 two-sided B2B GPU
+marketplace, taking it from CEO prototype to launch at CloudFest
+2026 in 10 weeks on a 4-person team; revenue from day one.
+Built and shipped packet.ai, our GPU-by-the-hour platform: after
+1–2 months of research, turned a messy instance-creation flow into
+a guided quick path and a full custom path, cutting clicks to deploy
+by 80%. Built an AI-native design-to-code pipeline (Figma MCP,
+Claude Code, Playwright), including a reusable skill.md.
+Everest Engineering, Australia (Remote) - Sr. Product
+Designer
+MAR 2024 - OCT 2025
 
+Canva x AWS, Australia (Remote) - Sr. Design
+Consultant
+Consulting via Everest Engineering | MAR 2025 -  APR 2025
+Turned an AWS proof of concept into a Canva app for Amazon
+Nova's gen-AI image tools, shown at Canva Create 2025.
+Designed error recovery for unpredictable gen-AI output,
+found edge cases by prompting the Nova APIs directly, and
+tested with heavy gen-AI users.
+Target, Australia (Remote) - Growth & Product
+Design Consultant
+Consulting via Everest Engineering | SEP 2024 - FEB 2025
+Led A/B experiments across the Discover, Content, and
+Checkout experiences for Target and Kmart, driving a 3.2%
+revenue lift by adding user-generated content to product
+pages.
+Mr. Cooper, Dallas, USA (Remote) — UX Designer II
+JAN 2020 - AUG 2022
+Designed data-rich investor dashboards and B2B workflow tools for
+20+ mortgage market leaders, including USAA and Fannie Mae, and
+raised investor onboarding completion by 40%.
+Product designer and builder who takes 0→1
+products from ambiguous brief to shipped code.
+Currently the sole Product designer at hosted.ai
+(95M Seed stage), building GPU marketplace and
+inference experiences.
 
-Canva x AWS, Australia (Remote) -  Sr. Design Consultant
-Consulting via Everest Engineering | MAR 2025 -  APR 2025               
-Spearheaded the integration of AWS Nova into Canva's marketplace with senior ML engineers; the app was presented at Canva Create 2025 in LA.
-Target, Australia (Remote) - Growth & Product design
-Consulting via Everest Engineering | SEP 2024 - FEB 2025 
-Led A/B experiments across the Discover, Content, and Checkout experiences for Target and Kmart, driving a 3.2% revenue lift by adding user-generated content to product pages.
-	Mr.Cooper,  Dallas, USA (Remote) — UX Designer II
-JAN 2020 - AUG 2022 
-Designed data-rich investor dashboards and B2B workflow tools for 20+ mortgage market leaders, including USAA and Fannie Mae, and raised investor onboarding completion by 40%.
-	Education
-University of Washington, Seattle, US Masters in HCI and Design ( MHCI+D )
-Amrita School of Engineering, India - Bachelors of Tech, Computer Science
-
+Education
+University of Washington, Seattle, US
+Masters in HCI and Design (MHCI+D)
+Amrita School of Engineering, India
+Bachelor of Tech, Computer Science
 
 Skills
-DESIGN & TECH Product Design | Design Engineering | Interaction Design | Information Architecture | Design Systems & Tokens | Component Libraries | Rapid Prototyping | Usability Studies | A/B Testing | Accessibility | Micro-interactions
-DOMAIN Developer Tools & DX | Cloud & GPU Infrastructure | AI/ML Inference | B2B SaaS | Console & Dashboard Design | Pricing & Billing UX | Self-Serve / PLG
-TOOLS  Figma | Claude Code | Cursor | MCPs | Next.js | React | TypeScript | CSS Modules | Git | Vercel | PostHog | Storybook | Adobe Creative Suite
-
+DESIGN & TECH Product Design | Design
+Engineering | Interaction Design | Information
+Architecture | Design Systems & Tokens | Rapid
+Prototyping | Usability Studies | A/B Testing |
+Accessibility | Micro-interactions
+DOMAIN Generative AI UX | AI Error Recovery |
+Enterprise Workflows | Financial Services |
+Developer Tools & DX | Cloud & GPU
+Infrastructure | AI/ML Inference
+TOOLS  Figma | Claude Code | Cursor | MCPs |
+Next.js | React | TypeScript | CSS | Git | Vercel |
+PostHog | Storybook | Adobe Creative Suite
 
 Awards & Recognition
-Environment Challenge, Alaska Airlines Finalist - Seattle, USA
+Environment Challenge, Alaska
+Airlines, Finalist
 MARCH 2023 | Seattle, USA
-Finalist in the Environmental Innovation Challenge 2023’ by University of Washington with Alaska Airlines
+Finalist in the Environmental Innovation
+Challenge 2023 by University of Washington with
+Alaska Airlines
+
+

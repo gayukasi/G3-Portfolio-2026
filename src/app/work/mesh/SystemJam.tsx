@@ -60,7 +60,8 @@ const SCREENS = [
 ];
 const TILE_AT = [0, 900, 1500, 2100];
 
-const PHASES = ["Extract", "Build", "Apply", "Iterate"];
+// Plays Extract → Build, then holds on the Build frame. (Apply/Iterate kept below but not shown.)
+const PHASES = ["Extract", "Build"];
 const DUR = [7400, 7200, 6400, 7000];
 const TICK = 50;
 
@@ -104,7 +105,10 @@ export default function SystemJam() {
   useEffect(() => {
     if (!inView) return;
     const id = setInterval(() => {
-      setSt((s) => (s.el + TICK >= DUR[s.p] ? { p: (s.p + 1) % DUR.length, el: 0 } : { p: s.p, el: s.el + TICK }));
+      setSt((s) => {
+        if (s.el + TICK < DUR[s.p]) return { p: s.p, el: s.el + TICK };
+        return s.p < PHASES.length - 1 ? { p: s.p + 1, el: 0 } : s; // hold on the last frame
+      });
     }, TICK);
     return () => clearInterval(id);
   }, [inView]);

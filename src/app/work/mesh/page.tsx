@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseFooter } from "../_components";
+import Link from "next/link";
 import SiteHeader from "../../SiteHeader";
 import MeshSideNav from "./MeshSideNav";
 import MeshGlobe from "./MeshGlobe";
@@ -139,7 +139,7 @@ export default function MeshCase() {
           <div className="relative z-10 flex items-start pb-8 pt-8 md:absolute md:inset-0 md:pb-0 md:pt-24">
             <div className="mx-auto flex w-full max-w-[1100px] px-5 md:px-8">
               <div className="max-w-[500px] lg:max-w-[560px]">
-                <h1 style={dm} className="text-[24px] font-medium leading-[1.15] tracking-[-0.01em] text-[#1a1a1a] md:text-[40px] md:leading-[1.1] lg:text-[44px]">
+                <h1 style={dm} className="text-[19px] font-medium leading-[1.15] tracking-[-0.01em] text-[#1a1a1a] md:text-[32px] md:leading-[1.1] lg:text-[35px]">
                   Could idle GPUs become someone else’s cloud?{" "}
                   <span className="text-[#16a34a]">Designing a GPU marketplace</span> from zero to revenue in 10 weeks
                 </h1>
@@ -167,8 +167,14 @@ export default function MeshCase() {
             </div>
           </div>
           <div className="flex flex-col rounded-2xl border border-white/60 bg-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_-10px_rgba(16,24,40,0.18)] backdrop-blur-xl backdrop-saturate-150 p-5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" decoding="async" src={`${A}/hostedai-worldmap-sm.webp`} alt="hosted.ai global network" className="h-[150px] w-full rounded-lg object-cover mix-blend-multiply" />
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img loading="lazy" decoding="async" src={`${A}/hostedai-worldmap-sm.webp`} alt="hosted.ai global network" className="h-[150px] w-full rounded-lg object-cover mix-blend-multiply" />
+              <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-[#0e0e10] px-[25px] py-[13px] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)] ring-1 ring-white/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/figma/hostedai-logo-white.svg?v=2" alt="hosted.ai" className="h-[25px] w-auto" />
+              </span>
+            </div>
             <p style={dm} className="mt-4 text-[12px] font-medium leading-[1.35] text-black">
               Hosted.ai software to turn GPUs into high-margin AI cloud infrastructure (5× ROI)
             </p>
@@ -220,7 +226,7 @@ export default function MeshCase() {
               {[
                 { icon: "signups", n: "350+", l: "sign-ups from GPU suppliers & buyers worldwide" },
                 { icon: "day1", n: "Day 1", l: "revenue — idea to shipped product in a few months" },
-                { icon: "trend", n: "$100k+", l: "in volume since — a new income stream for hosted.ai" },
+                { icon: "trend", n: "$100k+", l: "in volume in the past quarter alone — a new income stream for hosted.ai" },
               ].map((s) => (
                 <div key={s.n}>
                   <span className="flex h-6 items-center">
@@ -382,12 +388,12 @@ export default function MeshCase() {
             <div className="flex flex-col gap-5">
               {/* supplier transparency */}
               <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
-                <div className="flex w-full items-center justify-center overflow-hidden bg-[#eef1f2] sm:w-[56%]">
+                <div className="flex w-full items-center justify-center overflow-hidden sm:w-[65%]" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
                     className="block h-auto w-full"
                     poster={`${A}/supplier-hover-poster.webp`}
-                    style={{ aspectRatio: "660 / 360" }}
+                    style={{ aspectRatio: "660 / 360", transform: "scale(1.6)", transformOrigin: "60% 22%" }}
                     sources={[
                       [`${A}/supplier-hover.webm`, "video/webm"],
                       [`${A}/supplier-hover.mp4`, "video/mp4"],
@@ -410,10 +416,10 @@ export default function MeshCase() {
 
               {/* grace period / edge cases */}
               <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
-                <div className="flex w-full items-center justify-center overflow-hidden bg-white sm:w-[56%]">
+                <div className="flex w-full items-center justify-center overflow-hidden p-5 sm:w-[65%] md:p-6" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
-                    className="block h-auto w-full"
+                    className="block h-auto w-full rounded-lg bg-white shadow-[0_10px_30px_-14px_rgba(0,0,0,0.25)]"
                     poster={`${A}/expiring-soon-poster.webp`}
                     style={{ aspectRatio: "1600 / 710" }}
                     sources={[
@@ -447,32 +453,29 @@ export default function MeshCase() {
         </div>
       </section>
 
-      {/* ── What I learned (two-column: label left, list right) ── */}
-      <section id="lessons" className="border-t border-black/5 bg-white">
-       <div className="mx-auto max-w-[1180px] px-5 py-20 md:px-8 md:py-28">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[220px_1fr] md:gap-16 lg:gap-24">
-          {/* left: section label */}
-          <h2 style={grotesk} className="text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-[#16181d]">
-            Things I learned
+      {/* ── What I learned (centered header, same pattern as the other sections) ── */}
+      <section id="lessons" className="border-t border-black/5 bg-white px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto max-w-[640px] text-center">
+          <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">Learnings</p>
+          <h2 style={grotesk} className="mt-4 text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-[#16181d] md:text-[34px]">
+            Things I learned along the way.
           </h2>
-          {/* right: lessons list */}
-          <div className="divide-y divide-black/10">
-            {LESSONS.map((l) => (
-              <div key={l.t} className="py-8 first:pt-0 last:pb-0">
-                <div className="flex items-center gap-3">
-                  <span className="shrink-0 text-[#16181d]" aria-hidden>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                      {LESSON_ICONS[l.n]}
-                    </svg>
-                  </span>
-                  <h3 style={grotesk} className="text-[20px] font-medium tracking-[-0.01em] text-[#16181d]">{l.t}</h3>
-                </div>
-                <p className="mt-2.5 max-w-[760px] pl-8 text-[16px] leading-[1.6] text-[#6b6c73]">{l.b}</p>
-              </div>
-            ))}
-          </div>
         </div>
-       </div>
+        <div className="mx-auto mt-12 max-w-[760px] divide-y divide-black/10">
+          {LESSONS.map((l) => (
+            <div key={l.t} className="py-7 first:pt-0 last:pb-0">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#16a34a]/10 text-[#16a34a]" aria-hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    {LESSON_ICONS[l.n]}
+                  </svg>
+                </span>
+                <h3 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">{l.t}</h3>
+              </div>
+              <p className="mt-2.5 pl-12 text-[14px] leading-[1.6] text-[#55565d]">{l.b}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* ── Work with me (dark, photo bleeding in from the right like the CloudFest banner) ── */}
@@ -555,13 +558,19 @@ export default function MeshCase() {
         </div>
       </section>
 
-      <CaseFooter
-        next={{
-          href: "/work/target",
-          kicker: "TARGET RETAIL · Growth Design",
-          title: "Could a few user-generated content photos boost trust, clicks, and revenue?",
-        }}
-      />
+      {/* just a way back home */}
+      <footer className="border-t border-white/10 bg-[#0e0e10] py-10">
+        <div className="mx-auto flex max-w-[1100px] justify-center px-5 md:px-8">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            title="Back to home"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white hover:text-[#0e0e10]"
+          >
+            <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+          </Link>
+        </div>
+      </footer>
       </div>
     </div>
   );
