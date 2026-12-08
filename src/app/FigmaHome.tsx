@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import MeshGlobe from "./work/mesh/MeshGlobe";
 import PacketIntro from "./PacketIntro";
@@ -706,56 +707,6 @@ function CraftTile({ item, className = "", style, hidden = false }: { item: Craf
 }
 
 /* ── Footer: label / value pairs + link row, on the same white dotted surface as the AI Slop section ── */
-const EMAIL = "gayathrikasilingam@gmail.com";
-function SiteFooter({ onResume, compact = false }: { onResume: () => void; compact?: boolean }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {}
-  };
-  const label = `font-dm text-[#1a2230]/50 ${compact ? "text-[15px]" : "text-[17px]"}`;
-  const value = `font-dm font-medium text-[#1a2230] ${compact ? "text-[18px] leading-[1.35]" : "text-[21px] leading-[1.4]"}`;
-  const ext = "font-dm inline-flex items-center gap-[4px] font-medium text-[#1a2230] transition-opacity hover:opacity-60";
-  return (
-    <footer data-surface="light" data-name="Footer" className={`relative z-[1] ${compact ? "-mx-[16px] px-[20px] pb-[32px] pt-[72px]" : "w-[1440px] pb-[44px] pt-[120px]"}`}>
-      <div aria-hidden className={`absolute inset-y-0 -z-10 ${compact ? "inset-x-0" : "-left-[2000px] -right-[2000px]"}`} style={DOT_GRID} />
-      <div className={compact ? "" : "mx-auto w-[1336px]"} style={compact ? undefined : { marginLeft: 52 }}>
-        <dl className={`flex flex-col ${compact ? "gap-[26px]" : "gap-[34px]"}`} style={{ fontVariationSettings: '"opsz" 14' }}>
-          <div className="flex flex-col gap-[6px]">
-            <dt className={label}>Gayathri is open to</dt>
-            <dd className={value}>AI-native product builder / designer roles</dd>
-          </div>
-          <div className="flex flex-col gap-[6px]">
-            <dt className={label}>She&apos;s based in</dt>
-            <dd className={value}>San Francisco Bay Area</dd>
-          </div>
-          <div className="flex flex-col gap-[6px]">
-            <dt className={label}>Get in touch</dt>
-            <dd className={`${value} flex items-center gap-[10px]`}>
-              <a href={`mailto:${EMAIL}`} className="transition-opacity hover:opacity-60">{EMAIL}</a>
-              <button type="button" onClick={copy} aria-label="Copy email" className="inline-flex items-center gap-[6px] rounded-md p-[4px] text-[#1a2230]/60 transition hover:bg-black/5 hover:text-[#1a2230]">
-                <CopyIcon />
-                {copied && <span className="font-dm text-[13px] font-normal">Copied</span>}
-              </button>
-            </dd>
-          </div>
-        </dl>
-        <div className={`flex border-t border-black/[0.08] ${compact ? "mt-[64px] flex-col-reverse gap-[18px] pt-[20px] text-[15px]" : "mt-[120px] items-center justify-between pt-[24px] text-[17px]"}`}>
-          <p className="font-dm text-[#1a2230]/70">© 2026 Gayathri Kasilingam + her hazelnut lattes ☕</p>
-          <nav className={`flex flex-wrap ${compact ? "gap-x-[22px] gap-y-[10px]" : "gap-[48px]"}`}>
-            <a href="https://www.linkedin.com/in/gayathrikasilingam/" target="_blank" rel="noopener noreferrer" className={ext}>LinkedIn <span aria-hidden>↗</span></a>
-            <a href="https://gayathrikasilingam.substack.com/" target="_blank" rel="noopener noreferrer" className={ext}>Substack <span aria-hidden>↗</span></a>
-            <button type="button" onClick={onResume} className={ext}>Resume <span aria-hidden>↗</span></button>
-          </nav>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 function MPill({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <span
@@ -927,7 +878,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
       </section>
 
       {/* ── Footer ── */}
-      <SiteFooter onResume={onResume} compact />
+      <SiteFooter onResume={onResume} variant="compact" />
     </div>
   );
 }
@@ -1245,7 +1196,7 @@ export default function FigmaHome() {
         </div>
 
         {/* ───────────────── Footer ───────────────── */}
-        <SiteFooter onResume={openResume} />
+        <SiteFooter onResume={openResume} variant="canvas" />
       </div>
       )}
 

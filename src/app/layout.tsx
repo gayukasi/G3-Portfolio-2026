@@ -66,7 +66,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gayathri Kasilingam — Product Designer & Design Engineer",
+  title: "Gayathri's Design magic ✨",
   description:
     "Independent design practice. Product design, visual craft & AI curiosity — building human experiences in the age of prompting.",
 };
