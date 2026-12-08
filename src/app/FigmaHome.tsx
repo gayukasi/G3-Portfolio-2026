@@ -730,7 +730,7 @@ function SiteFooter({ onResume, compact = false }: { onResume: () => void; compa
           </div>
           <div className="flex flex-col gap-[6px]">
             <dt className={label}>She&apos;s based in</dt>
-            <dd className={value}>San Francisco</dd>
+            <dd className={value}>San Francisco Bay Area</dd>
           </div>
           <div className="flex flex-col gap-[6px]">
             <dt className={label}>Get in touch</dt>
