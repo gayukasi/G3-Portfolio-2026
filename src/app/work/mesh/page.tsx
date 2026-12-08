@@ -220,7 +220,7 @@ export default function MeshCase() {
               {[
                 { icon: "signups", n: "350+", l: "sign-ups from GPU suppliers & buyers worldwide" },
                 { icon: "day1", n: "Day 1", l: "revenue — idea to shipped product in a few months" },
-                { icon: "trend", n: "$100k+", l: "in volume since — a new income stream for hosted.ai" },
+                { icon: "trend", n: "$100k+", l: "in volume in the past quarter alone — a new income stream for hosted.ai" },
               ].map((s) => (
                 <div key={s.n}>
                   <span className="flex h-6 items-center">
