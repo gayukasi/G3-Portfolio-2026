@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 
 function CopyIcon() {
@@ -45,9 +46,12 @@ function ResumeViewer({ open, onClose }: { open: boolean; onClose: () => void })
     try {
       const t = await fetch("/resume.txt").then((r) => r.text());
       await navigator.clipboard.writeText(t);
+      posthog.capture("resume_copied_for_llm", { source: "header" });
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch {}
+    } catch {
+      posthog.logger.warn("resume copy for LLM failed", { source: "header" });
+    }
   };
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm sm:p-8" onClick={onClose}>
@@ -59,7 +63,7 @@ function ResumeViewer({ open, onClose }: { open: boolean; onClose: () => void })
               <CopyIcon />
               {copied ? "Copied!" : "Copy for LLM"}
             </button>
-            <a href="/resume.pdf" download="Gayathri-Kasilingam-Resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-[#1a2230] px-4 py-2 text-[13px] font-medium text-white transition hover:opacity-90">
+            <a href="/resume.pdf" download="Gayathri-Kasilingam-Resume.pdf" onClick={() => posthog.capture("resume_downloaded", { source: "header" })} className="inline-flex items-center gap-2 rounded-full bg-[#1a2230] px-4 py-2 text-[13px] font-medium text-white transition hover:opacity-90">
               <FileIcon />
               Download
             </a>
@@ -129,13 +133,16 @@ export default function SiteHeader({ mode, light = false, hideLogo = false }: { 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText("gayathrikasilingam@gmail.com");
+      posthog.capture("email_copied", { location: "header" });
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {}
   };
   // phones can't show a PDF inside the modal's iframe — hand it to the native viewer instead
   const openResume = () => {
-    if (window.matchMedia("(max-width: 767px)").matches) window.open("/resume.pdf", "_blank", "noopener");
+    const native = window.matchMedia("(max-width: 767px)").matches;
+    posthog.capture("resume_opened", { source: "header", native_viewer: native });
+    if (native) window.open("/resume.pdf", "_blank", "noopener");
     else setResumeOpen(true);
   };
 

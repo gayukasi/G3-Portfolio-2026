@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import posthog from "posthog-js";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import MeshGlobe from "./work/mesh/MeshGlobe";
@@ -90,9 +91,12 @@ function ResumeViewer({ open, onClose }: { open: boolean; onClose: () => void })
     try {
       const t = await fetch("/resume.txt").then((r) => r.text());
       await navigator.clipboard.writeText(t);
+      posthog.capture("resume_copied_for_llm", { source: "home" });
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch {}
+    } catch {
+      posthog.logger.warn("resume copy for LLM failed", { source: "home" });
+    }
   };
   return (
     <div
@@ -117,6 +121,7 @@ function ResumeViewer({ open, onClose }: { open: boolean; onClose: () => void })
             <a
               href="/resume.pdf"
               download="Gayathri-Kasilingam-Resume.pdf"
+              onClick={() => posthog.capture("resume_downloaded", { source: "home" })}
               className="font-sg inline-flex items-center gap-2 rounded-full bg-[#1a2230] px-4 py-2 text-[13px] font-medium text-white transition hover:opacity-90"
             >
               <FileIcon />
@@ -913,7 +918,9 @@ export default function FigmaHome() {
   const [resumeOpen, setResumeOpen] = useState(false);
   // phones can't show a PDF inside the modal's iframe — hand it to the native viewer instead
   const openResume = () => {
-    if (window.matchMedia("(max-width: 767px)").matches) window.open("/resume.pdf", "_blank", "noopener");
+    const native = window.matchMedia("(max-width: 767px)").matches;
+    posthog.capture("resume_opened", { source: "home", native_viewer: native });
+    if (native) window.open("/resume.pdf", "_blank", "noopener");
     else setResumeOpen(true);
   };
 

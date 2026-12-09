@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import { useState } from "react";
 
 const EMAIL = "gayathrikasilingam@gmail.com";
@@ -37,6 +38,7 @@ export default function SiteFooter({
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
+      posthog.capture("email_copied", { location: "footer" });
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {}
@@ -104,7 +106,7 @@ export default function SiteFooter({
             {onResume ? (
               <button type="button" onClick={onResume} className={ext}>Resume <span aria-hidden>↗</span></button>
             ) : (
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={ext}>Resume <span aria-hidden>↗</span></a>
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture("resume_opened", { source: "footer", native_viewer: true })} className={ext}>Resume <span aria-hidden>↗</span></a>
             )}
           </nav>
         </div>

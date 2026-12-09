@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 
 /* Quick-win Packet modal. Any element can open it with:
@@ -7,6 +8,7 @@ import { useEffect, useState } from "react";
 export const OPEN_PACKET_MODAL = "open-packet-modal";
 export const openPacketModal = (e?: { preventDefault: () => void }) => {
   e?.preventDefault();
+  posthog.capture("packet_modal_opened");
   window.dispatchEvent(new Event(OPEN_PACKET_MODAL));
 };
 
@@ -196,6 +198,7 @@ export function PacketCard({ onClose }: { onClose?: () => void }) {
               href={DEMO_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => posthog.capture("packet_demo_clicked")}
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] px-5 py-2.5 font-dm text-[13.5px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(110,90,240,0.6)] transition hover:opacity-90"
             >
               View demo ↗
