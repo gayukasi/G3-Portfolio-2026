@@ -7,6 +7,7 @@ import SiteHeader from "./SiteHeader";
 import MeshGlobe from "./work/mesh/MeshGlobe";
 import PacketIntro from "./PacketIntro";
 import HoverGlow from "./HoverGlow";
+import ExperimentsSection from "./ExperimentsSection";
 import PacketModal, { openPacketModal } from "./PacketModal";
 
 /* Exact replica of Figma "Gayathri Kasilingam — simplified" (node 133:2067).
@@ -884,6 +885,11 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         <div className="pb-[32px]"><KimiShowcase compact /></div>
       </section>
 
+      {/* ── Experiments: full-bleed, pinned ── */}
+      <div className="-mx-[16px]">
+        <ExperimentsSection />
+      </div>
+
       {/* ── Footer ── */}
       <SiteFooter onResume={onResume} variant="compact" />
     </div>
@@ -1204,9 +1210,21 @@ export default function FigmaHome() {
           </div>
         </div>
 
-        {/* ───────────────── Footer ───────────────── */}
-        <SiteFooter onResume={openResume} variant="canvas" />
       </div>
+      )}
+
+      {/* ───────────────── Experiments: full-bleed, pinned (outside the zoom canvas so it can own the viewport) ───────────────── */}
+      {mobile !== true && (
+        <div className="hidden md:block">
+          <ExperimentsSection />
+        </div>
+      )}
+
+      {/* ───────────────── Footer (back on the 1440 canvas) ───────────────── */}
+      {mobile !== true && (
+        <div style={{ width: DESIGN_W, zoom }} className="relative z-10 mx-auto hidden md:block">
+          <SiteFooter onResume={openResume} variant="canvas" />
+        </div>
       )}
 
       {/* ───────────────── Craft strip (after the footer, full width) ───────────────── */}
