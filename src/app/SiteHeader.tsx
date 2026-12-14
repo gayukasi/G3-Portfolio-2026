@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 
@@ -87,6 +88,7 @@ type Mode = "overlay" | "light" | "dark";
 
 export default function SiteHeader({ mode, light = false, hideLogo = false }: { mode?: Mode; light?: boolean; hideLogo?: boolean }) {
   const m: Mode = mode ?? (light ? "light" : "dark");
+  const pathname = usePathname();
   const [copied, setCopied] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -127,8 +129,10 @@ export default function SiteHeader({ mode, light = false, hideLogo = false }: { 
       ? "border-black/15 bg-black/[0.04] text-[#1a2230] hover:bg-black/[0.08]"
       : "border-white/50 bg-white/15 text-white backdrop-blur-sm hover:bg-white/25";
   const cta = tone === "light" ? "bg-[#1a2230] text-white" : "bg-white text-[#1a2230]";
-  const home = m === "overlay" ? "#top" : "/";
-  const work = m === "overlay" ? "#work" : "/#work";
+  // in-page anchors only on the homepage; everywhere else link back to it
+  const onHome = pathname === "/";
+  const home = onHome ? "#top" : "/";
+  const work = onHome ? "#work" : "/#work";
 
   const copyEmail = async () => {
     try {
