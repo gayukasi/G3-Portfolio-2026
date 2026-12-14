@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
+import DeployNuances from "./DeployNuances";
 import LazyVideo from "../../LazyVideo";
 import { Section, Wide, H2, CaseFooter } from "../_components";
 import { BrandLogo } from "../mesh/ProcessFlow";
@@ -308,6 +309,9 @@ export default function PacketCase() {
             caption="After — the new single-click deploy flow"
             overlay={{ label: "After", items: ["No scroll", "One click view"] }}
           />
+
+          {/* the nuances, one at a time */}
+          <DeployNuances />
         </Wide>
       </Section>
 
