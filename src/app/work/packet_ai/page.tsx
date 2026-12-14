@@ -28,28 +28,6 @@ const PURPLE: CSSProperties = { ["--accent" as string]: "#6b5cf0" } as CSSProper
 const ROLES = ["Research", "Design", "Branding", "Front end"];
 
 /* Section 01 — each gap the old deploy flow left open, paired with what I rebuilt. */
-const FIXES = [
-  {
-    fix: "Collapsed 4–5 steps into one scroll-friendly flow",
-    before: "You clicked through a 4–5 step process just to deploy a model.",
-  },
-  {
-    fix: "Pick the GPU first — choose on-demand vs monthly in context",
-    before: "You had to commit to on-demand or monthly before you could even see what was available.",
-  },
-  {
-    fix: "Filter GPUs by region and by the app you want to run",
-    before: "No way to narrow the list by region or by the workload you had in mind.",
-  },
-  {
-    fix: "Sold-out GPUs: deploy the moment it's back, or notify me",
-    before: "A sold-out GPU was a dead end — no way to queue up or get notified.",
-  },
-  {
-    fix: "Request a new GPU when it isn't on the shelf",
-    before: "No path to ask for hardware that wasn't already listed.",
-  },
-];
 
 /* Subtext under each section title — bigger and airier than the shared Lead. */
 function Sub({ children }: { children: ReactNode }) {
@@ -100,7 +78,7 @@ function Vid({ src, caption, overlay }: { src: string; caption: string; overlay?
       <div className="cs-border relative overflow-hidden rounded-2xl border bg-black">
         {overlay ? (
           <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-black/70 px-3.5 py-2 text-[12px] leading-[1.4] text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/10 backdrop-blur-md md:left-4 md:top-4 md:text-[13px]" style={dm}>
-            <span className="rounded-md bg-[#e5484d]/90 px-1.5 py-[1px] text-[10.5px] font-semibold uppercase tracking-[0.08em]" style={mono}>{overlay.label}</span>
+            <span className={`rounded-md px-1.5 py-[1px] text-[10.5px] font-semibold uppercase tracking-[0.08em] ${/after/i.test(overlay.label) ? "bg-[#22c55e]/90" : "bg-[#e5484d]/90"}`} style={mono}>{overlay.label}</span>
             {overlay.items.map((t, i) => (
               <span key={t} className="flex items-center gap-2.5">
                 {i > 0 ? <span className="text-white/30" aria-hidden>|</span> : null}
@@ -325,27 +303,11 @@ export default function PacketCase() {
             overlay={{ label: "Before", items: ["5 step flow", "un-skimmable / explorable", "no option to queue up for sold ones"] }}
           />
 
-          {/* What the old flow missed → what I rebuilt */}
-          <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
-            {FIXES.map((f) => (
-              <div key={f.fix} className="cs-card cs-border rounded-xl border p-5">
-                <div className="flex items-start gap-2.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6b5cf0]/15">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9d92f5" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </span>
-                  <p className="text-[15px] font-medium leading-[1.4] text-white" style={dm}>{f.fix}</p>
-                </div>
-                <p className="mt-2 pl-[30px] text-[13px] leading-[1.55] text-white/45" style={dm}>
-                  <span className="mono mr-1.5 text-[10px] uppercase tracking-[0.12em] text-[#9d92f5]/70" style={mono}>Before</span>
-                  {f.before}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <Vid src="/work/packet_ai/new-deploy-flow.mp4" caption="After — the new single-click deploy flow" />
+          <Vid
+            src="/work/packet_ai/new-deploy-flow.mp4"
+            caption="After — the new single-click deploy flow"
+            overlay={{ label: "After", items: ["No scroll", "One click view"] }}
+          />
         </Wide>
       </Section>
 
