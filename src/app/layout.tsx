@@ -81,7 +81,10 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${dmSans.variable} ${playfair.variable} ${jetbrainsMono.variable} ${inconsolata.variable} ${onest.variable}`}
     >
-      <body className="bg-[#0b0b0c] text-white antialiased" suppressHydrationWarning>{children}</body>
+      <body className="bg-[#0b0b0c] text-white antialiased" suppressHydrationWarning>
+        <script src="https://inflight.co/widget.js" data-org="typ7d8e6" async></script>
+        {children}
+      </body>
     </html>
   );
 }
