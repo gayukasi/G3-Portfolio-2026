@@ -266,7 +266,7 @@ export default function PacketCase() {
 
       {/* ── Context / the problem ── */}
       <div id="context" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark">
+      <Section tone="dark" className="!bg-[#222222]">
         <Wide className="py-16 md:py-24">
           <SectionTag label="Context" />
           <H2>Real traction, with a real credibility problem.</H2>
