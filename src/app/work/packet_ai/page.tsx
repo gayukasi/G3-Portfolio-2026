@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
 import DeployNuances from "./DeployNuances";
+import PacketBadges from "./PacketBadges";
 import LazyVideo from "../../LazyVideo";
 import { Section, Wide, H2, CaseFooter } from "../_components";
 import { BrandLogo } from "../mesh/ProcessFlow";
@@ -395,6 +396,7 @@ export default function PacketCase() {
             A fast AI build looks generic and untrustworthy. Branding was how packet earned credibility &mdash; a real
             product, not a templated dashboard.
           </Sub>
+          <PacketBadges />
           <Cards
             items={[
               { t: "A real foundation", d: "design.md defines colour, type, voice." },
