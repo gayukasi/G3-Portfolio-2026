@@ -279,7 +279,7 @@ export default function PacketCase() {
 
       {/* ── Key problems & solutions — intro to the numbered sections ── */}
       <Section tone="dark">
-        <Wide className="pb-0 pt-6 md:pt-10">
+        <Wide className="pb-0 pt-16 md:pt-24">
           <h2
             className="cs-fg text-[26px] font-semibold tracking-[-0.02em] md:text-[32px]"
             style={dm}
