@@ -4,7 +4,7 @@
     {
       "name": "portfolio-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "4280"],
+      "runtimeArgs": ["run", "dev", "--", "--webpack", "--port", "4280"],
       "port": 4280
     }
   ]

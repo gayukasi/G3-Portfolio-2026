@@ -1,24 +1,533 @@
-import SiteHeader from "../../SiteHeader";
 import type { Metadata } from "next";
-import { Section, CaseFooter } from "../_components";
-import { PacketCard } from "../../PacketModal";
+import type { CSSProperties, ReactNode } from "react";
+import SiteHeader from "../../SiteHeader";
+import LazyVideo from "../../LazyVideo";
+import { Section, Wide, H2, CaseFooter } from "../_components";
+import { BrandLogo } from "../mesh/ProcessFlow";
+import PacketSideNav from "./PacketSideNav";
+
+/* Small black Vercel triangle, used in the tool stack and the feedback note. */
+function VercelMark({ size = 13, color = "currentColor" }: { size?: number; color?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 22" fill={color} aria-hidden>
+      <path d="M12 1 23 21H1z" />
+    </svg>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Packet.ai — Token Factory — Gayathri Kasilingam",
   description:
-    "Designing the Token Factory for packet.ai, a hosted.ai project — self-serve GPU inference over one OpenAI-compatible API.",
+    "Redesigning packet.ai (a hosted.ai project): single-click GPU deploy, and taming messy admin data into a self-serve inference product.",
 };
+
+const dm = { fontFamily: "var(--font-instrument-sans), sans-serif" } as CSSProperties;
+const mono = { fontFamily: "var(--font-jetbrains-mono), monospace" } as CSSProperties;
+const PURPLE: CSSProperties = { ["--accent" as string]: "#6b5cf0" } as CSSProperties;
+
+const ROLES = ["Research", "Design", "Branding", "Front end"];
+
+/* Section 01 — each gap the old deploy flow left open, paired with what I rebuilt. */
+const FIXES = [
+  {
+    fix: "Collapsed 4–5 steps into one scroll-friendly flow",
+    before: "You clicked through a 4–5 step process just to deploy a model.",
+  },
+  {
+    fix: "Pick the GPU first — choose on-demand vs monthly in context",
+    before: "You had to commit to on-demand or monthly before you could even see what was available.",
+  },
+  {
+    fix: "Filter GPUs by region and by the app you want to run",
+    before: "No way to narrow the list by region or by the workload you had in mind.",
+  },
+  {
+    fix: "Sold-out GPUs: deploy the moment it's back, or notify me",
+    before: "A sold-out GPU was a dead end — no way to queue up or get notified.",
+  },
+  {
+    fix: "Request a new GPU when it isn't on the shelf",
+    before: "No path to ask for hardware that wasn't already listed.",
+  },
+];
+
+/* Subtext under each section title — bigger and airier than the shared Lead. */
+function Sub({ children }: { children: ReactNode }) {
+  return (
+    <p className="cs-soft text-pretty mt-5 text-[16.5px] leading-[1.7] md:mt-6 md:text-[18px]">{children}</p>
+  );
+}
+
+/* Business-decision card — icon + title + text, with an optional product screenshot on top. */
+function BizCard({
+  title,
+  why,
+  icon,
+  img,
+  alt,
+}: {
+  title: string;
+  why: string;
+  icon: ReactNode;
+  img?: string;
+  alt?: string;
+}) {
+  return (
+    <div className="cs-card cs-border flex flex-col overflow-hidden rounded-2xl border">
+      {img ? (
+        <div className="cs-border border-b bg-[#e9ebf0] p-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={img} alt={alt} loading="lazy" decoding="async" className="h-auto w-full rounded-lg" />
+        </div>
+      ) : null}
+      <div className="flex flex-col gap-3 p-6">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#6b5cf0]/10">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b5cf0" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            {icon}
+          </svg>
+        </span>
+        <p className="cs-fg text-[16px] font-semibold leading-tight" style={dm}>{title}</p>
+        <p className="cs-muted text-[14px] leading-[1.6]">{why}</p>
+      </div>
+    </div>
+  );
+}
+
+/* Looping, scroll-triggered recording with a caption — consistent with the case kit. */
+function Vid({ src, caption }: { src: string; caption: string }) {
+  return (
+    <figure className="my-9 md:-mx-[10%] md:w-[120%]">
+      <div className="cs-border overflow-hidden rounded-2xl border bg-black">
+        <LazyVideo
+          sources={[[src, "video/mp4"]]}
+          controls
+          className="h-auto w-full"
+          aria-label={caption}
+        />
+      </div>
+      <figcaption className="mono cs-dim mt-3 text-center text-[12px]" style={mono}>
+        {caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* Tight, numbered takeaway list — max five, skim-first. */
+/* Clean section marker — number + sentence-case label. No tiny-caps overline. */
+function SectionTag({ n, label }: { n?: string; label: string }) {
+  return (
+    <div className="mb-5 flex items-center gap-2.5" style={dm}>
+      {n ? (
+        <span className="cs-accent text-[15px] font-semibold">{n}</span>
+      ) : (
+        <span className="cs-accent h-1.5 w-1.5 rounded-full bg-current" />
+      )}
+      <span className="cs-muted text-[15px] font-medium">{label}</span>
+    </div>
+  );
+}
+
+/* Takeaways as cards, not bullets — bold point + supporting line. */
+function Cards({ items }: { items: { t: string; d: string }[] }) {
+  return (
+    <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {items.map((c) => (
+        <div key={c.t} className="cs-card cs-border flex flex-col rounded-xl border p-5">
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8f84f2]" />
+            <p className="text-[15px] font-semibold leading-[1.3] text-white" style={dm}>{c.t}</p>
+          </div>
+          <p className="mt-2.5 text-[13.5px] leading-[1.55] text-white/55" style={dm}>{c.d}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function PacketCase() {
   return (
-    <div className="accent-purple min-h-screen bg-[#07060d]">
+    <div className="accent-purple min-h-screen bg-[#07060d]" style={PURPLE}>
       <SiteHeader mode="dark" />
+      <PacketSideNav />
 
-      {/* Same content as the homepage modal, so direct links / new tabs land on the real thing. */}
-      <Section tone="dark" className="dot-grid">
-        <div className="mx-auto flex min-h-[72vh] max-w-[1100px] items-center justify-center px-5 py-16 md:px-8">
-          <PacketCard />
+      {/* ── Hero — packet sky ── */}
+      <header className="relative overflow-hidden bg-[#3b3fb6]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(180deg, rgba(20,16,70,0.35) 0%, rgba(20,16,70,0.55) 55%, rgba(7,6,13,0.96) 100%)" }}
+        />
+        <div className="relative mx-auto w-full max-w-[1000px] px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-36">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt="packet.ai — a hosted.ai project" src="/figma/packet-logo.png" className="h-[30px] w-auto" />
+          <h1
+            className="mt-6 max-w-[760px] text-balance text-[30px] font-medium leading-[1.14] tracking-[-0.02em] text-white md:text-[46px]"
+            style={dm}
+          >
+            Redesigning packet.ai into a self-serve inference product.
+          </h1>
+          <p className="mt-5 max-w-[620px] text-[15px] leading-[1.7] text-white/75 md:text-[16px]">
+            A CEO&rsquo;s weekend project that found real product-market fit. I was brought in to turn it into something
+            that could scale &mdash; starting with the two flows that hurt most: deploying a model, and feeding the data behind it.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-[7px]">
+            <span className="flex h-[28px] items-center gap-[7px] rounded-full border border-white/20 bg-black/25 px-[11px] backdrop-blur-md">
+              <span className="pulse-dot shrink-0" />
+              <span className="text-[12px] font-medium leading-none text-white" style={dm}>Ongoing</span>
+            </span>
+            {ROLES.map((r) => (
+              <span key={r} className="flex h-[28px] items-center rounded-full border border-white/20 bg-white/10 px-[12px] text-[12px] font-medium text-white backdrop-blur-md" style={dm}>
+                {r}
+              </span>
+            ))}
+          </div>
         </div>
+      </header>
+
+      {/* ── Meta + hosted.ai context ── */}
+      <section id="overview" className="relative z-20 scroll-mt-24 bg-[#07060d]">
+        <div className="mx-auto -mt-10 max-w-[1000px] px-5 pb-4 md:px-8">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_320px]">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl md:p-7">
+              <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+                {[
+                  { k: "My role", v: "Research · Design · Branding · Front end" },
+                  { k: "Team", v: "2 backend engineers, 1 PM, 1 business owner, 1 QA — and me, design & front end" },
+                  { k: "Timeline", v: "Ongoing · since Aug 2026" },
+                ].map((m) => (
+                  <div key={m.k}>
+                    <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#9d92f5]" style={mono}>{m.k}</p>
+                    <p className="mt-2 text-[14.5px] font-medium leading-[1.5] text-white/90" style={dm}>{m.v}</p>
+                  </div>
+                ))}
+                {/* Tools — icon stack + names */}
+                <div>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#9d92f5]" style={mono}>Tools</p>
+                  <div className="mt-3 flex items-center">
+                    {[
+                      <BrandLogo key="figma" name="figma" h={16} />,
+                      <BrandLogo key="claude" name="claude" h={16} />,
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <span key="mobbin" className="flex h-[17px] w-[17px] items-center justify-center overflow-hidden rounded-[5px] bg-white"><img src="https://www.google.com/s2/favicons?domain=mobbin.com&sz=64" alt="" className="h-full w-full object-contain" loading="lazy" /></span>,
+                      <span key="git" className="flex h-[18px] w-[18px] items-center justify-center overflow-hidden rounded-[5px] bg-white"><BrandLogo name="git" h={13} /></span>,
+                      <VercelMark key="vercel" size={13} color="#fff" />,
+                    ].map((icon, i) => (
+                      <span
+                        key={i}
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#17171f] shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
+                        style={{ marginLeft: i === 0 ? 0 : -8, zIndex: 10 - i }}
+                      >
+                        {icon}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mt-2.5 text-[13px] leading-[1.5] text-white/70" style={dm}>
+                    Figma MCP · Claude Code · Mobbin MCP · Git MCP · Vercel
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl">
+              {/* map — white dots, merged with the card background */}
+              <div className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img loading="lazy" decoding="async" src="/work/mesh/hostedai-worldmap-sm.webp" alt="hosted.ai global network" className="h-[140px] w-full object-contain mix-blend-screen" style={{ filter: "invert(1)" }} />
+                <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-white px-[22px] py-[12px] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] ring-1 ring-black/10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/figma/hostedai-logo-white.svg?v=2" alt="hosted.ai" className="h-[22px] w-auto" style={{ filter: "brightness(0)" }} />
+                </span>
+              </div>
+              <p className="mt-4 text-[12.5px] font-medium leading-[1.4] text-white" style={dm}>
+                hosted.ai builds new clouds. packet.ai tests what users can do with them.
+              </p>
+              <p className="mt-2 text-[11px] leading-[1.45] text-white/55" style={dm}>
+                hosted.ai turns GPUs into high-margin AI cloud infrastructure for providers. packet.ai is the self-serve
+                layer on top — where we test what end users can actually build.
+              </p>
+            </div>
+          </div>
+
+          {/* How we gathered feedback — real build on Vercel, not Figma prototypes */}
+          <div className="mt-4 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xl md:p-5">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#17171f] shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+              <VercelMark size={13} color="#fff" />
+            </span>
+            <p className="text-[13px] leading-[1.6] text-white/75" style={dm}>
+              <span className="font-medium text-white">Real build, not a prototype.</span> Instead of Figma click-throughs,
+              I hosted the actual build on Vercel and shared the link with the team — so they could feel how the product
+              really works, not imagine it. That&rsquo;s how feedback gets collected now, not the 2025 way.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Hero walkthrough video (placeholder) ── */}
+      <Section tone="dark">
+        <Wide className="pb-10 pt-4 md:pb-16 md:pt-6">
+          <div className="cs-border flex aspect-video items-center justify-center rounded-2xl border border-dashed text-center">
+            <span className="cs-dim text-[13px]" style={mono}>▶ Hero walkthrough — video to drop in</span>
+          </div>
+        </Wide>
+      </Section>
+
+      {/* ── Context / the problem ── */}
+      <div id="context" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark">
+        <Wide className="py-16 md:py-24">
+          <SectionTag label="Context" />
+          <H2>Real traction, with a real credibility problem.</H2>
+          <Sub>
+            A CEO&rsquo;s weekend project with genuine product-market fit &mdash; but it still looked like an internal
+            tool. My job: make it feel like a product people trust with real GPU spend.
+          </Sub>
+        </Wide>
+      </Section>
+
+      {/* ── Key problems & solutions — intro to the numbered sections ── */}
+      <Section tone="dark">
+        <Wide className="pb-0 pt-6 md:pt-10">
+          <h2
+            className="cs-fg text-[26px] font-semibold tracking-[-0.02em] md:text-[32px]"
+            style={dm}
+          >
+            Key problems &amp; solutions
+          </h2>
+        </Wide>
+      </Section>
+
+      {/* ── 01 · Single-click deploy ── */}
+      <div id="deploy" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark" className="dot-grid">
+        <Wide className="py-16 md:py-24">
+          <SectionTag n="01" label="One Click Deploy Flow" />
+          <H2>Deploying a model took too long, and too many decisions.</H2>
+          <Sub>
+            The old flow made you decide at every step. I cut it to one scroll-friendly path with sensible defaults
+            &mdash; the common case is one decision, not ten.
+          </Sub>
+          <Vid src="/work/packet_ai/old-deploy-flow.mp4" caption="Before — the old packet.ai deploy flow" />
+
+          {/* What the old flow missed → what I rebuilt */}
+          <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {FIXES.map((f) => (
+              <div key={f.fix} className="cs-card cs-border rounded-xl border p-5">
+                <div className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6b5cf0]/15">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9d92f5" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <p className="text-[15px] font-medium leading-[1.4] text-white" style={dm}>{f.fix}</p>
+                </div>
+                <p className="mt-2 pl-[30px] text-[13px] leading-[1.55] text-white/45" style={dm}>
+                  <span className="mono mr-1.5 text-[10px] uppercase tracking-[0.12em] text-[#9d92f5]/70" style={mono}>Before</span>
+                  {f.before}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <Vid src="/work/packet_ai/new-deploy-flow.mp4" caption="After — the new single-click deploy flow" />
+        </Wide>
+      </Section>
+
+      {/* ── 02 · The messy data behind it ── */}
+      <div id="data" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark">
+        <Wide className="py-16 md:py-24">
+          <SectionTag n="02" label="Admin’s add new GPU flow" />
+          <H2>One GPU, typed in eight times.</H2>
+          <Sub>
+            Every variant of a GPU was its own product with a hand-typed name &mdash; one B200 meant eight separate
+            forms. I restructured it so the GPU is entered once, and each variant becomes a cell in a grid.
+          </Sub>
+
+          {/* Ready-made animation: eight hand-typed products → one category + grid */}
+          <figure className="my-9 md:-mx-[10%] md:w-[120%]">
+            <iframe
+              src="/work/packet_ai/product-data-animation.html"
+              title="Animation: eight hand-typed GPU products become one category and a grid"
+              loading="lazy"
+              className="w-full rounded-2xl border border-white/10"
+              style={{ aspectRatio: "16 / 9", border: 0 }}
+            />
+            <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11.5px]" style={mono}>
+              {[
+                { c: "#E0A53A", t: "Card count" },
+                { c: "#8A5CF0", t: "Model" },
+                { c: "#2AD4C3", t: "Allocation" },
+                { c: "#46B6E6", t: "Term" },
+              ].map((k) => (
+                <span key={k.t} className="cs-muted flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full" style={{ background: k.c }} />
+                  {k.t}
+                </span>
+              ))}
+            </div>
+          </figure>
+
+          <Cards
+            items={[
+              { t: "Structure over strings", d: "Facts are fields now, not words to parse." },
+              { t: "Type two prices, not eight", d: "Type the 1× price; the rest calculate." },
+              { t: "Pools filtered, not hunted", d: "One pick narrows 20 pools to 2." },
+            ]}
+          />
+
+          <Vid src="/work/packet_ai/admin-add-products.mp4" caption="The real admin flow this replaces — a product entered by hand, per variant" />
+        </Wide>
+      </Section>
+
+      {/* ── 03 · Branding, 0→1 ── */}
+      <div id="branding" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark">
+        <Wide className="py-16 md:py-24">
+          <SectionTag n="03" label="design.md & guidelines" />
+          <H2>Getting it as far from &ldquo;AI slop&rdquo; as possible.</H2>
+          <Sub>
+            A fast AI build looks generic and untrustworthy. Branding was how packet earned credibility &mdash; a real
+            product, not a templated dashboard.
+          </Sub>
+          <Cards
+            items={[
+              { t: "A real foundation", d: "design.md defines colour, type, voice." },
+              { t: "Mobile-friendly first", d: "Holds up on the go, not just desktop." },
+              { t: "Its own identity", d: "The purple/sky system — not a template." },
+            ]}
+          />
+        </Wide>
+      </Section>
+
+      {/* ── 04 · Good artists steal ── */}
+      <div id="research" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark" className="dot-grid">
+        <Wide className="py-16 md:py-24">
+          <SectionTag n="04" label="Research on Inference UI best practices" />
+          <H2>I studied the competition &mdash; for patterns worth keeping, and traps worth avoiding.</H2>
+          <Sub>
+            Serverless inference is crowded. I went through the main players &mdash; what felt effortless, and where
+            they quietly cost users money.
+          </Sub>
+
+          <div className="my-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              {
+                name: "Baseten",
+                domain: "baseten.co",
+                tag: "Copy key in one click",
+                body: "API key right there to copy, no digging. I brought that same frictionless copy into packet.",
+              },
+              {
+                name: "Fireworks AI",
+                domain: "fireworks.ai",
+                tag: "Same core, many surfaces",
+                body: "Serverless shown many ways, same core loop. Shaped how I present serverless vs reserved.",
+              },
+              {
+                name: "Vast AI",
+                domain: "vast.ai",
+                tag: "Paused ≠ free",
+                body: "A paused instance still billed — I burned ~$30 of company cash before I noticed.",
+                lesson: "Became clearer pricing signals around dynamic GPUs.",
+              },
+            ].map((c) => (
+              <div key={c.name} className="cs-card flex flex-col gap-4 rounded-2xl border p-5 md:p-6">
+                <div className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt=""
+                    src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
+                    className="size-9 shrink-0 rounded-full bg-white object-contain p-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p className="cs-fg text-[15px] font-medium leading-tight" style={dm}>{c.name}</p>
+                    <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#9d92f5]" style={mono}>{c.tag}</p>
+                  </div>
+                </div>
+                <p className="cs-muted text-[13.5px] leading-[1.6]">{c.body}</p>
+                {c.lesson ? (
+                  <p className="mt-auto flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-400/5 p-3 text-[13px] leading-[1.55] text-amber-200/90">
+                    <span aria-hidden>⚡</span>
+                    <span>{c.lesson}</span>
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </Wide>
+      </Section>
+
+      {/* ── 05 · Business decisions ── */}
+      <div id="business" className="scroll-mt-24" aria-hidden />
+      <Section tone="light" className="dot-grid">
+        <Wide className="py-16 md:py-24">
+          <SectionTag n="05" label="Business driven micro-decisions" />
+          <H2>The layout carries business decisions, not just pixels.</H2>
+          <Sub>
+            A lot of the design choices were really business choices in disguise &mdash; where things sit, what&rsquo;s on
+            by default, and who gets room in the product.
+          </Sub>
+
+          {/* Row 1 — the two decisions with product evidence */}
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {[
+              {
+                title: "Positioning Serverless models first",
+                why: "Nav reordered to push inference up — the main revenue stream leads.",
+                img: "/work/packet_ai/biz-nav.webp",
+                alt: "Left nav with Serverless (Token Factory) at the top of the Launch section",
+                icon: <><path d="m12 2 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" /></>,
+              },
+              {
+                title: "Dynamic mode by default",
+                why: "Dynamic default, so idle GPU capacity earns instead of sitting.",
+                img: "/work/packet_ai/biz-dynamic.webp",
+                alt: "Deploy screen with Dynamic selected as the recommended default over Dedicated",
+                icon: <path d="M13 2 3 14h9l-1 8 10-12h-9z" />,
+              },
+            ].map((d) => (
+              <BizCard key={d.title} {...d} />
+            ))}
+          </div>
+
+          {/* Row 2 — points 3 & 4, side by side */}
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {[
+              {
+                title: "Room for marketing",
+                why: "It's B2C — reserved product space for growth.",
+                icon: <><path d="m3 11 18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></>,
+              },
+              {
+                title: "Educate & build trust in dynamic GPUs",
+                why: "Made dynamic-GPU pricing legible — understanding is what builds trust to switch.",
+                icon: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></>,
+              },
+            ].map((d) => (
+              <BizCard key={d.title} {...d} />
+            ))}
+          </div>
+        </Wide>
+      </Section>
+
+      {/* ── Learnings ── */}
+      <div id="learnings" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark">
+        <Wide className="py-16 md:py-24">
+          <SectionTag label="Learnings" />
+          <H2>What I&rsquo;m taking into the next build.</H2>
+          <Cards
+            items={[
+              { t: "A foundation beats a coat of paint", d: "design.md first kept every screen on-brand." },
+              { t: "Ship the real thing for feedback", d: "A live Vercel build beats a Figma prototype." },
+              { t: "Branding is how you earn trust", d: "Escaping the AI-generated look earned real spend." },
+            ]}
+          />
+        </Wide>
       </Section>
 
       <CaseFooter
