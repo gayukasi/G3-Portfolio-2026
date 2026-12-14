@@ -230,18 +230,18 @@ export default function PacketCase() {
               </div>
             </div>
 
-            <div className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl">
-              {/* map — white dots, merged with the card background */}
+            <div className="flex flex-col p-1 lg:p-2">
+              {/* map — transparent white dots, sitting straight on the page background */}
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img loading="lazy" decoding="async" src="/work/mesh/hostedai-worldmap-sm.webp" alt="hosted.ai global network" className="h-[140px] w-full object-contain mix-blend-screen" style={{ filter: "invert(1)" }} />
+                <img loading="lazy" decoding="async" src="/work/mesh/hostedai-worldmap-dots-white.webp" alt="hosted.ai global network" className="h-[140px] w-full object-contain opacity-80" />
                 <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-white px-[22px] py-[12px] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] ring-1 ring-black/10">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/figma/hostedai-logo-white.svg?v=2" alt="hosted.ai" className="h-[22px] w-auto" style={{ filter: "brightness(0)" }} />
                 </span>
               </div>
               <p className="mt-4 text-[12.5px] font-medium leading-[1.4] text-white" style={dm}>
-                hosted.ai builds new clouds. packet.ai tests what users can do with them.
+                hosted.ai builds neoclouds. packet.ai tests what users can do with them.
               </p>
               <p className="mt-2 text-[11px] leading-[1.45] text-white/55" style={dm}>
                 hosted.ai turns GPUs into high-margin AI cloud infrastructure for providers. packet.ai is the self-serve
