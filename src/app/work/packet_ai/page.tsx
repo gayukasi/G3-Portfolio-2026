@@ -147,7 +147,7 @@ function Cards({ items }: { items: { t: string; d: string }[] }) {
 export default function PacketCase() {
   return (
     <div className="accent-purple min-h-screen bg-[#07060d]" style={PURPLE}>
-      <SiteHeader mode="dark" />
+      <SiteHeader mode="overlay" />
       <PacketSideNav />
 
       {/* ── Hero — packet sky ── */}
@@ -190,7 +190,7 @@ export default function PacketCase() {
       <section id="overview" className="relative z-20 scroll-mt-24 bg-[#07060d]">
         <div className="mx-auto -mt-10 max-w-[1000px] px-5 pb-4 md:px-8">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_320px]">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl md:p-7">
+            <div className="rounded-2xl bg-white/[0.04] p-6 backdrop-blur-xl md:p-7">
               <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
                 {[
                   { k: "My role", v: "Research · Design · Branding · Front end" },
@@ -251,7 +251,7 @@ export default function PacketCase() {
           </div>
 
           {/* How we gathered feedback — real build on Vercel, not Figma prototypes */}
-          <div className="mt-4 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xl md:p-5">
+          <div className="mt-4 flex items-start gap-3 rounded-2xl bg-white/[0.04] p-4 backdrop-blur-xl md:p-5">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#17171f] shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
               <VercelMark size={13} color="#fff" />
             </span>
