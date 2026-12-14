@@ -119,9 +119,9 @@ function SectionTag({ n, label }: { n?: string; label: string }) {
 }
 
 /* Takeaways as cards, not bullets — bold point + supporting line. */
-function Cards({ items }: { items: { t: string; d: string }[] }) {
+function Cards({ items, stack = false }: { items: { t: string; d: string }[]; stack?: boolean }) {
   return (
-    <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div className={stack ? "flex flex-col gap-3" : "mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3"}>
       {items.map((c) => (
         <div key={c.t} className="cs-card cs-border flex flex-col rounded-xl border p-5">
           <div className="flex items-center gap-2">
@@ -396,14 +396,18 @@ export default function PacketCase() {
             A fast AI build looks generic and untrustworthy. Branding was how packet earned credibility &mdash; a real
             product, not a templated dashboard.
           </Sub>
-          <PacketBadges />
-          <Cards
-            items={[
-              { t: "A real foundation", d: "design.md defines colour, type, voice." },
-              { t: "Mobile-friendly first", d: "Holds up on the go, not just desktop." },
-              { t: "Its own identity", d: "The purple/sky system — not a template." },
-            ]}
-          />
+          {/* animation (60%) + the three points beside it */}
+          <div className="my-10 grid grid-cols-1 items-center gap-5 md:-mx-[10%] md:w-[120%] md:grid-cols-[60%_1fr]">
+            <PacketBadges className="" />
+            <Cards
+              stack
+              items={[
+                { t: "A real foundation", d: "design.md defines colour, type, voice." },
+                { t: "Mobile-friendly first", d: "Holds up on the go, not just desktop." },
+                { t: "Its own identity", d: "The purple/sky system — not a template." },
+              ]}
+            />
+          </div>
         </Wide>
       </Section>
 

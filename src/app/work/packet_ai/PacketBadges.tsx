@@ -174,10 +174,10 @@ const ITEMS: { c: string; el: React.ReactNode }[] = [
   },
 ];
 
-export default function PacketBadges() {
+export default function PacketBadges({ className = "my-10 md:-mx-[10%] md:w-[120%]" }: { className?: string }) {
   const list = [...ITEMS, ...ITEMS]; // duplicated for a seamless loop
   return (
-    <figure className="relative my-10 overflow-hidden rounded-2xl md:-mx-[10%] md:w-[120%]" style={{ height: 440, background: T.canvas }} aria-label="packet.ai design system components in motion">
+    <figure className={`relative overflow-hidden rounded-2xl ${className}`} style={{ height: 440, background: T.canvas }} aria-label="packet.ai design system components in motion">
       <style>{`
         @keyframes pb-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
         .pb-track { animation: pb-drift 46s linear infinite; }
@@ -187,10 +187,10 @@ export default function PacketBadges() {
       <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(rgb(255 255 255 / 0.07) 1.2px, transparent 1.2px)", backgroundSize: "20px 20px" }} />
 
       {/* tilted plane */}
-      <div className="absolute left-1/2 top-1/2" style={{ transform: "translate(-42%, -50%) rotateX(52deg) rotateZ(-38deg)", transformStyle: "preserve-3d" }}>
+      <div className="absolute left-1/2 top-1/2" style={{ transform: "translate(-34%, -50%) rotateX(52deg) rotateZ(-38deg)", transformStyle: "preserve-3d" }}>
         <div className="pb-track flex flex-col items-start gap-6">
           {list.map((x, n) => (
-            <div key={n} style={{ marginLeft: (n % 3) * 22, filter: `drop-shadow(0 12px 26px ${x.c}55)` }}>
+            <div key={n} style={{ filter: `drop-shadow(0 12px 26px ${x.c}55)` }}>
               {x.el}
             </div>
           ))}
