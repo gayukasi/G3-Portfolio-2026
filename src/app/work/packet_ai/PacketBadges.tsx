@@ -187,7 +187,7 @@ export default function PacketBadges({ className = "my-10 md:-mx-[10%] md:w-[120
       <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(rgb(255 255 255 / 0.07) 1.2px, transparent 1.2px)", backgroundSize: "20px 20px" }} />
 
       {/* tilted plane */}
-      <div className="absolute left-1/2 top-1/2" style={{ transform: "translate(-34%, -50%) rotateX(52deg) rotateZ(-38deg)", transformStyle: "preserve-3d" }}>
+      <div className="absolute left-1/2 top-1/2" style={{ transform: "translate(-34%, -50%) rotateX(38deg) rotateZ(-38deg)", transformStyle: "preserve-3d" }}>
         <div className="pb-track flex flex-col items-start gap-6">
           {list.map((x, n) => (
             <div key={n} style={{ filter: `drop-shadow(0 12px 26px ${x.c}55)` }}>
