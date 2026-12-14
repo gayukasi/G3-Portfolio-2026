@@ -179,7 +179,7 @@ export default function PacketCase() {
 
       {/* ── Meta + hosted.ai context ── */}
       <section id="overview" className="relative z-20 scroll-mt-24 bg-[#07060d]">
-        <div className="mx-auto -mt-10 max-w-[1000px] px-5 pb-4 md:px-8">
+        <div className="mx-auto max-w-[1000px] px-5 pb-4 pt-10 md:px-8 md:pt-14">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_320px]">
             <div className="rounded-2xl bg-white/[0.04] p-6 backdrop-blur-xl md:p-7">
               <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
