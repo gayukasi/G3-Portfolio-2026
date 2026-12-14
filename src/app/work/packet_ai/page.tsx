@@ -94,10 +94,21 @@ function BizCard({
 }
 
 /* Looping, scroll-triggered recording with a caption — consistent with the case kit. */
-function Vid({ src, caption }: { src: string; caption: string }) {
+function Vid({ src, caption, overlay }: { src: string; caption: string; overlay?: { label: string; items: string[] } }) {
   return (
     <figure className="my-9 md:-mx-[10%] md:w-[120%]">
-      <div className="cs-border overflow-hidden rounded-2xl border bg-black">
+      <div className="cs-border relative overflow-hidden rounded-2xl border bg-black">
+        {overlay ? (
+          <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-black/70 px-3.5 py-2 text-[12px] leading-[1.4] text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/10 backdrop-blur-md md:left-4 md:top-4 md:text-[13px]" style={dm}>
+            <span className="rounded-md bg-[#e5484d]/90 px-1.5 py-[1px] text-[10.5px] font-semibold uppercase tracking-[0.08em]" style={mono}>{overlay.label}</span>
+            {overlay.items.map((t, i) => (
+              <span key={t} className="flex items-center gap-2.5">
+                {i > 0 ? <span className="text-white/30" aria-hidden>|</span> : null}
+                {t}
+              </span>
+            ))}
+          </div>
+        ) : null}
         <LazyVideo
           sources={[[src, "video/mp4"]]}
           controls
@@ -308,7 +319,11 @@ export default function PacketCase() {
             The old flow made you decide at every step. I cut it to one scroll-friendly path with sensible defaults
             &mdash; the common case is one decision, not ten.
           </Sub>
-          <Vid src="/work/packet_ai/old-deploy-flow.mp4" caption="Before — the old packet.ai deploy flow" />
+          <Vid
+            src="/work/packet_ai/old-deploy-flow.mp4"
+            caption="Before — the old packet.ai deploy flow"
+            overlay={{ label: "Before", items: ["5 step flow", "un-skimmable / explorable", "no option to queue up for sold ones"] }}
+          />
 
           {/* What the old flow missed → what I rebuilt */}
           <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2">
