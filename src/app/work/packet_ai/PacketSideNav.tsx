@@ -51,7 +51,7 @@ export default function PacketSideNav() {
   return (
     <nav
       aria-label="Case study sections"
-      className="fixed bottom-6 left-6 z-40 hidden w-[252px] flex-col rounded-2xl border border-white/10 bg-[#0d0c14]/85 p-4 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl 2xl:flex"
+      className="fixed bottom-6 left-6 z-40 hidden w-[252px] flex-col p-4 2xl:flex"
     >
       <ul className="flex flex-col">
         {SECTIONS.map((s, i) => {

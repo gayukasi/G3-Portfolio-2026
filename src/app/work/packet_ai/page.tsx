@@ -230,8 +230,8 @@ export default function PacketCase() {
               </div>
             </div>
 
-            <div className="flex flex-col p-1 lg:p-2">
-              {/* map — transparent white dots, sitting straight on the page background */}
+            <div className="flex flex-col rounded-2xl bg-white/[0.04] p-5 backdrop-blur-xl">
+              {/* map — transparent white dots, on the same borderless card as the meta block */}
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img loading="lazy" decoding="async" src="/work/mesh/hostedai-worldmap-dots-white.webp" alt="hosted.ai global network" className="h-[140px] w-full object-contain opacity-80" />
