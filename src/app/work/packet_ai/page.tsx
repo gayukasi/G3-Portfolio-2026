@@ -326,6 +326,20 @@ export default function PacketCase() {
             forms. I restructured it so the GPU is entered once, and each variant becomes a cell in a grid.
           </Sub>
 
+          {/* 1 · Before — the real admin flow */}
+          <Vid
+            src="/work/packet_ai/admin-add-products.mp4"
+            caption="Before — the real admin flow: a product entered by hand, per variant"
+            overlay={{ label: "Before", items: ["every variant its own product", "hand-typed names", "one B200 = eight forms"] }}
+          />
+
+          {/* 2 · Deciphering the data model */}
+          <h3 className="mt-14 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
+            Deciphering the data model
+          </h3>
+          <p className="cs-soft mt-3 text-[15.5px] leading-[1.7]">
+            Under the eight forms there were really just four facts: card count, model, allocation and term.
+          </p>
           {/* Ready-made animation: eight hand-typed products → one category + grid */}
           <figure className="my-9 md:-mx-[10%] md:w-[120%]">
             <iframe
@@ -350,6 +364,15 @@ export default function PacketCase() {
             </div>
           </figure>
 
+
+          {/* 3 · The solution — media to drop in */}
+          <h3 className="mt-14 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
+            The solution
+          </h3>
+          <div className="cs-border my-7 flex aspect-video items-center justify-center rounded-2xl border border-dashed text-center md:-mx-[10%] md:w-[120%]">
+            <span className="cs-dim text-[13px]" style={mono}>▶ New add-GPU flow — video to drop in</span>
+          </div>
+
           <Cards
             items={[
               { t: "Structure over strings", d: "Facts are fields now, not words to parse." },
@@ -358,7 +381,7 @@ export default function PacketCase() {
             ]}
           />
 
-          <Vid src="/work/packet_ai/admin-add-products.mp4" caption="The real admin flow this replaces — a product entered by hand, per variant" />
+
         </Wide>
       </Section>
 
