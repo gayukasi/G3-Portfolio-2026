@@ -25,7 +25,7 @@ const BUYERS = [
   { t: "GPUaaS.com", u: "enterprise offtake", on: false },
 ];
 
-const LOGO = { x: 40, y: 175, w: 236, h: 150 };
+const LOGO = { x: 2, y: 175, w: 236, h: 150 };
 const S = { x: 400, y: 178, gap: 54, unitX: 610 };
 const B = { x: 880, y: 192, gap: 56 };
 const sy = (i: number) => S.y + i * S.gap;
@@ -81,7 +81,7 @@ export default function ContextFlow() {
   });
 
   return (
-    <div ref={root} className="mt-12 md:-mx-[10%] md:w-[120%]">
+    <div ref={root} className="mt-12">
       <div ref={stage} className="relative w-full" style={{ height: CH * s }}>
         <div className="absolute left-0 top-0 origin-top-left" style={{ width: CW, height: CH, transform: `scale(${s})` }}>
           <svg className="absolute inset-0" width={CW} height={CH} aria-hidden>
