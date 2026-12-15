@@ -77,7 +77,7 @@ export default function DataModelFlow() {
         .dm-line { animation: dm-flow 1.4s linear infinite; }
         @keyframes dm-pulse { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 0 0 0 rgba(161,122,245,0); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 0 0 1px rgba(161,122,245,0.35), 0 0 34px -6px rgba(161,122,245,0.45); } }
         @keyframes dm-row { 0%, 100% { border-color: rgba(255,255,255,0.07); } 12%, 22% { border-color: rgba(255,255,255,0.22); } }
-        @media (prefers-reduced-motion: reduce) { .dm-line, .dm-anim { animation: none !important; } }
+        @media (prefers-reduced-motion: reduce) { .dm-line, .dm-anim { animation: none !important; } .dm-dot { display: none; } }
       `}</style>
       <div ref={stage} className="relative w-full overflow-hidden rounded-2xl" style={{ height: CH * s, background: "radial-gradient(120% 90% at 50% 40%, #15161a 0%, #0b0c0e 70%)", border: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="absolute left-0 top-0 origin-top-left" style={{ width: CW, height: CH, transform: `scale(${s})` }}>
@@ -86,7 +86,7 @@ export default function DataModelFlow() {
             {[...inPaths, ...outPaths].map((d, k) => (
               <g key={k}>
                 <path d={d} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.4" strokeDasharray={dashes} className="dm-line" />
-                <circle r="3" fill={k < inPaths.length ? "#c9c3f2" : "#9fe3f5"} opacity="0.9">
+                <circle className="dm-dot" r="3" fill={k < inPaths.length ? "#c9c3f2" : "#9fe3f5"} opacity="0.9">
                   <animateMotion dur={`${2.6 + (k % 3) * 0.3}s`} begin={`${(k * 0.37) % 2.6}s`} repeatCount="indefinite" path={d} />
                 </circle>
               </g>
