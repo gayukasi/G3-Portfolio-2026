@@ -320,15 +320,24 @@ export default function PacketCase() {
                 icon: <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z" />,
               },
             ].map((g) => (
-              <div key={g.n} className="cs-card cs-border flex flex-col rounded-2xl border p-6">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6b5cf0]/15 text-[#a99cf7]" aria-hidden>
+              <div
+                key={g.n}
+                className="relative flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_20px_50px_-24px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150"
+              >
+                {/* grain */}
+                <span
+                  className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
+                  style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")" }}
+                  aria-hidden
+                />
+                <div className="relative flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.12] text-white ring-1 ring-white/20" aria-hidden>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{g.icon}</svg>
                   </span>
-                  <span className="cs-accent text-[13px] font-semibold tabular-nums" style={mono}>{g.n}</span>
+                  <span className="text-[13px] font-semibold tabular-nums text-white/70" style={mono}>{g.n}</span>
                 </div>
-                <p className="mt-5 text-[17px] font-semibold leading-[1.3] text-white" style={dm}>{g.t}</p>
-                <p className="mt-2.5 text-[14px] leading-[1.6] text-white/60" style={dm}>{g.d}</p>
+                <p className="relative mt-5 text-[17px] font-semibold leading-[1.3] text-white" style={dm}>{g.t}</p>
+                <p className="relative mt-2.5 text-[14px] leading-[1.6] text-white/70" style={dm}>{g.d}</p>
               </div>
             ))}
           </div>
