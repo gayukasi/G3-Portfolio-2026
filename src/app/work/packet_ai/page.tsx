@@ -139,8 +139,11 @@ function Cards({ items, stack = false }: { items: { t: string; d: string }[]; st
 export default function PacketCase() {
   return (
     <div className="accent-purple min-h-screen bg-[#07060d]" style={PURPLE}>
-      <SiteHeader mode="overlay" />
+      <SiteHeader mode="overlay" hideLogo />
       <PacketSideNav />
+
+      {/* content column — offset right of the constant left rail at xl+ */}
+      <div className="xl:pl-[288px]">
 
       {/* ── Hero — packet sky ── */}
       <header className="relative overflow-hidden bg-[#3b3fb6]">
@@ -547,6 +550,7 @@ export default function PacketCase() {
           title: "Could idle GPUs become someone else's cloud? A GPU marketplace, zero to revenue in 10 weeks.",
         }}
       />
+      </div>
     </div>
   );
 }
