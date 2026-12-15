@@ -149,7 +149,7 @@ export default function PacketCase() {
           className="absolute inset-0"
           style={{ background: "linear-gradient(180deg, rgba(20,16,70,0.35) 0%, rgba(20,16,70,0.55) 55%, rgba(7,6,13,0.96) 100%)" }}
         />
-        <div className="relative mx-auto w-full max-w-[1000px] px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-36">
+        <div className="relative mx-auto w-full max-w-[1000px] px-5 pb-10 pt-28 md:px-8 md:pb-14 md:pt-36">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="packet.ai — a hosted.ai project" src="/figma/packet-logo.png" className="h-[30px] w-auto" />
           <h1
@@ -179,7 +179,7 @@ export default function PacketCase() {
 
       {/* ── Meta + hosted.ai context ── */}
       <section id="overview" className="relative z-20 scroll-mt-24 bg-[#07060d]">
-        <div className="mx-auto max-w-[1000px] px-5 pb-4 pt-10 md:px-8 md:pt-14">
+        <div className="mx-auto max-w-[1000px] px-5 pb-4 pt-6 md:px-8 md:pt-8">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_320px]">
             <div className="rounded-2xl bg-white/[0.04] p-6 backdrop-blur-xl md:p-7">
               <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
