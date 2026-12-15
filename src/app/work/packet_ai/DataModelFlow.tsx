@@ -42,7 +42,7 @@ const G = { x: 400, y: 70, w: 772, h: 470 };
 const leftY = (i: number) => L.y0 + i * L.gap + L.h / 2;
 const inY = (i: number) => M.y + 120 + i * 30;
 
-const PHASES = ["V1 · typed by hand", "Deciphering", "V2 · entered once"];
+const PHASES = ["Before · typed by hand", "Deciphering", "After · entered once"];
 const DUR = [7200, 6200, 9000];
 const TICK = 50;
 
@@ -120,15 +120,15 @@ export default function DataModelFlow() {
         .dm-line { animation: dm-flow 1.4s linear infinite; }
         @keyframes dm-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
         @keyframes dm-pop { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
-        @media (prefers-reduced-motion: reduce) { .dm-line, .dm-anim { animation: none !important; } .dm-dot { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .dm-line, .dm-anim { animation: none !important; } }
       `}</style>
 
       <div ref={stage} className="relative w-full overflow-hidden rounded-2xl" style={{ height: CH * s, background: "radial-gradient(120% 90% at 50% 40%, #15161a 0%, #0b0c0e 70%)", border: "1px solid rgba(255,255,255,0.06)" }}>
         <div className="absolute left-0 top-0 origin-top-left" style={{ width: CW, height: CH, transform: `scale(${s})` }}>
           {/* stage label */}
           <div className="absolute flex items-center gap-2.5" style={{ left: 28, top: 18 }}>
-            <span key={p} className="dm-anim rounded-full px-3 py-1 text-[12px] font-semibold tracking-[0.08em]" style={{ ...mono, color: p === 2 ? "#0b0c0e" : "#c9c3f2", background: p === 2 ? C.model : "rgba(161,122,245,0.14)", border: "1px solid rgba(161,122,245,0.35)", animation: "dm-pop .35s ease both" }}>
-              {["V1", "DECIPHER", "V2"][p]}
+            <span key={p} className="dm-anim rounded-full px-3 py-1 text-[12px] font-semibold tracking-[0.08em]" style={{ ...mono, color: p === 1 ? "#c9c3f2" : "#fff", background: ["rgba(229,72,77,0.9)", "rgba(161,122,245,0.14)", "rgba(34,197,94,0.9)"][p], border: p === 1 ? "1px solid rgba(161,122,245,0.35)" : "1px solid transparent", animation: "dm-pop .35s ease both" }}>
+              {["BEFORE", "DECIPHER", "AFTER"][p]}
             </span>
             <span className="text-[13.5px] text-[#9aa0aa]" style={sans}>
               {["Every variant typed by hand, as its own product", "Each name is really four facts", "The GPU is entered once — each variant is a cell"][p]}
@@ -154,11 +154,6 @@ export default function DataModelFlow() {
             {inPaths.map((d, k) => (
               <g key={k}>
                 <path d={d} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1.4" strokeDasharray="5 7" className="dm-line" />
-                {linesOn ? (
-                  <circle className="dm-dot" r="3" fill="#c9c3f2" opacity="0.9">
-                    <animateMotion dur={`${2.4 + (k % 3) * 0.3}s`} begin={`${(k * 0.31) % 2.4}s`} repeatCount="indefinite" path={d} />
-                  </circle>
-                ) : null}
               </g>
             ))}
           </svg>
