@@ -293,6 +293,48 @@ export default function PacketCase() {
         </Wide>
       </Section>
 
+      {/* ── Goals ── */}
+      <div id="goals" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark">
+        <Wide className="pb-4 pt-16 md:pt-24">
+          <SectionTag label="Goals" />
+          <H2>Three goals, set before any pixels.</H2>
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              {
+                n: "01",
+                t: "Make the money transparent",
+                d: "Price is why people pick packet. Show exactly what you’ll pay before you deploy, what you’re spending while it runs — and never a surprise after.",
+                icon: <><path d="M12 2v20" /><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></>,
+              },
+              {
+                n: "02",
+                t: "Learn from the best inference UIs",
+                d: "Study how leading inference and token-factory products handle models, keys and usage — keep the patterns that work, avoid the traps that cost users.",
+                icon: <><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></>,
+              },
+              {
+                n: "03",
+                t: "Give packet a brand people remember",
+                d: "A clear, distinctive identity so packet reads as its own product — not another templated GPU dashboard — and sticks in people’s minds.",
+                icon: <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z" />,
+              },
+            ].map((g) => (
+              <div key={g.n} className="cs-card cs-border flex flex-col rounded-2xl border p-6">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6b5cf0]/15 text-[#a99cf7]" aria-hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{g.icon}</svg>
+                  </span>
+                  <span className="cs-accent text-[13px] font-semibold tabular-nums" style={mono}>{g.n}</span>
+                </div>
+                <p className="mt-5 text-[17px] font-semibold leading-[1.3] text-white" style={dm}>{g.t}</p>
+                <p className="mt-2.5 text-[14px] leading-[1.6] text-white/60" style={dm}>{g.d}</p>
+              </div>
+            ))}
+          </div>
+        </Wide>
+      </Section>
+
       {/* ── Key problems & solutions — intro to the numbered sections ── */}
       <Section tone="dark">
         <Wide className="pb-0 pt-16 md:pt-24">

@@ -11,6 +11,7 @@ const mono = { fontFamily: "var(--font-jetbrains-mono), monospace" } as React.CS
 const SECTIONS = [
   { id: "overview", label: "Overview & impact" },
   { id: "context", label: "Context" },
+  { id: "goals", label: "Goals" },
   { id: "deploy", n: "01", label: "One Click Deploy Flow" },
   { id: "data", n: "02", label: "Admin’s add new GPU flow" },
   { id: "branding", n: "03", label: "design.md" },
