@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
 import ComputeEvolution from "./ComputeEvolution";
 import DeployNuances from "./DeployNuances";
+import { COMPETITORS } from "../../competitors";
 import ContextFlow from "./ContextFlow";
 import PacketBadges from "./PacketBadges";
 import DataModelFlow from "./DataModelFlow";
@@ -362,6 +363,25 @@ export default function PacketCase() {
             Serverless inference is crowded. I went through the main players &mdash; what felt effortless, what
             didn&rsquo;t, and where they quietly cost users money.
           </p>
+          {/* the five players studied */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <span className="flex items-center">
+              {COMPETITORS.map((c, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={c.name}
+                  alt=""
+                  src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
+                  className={`size-[36px] rounded-full bg-white object-contain p-[4px] ring-1 ring-white/10 shadow-[0_2px_10px_rgba(0,0,0,0.5)] ${i === 0 ? "" : "-ml-[10px]"}`}
+                  style={{ zIndex: COMPETITORS.length - i }}
+                  loading="lazy"
+                />
+              ))}
+            </span>
+            <span className="cs-soft text-[14px] leading-[1.5] md:text-[15px]" style={dm}>
+              {COMPETITORS.map((c) => c.name).join(" · ")}
+            </span>
+          </div>
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
               {
