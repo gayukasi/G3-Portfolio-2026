@@ -396,8 +396,8 @@ export default function PacketCase() {
       <div id="branding" className="scroll-mt-24" aria-hidden />
       <Section tone="dark">
         <Wide className="py-16 md:py-24">
-          <SectionTag n="03" label="design.md to set up non-designers for success" />
-          <H2>Getting it as far from &ldquo;AI slop&rdquo; as possible.</H2>
+          <SectionTag n="03" label="design.md" />
+          <H2>Setting up non-designers for success.</H2>
           <Sub>
             A fast AI build looks generic and untrustworthy. Branding was how packet earned credibility &mdash; a real
             product, not a templated dashboard.
