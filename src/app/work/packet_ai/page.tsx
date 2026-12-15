@@ -13,6 +13,15 @@ import { BrandLogo } from "../mesh/ProcessFlow";
 import PacketSideNav from "./PacketSideNav";
 
 /* Small black Vercel triangle, used in the tool stack and the feedback note. */
+/* Teams the live prototype was shared with — lucide-style glyphs. */
+const TEAMS = [
+  { t: "Founders", icon: <><path d="M2 18h20" /><path d="m3 18 2-11 4.5 5L12 5l2.5 7L19 7l2 11" /></> },
+  { t: "Marketing", icon: <><path d="m3 11 15-6v14L3 13z" /><path d="M7 13v5a2 2 0 0 0 4 0v-3.5" /></> },
+  { t: "Sales", icon: <><path d="m3 17 6-6 4 4 8-8" /><path d="M15 7h6v6" /></> },
+  { t: "QA", icon: <><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></> },
+  { t: "Support", icon: <><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /></> },
+];
+
 function VercelMark({ size = 13, color = "currentColor" }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 22" fill={color} aria-hidden>
@@ -434,22 +443,55 @@ export default function PacketCase() {
             A live prototype for feedback
           </h3>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div className="cs-card flex flex-col gap-4 rounded-2xl border p-6">
-              <span className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-[#17171f]">
-                <VercelMark size={15} color="#fff" />
+            {/* tilted browser — the live demo, on Vercel */}
+            <div className="cs-card relative min-h-[260px] overflow-hidden rounded-2xl border p-6 md:min-h-[280px]">
+              <p className="relative z-10 text-[16px] font-semibold leading-tight text-white" style={dm}>Hosted on Vercel, with mock data</p>
+              <div
+                className="absolute left-[8%] top-[86px] w-[118%] rounded-xl border border-white/12 bg-[#0d0c14] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+                style={{ transform: "perspective(1400px) rotateX(14deg) rotateY(-16deg) rotateZ(-5deg)", transformOrigin: "top left" }}
+                aria-hidden
+              >
+                <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-2.5">
+                  <span className="flex gap-1.5">
+                    <i className="size-2.5 rounded-full bg-[#f2626b]/80" />
+                    <i className="size-2.5 rounded-full bg-[#e0a53a]/80" />
+                    <i className="size-2.5 rounded-full bg-[#2ad4c3]/80" />
+                  </span>
+                  <span className="flex flex-1 items-center gap-2 rounded-md bg-white/[0.06] px-3 py-1 text-[11.5px] text-white/70" style={mono}>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+                    packet-demo.vercel.app
+                  </span>
+                </div>
+                <div className="flex gap-3 p-4">
+                  <div className="flex w-[22%] flex-col gap-2">
+                    {[70, 55, 80, 50, 65, 60, 45].map((w, i) => (
+                      <i key={i} className={`h-2 rounded ${i === 1 ? "bg-[#8a5cf0]/70" : "bg-white/10"}`} style={{ width: `${w}%` }} />
+                    ))}
+                  </div>
+                  <div className="grid flex-1 grid-cols-3 gap-2">
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+                      <div key={i} className={`h-12 rounded-md border ${i === 0 ? "border-[#8a5cf0]/60 bg-[#8a5cf0]/10" : "border-white/[0.07] bg-white/[0.03]"}`} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+              {/* Vercel badge, sitting on the browser */}
+              <span className="absolute left-[calc(8%-14px)] top-[64px] z-10 flex size-12 items-center justify-center rounded-full border border-white/15 bg-black shadow-[0_10px_30px_-6px_rgba(0,0,0,0.9)]">
+                <VercelMark size={20} color="#fff" />
               </span>
-              <p className="text-[16px] font-semibold leading-tight text-white" style={dm}>Hosted on Vercel, with mock data</p>
-              <p className="cs-muted text-[14px] leading-[1.6]">
-                Instead of Figma click-throughs, the real build lived on Vercel with mock data &mdash; one link anyone
-                could open, click through and comment on. Feedback came in while we built, not after.
-              </p>
             </div>
-            <div className="cs-card flex flex-col gap-4 rounded-2xl border p-6">
+
+            {/* who it was shared with */}
+            <div className="cs-card relative flex flex-col gap-4 rounded-2xl border p-6">
+              <span className="absolute right-5 top-5 flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-[#8a5cf0] to-[#46b6e6] text-white shadow-[0_8px_24px_-8px_rgba(138,92,240,0.7)]" aria-hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" /></svg>
+              </span>
               <p className="mono text-[11px] uppercase tracking-[0.14em] text-[#9d92f5]" style={mono}>Shared with, in parallel</p>
-              <div className="flex flex-wrap gap-2">
-                {["Founders", "Marketing", "Sales", "QA", "Support"].map((t) => (
-                  <span key={t} className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[13px] text-white/85" style={dm}>
-                    {t}
+              <div className="flex flex-wrap gap-2 pr-12">
+                {TEAMS.map((r) => (
+                  <span key={r.t} className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1.5 pl-2.5 pr-3.5 text-[13px] text-white/85" style={dm}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#b4a9ff]" aria-hidden>{r.icon}</svg>
+                    {r.t}
                   </span>
                 ))}
               </div>
