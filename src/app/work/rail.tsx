@@ -29,7 +29,13 @@ export function useRailOpen() {
   // restore the saved choice; clear it when leaving the case study
   useEffect(() => {
     try {
-      if (localStorage.getItem(KEY) === "closed") document.documentElement.dataset.rail = "closed";
+      if (localStorage.getItem(KEY) === "closed") {
+        // restore without the slide-out animation on page load
+        const html = document.documentElement;
+        html.dataset.railInstant = "";
+        html.dataset.rail = "closed";
+        requestAnimationFrame(() => requestAnimationFrame(() => delete html.dataset.railInstant));
+      }
     } catch {}
     return () => {
       delete document.documentElement.dataset.rail;

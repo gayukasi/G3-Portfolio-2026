@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Instrument_Serif, Instrument_Sans, JetBrains_Mono, Playfair_Display, DM_Sans, Inconsolata, Onest } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import { RAIL_BOOT } from "./work/railBoot";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -79,10 +81,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${dmSans.variable} ${playfair.variable} ${jetbrainsMono.variable} ${inconsolata.variable} ${onest.variable}`}
     >
       <body className="bg-[#0b0b0c] text-white antialiased" suppressHydrationWarning>
         <script src="https://inflight.co/widget.js" data-org="typ7d8e6" async></script>
+        {/* restore a collapsed case-study rail before paint (no flash) */}
+        <Script id="rail-boot" strategy="beforeInteractive">{RAIL_BOOT}</Script>
         {children}
       </body>
     </html>

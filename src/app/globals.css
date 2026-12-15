@@ -301,3 +301,4 @@ html[data-rail="closed"] .rail-nav { transform: translateX(-100%); visibility: h
 @media (prefers-reduced-motion: reduce) {
   .rail-nav, .rail-pad { transition: none !important; }
 }
+html[data-rail-instant] .rail-nav, html[data-rail-instant] .rail-pad { transition: none !important; }
