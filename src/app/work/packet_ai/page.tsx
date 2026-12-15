@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
 import DeployNuances from "./DeployNuances";
 import PacketBadges from "./PacketBadges";
+import DataModelFlow from "./DataModelFlow";
 import LazyVideo from "../../LazyVideo";
 import { Section, Wide, H2, CaseFooter } from "../_components";
 import { BrandLogo } from "../mesh/ProcessFlow";
@@ -341,16 +342,9 @@ export default function PacketCase() {
           <p className="cs-soft mt-3 text-[15.5px] leading-[1.7]">
             Under the eight forms there were really just four facts: card count, model, allocation and term.
           </p>
-          {/* Ready-made animation: eight hand-typed products → one category + grid */}
-          <figure className="my-9 md:-mx-[10%] md:w-[120%]">
-            <iframe
-              src="/work/packet_ai/product-data-animation.html"
-              title="Animation: eight hand-typed GPU products become one category and a grid"
-              loading="lazy"
-              className="w-full rounded-2xl border border-white/10"
-              style={{ aspectRatio: "16 / 9", border: 0 }}
-            />
-            <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11.5px]" style={mono}>
+          {/* eight hand-typed products → one GPU data model → what it unlocks */}
+          <DataModelFlow />
+          <div className="-mt-5 mb-9 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11.5px]" style={mono}>
               {[
                 { c: "#E0A53A", t: "Card count" },
                 { c: "#8A5CF0", t: "Model" },
@@ -363,7 +357,7 @@ export default function PacketCase() {
                 </span>
               ))}
             </div>
-          </figure>
+
 
 
           {/* 3 · The solution — media to drop in */}
