@@ -359,7 +359,7 @@ export default function MeshCase() {
         <div className="mx-auto mt-10 max-w-[1100px]">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {/* LEFT — tiers (tall card: animation fills top, copy below) */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white">
+            <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_28px_-8px_rgba(16,24,40,0.12)]">
               {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <LazyVideo
                 className="block w-full"
@@ -387,7 +387,7 @@ export default function MeshCase() {
             {/* RIGHT — supplier trust + grace period (animation beside copy) */}
             <div className="flex flex-col gap-5">
               {/* supplier transparency */}
-              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
+              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_28px_-8px_rgba(16,24,40,0.12)] sm:flex-row">
                 <div className="flex w-full items-center justify-center overflow-hidden sm:w-[65%]" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
@@ -415,7 +415,7 @@ export default function MeshCase() {
               </div>
 
               {/* grace period / edge cases */}
-              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white sm:flex-row">
+              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_28px_-8px_rgba(16,24,40,0.12)] sm:flex-row">
                 <div className="flex w-full items-center justify-center overflow-hidden p-5 sm:w-[65%] md:p-6" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
