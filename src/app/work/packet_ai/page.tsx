@@ -190,11 +190,14 @@ export default function PacketCase() {
                 {[
                   { k: "My role", v: "Research · Design · Branding · Front end" },
                   { k: "Team", v: "2 backend engineers, 1 PM, 1 business owner, 1 QA — and me, design & front end" },
-                  { k: "Timeline", v: "Ongoing · since Aug 2026" },
+                  { k: "Timeline", v: "Ongoing", live: true },
                 ].map((m) => (
                   <div key={m.k}>
                     <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#9d92f5]" style={mono}>{m.k}</p>
-                    <p className="mt-2 text-[14.5px] font-medium leading-[1.5] text-white/90" style={dm}>{m.v}</p>
+                    <p className="mt-2 flex items-center gap-2 text-[14.5px] font-medium leading-[1.5] text-white/90" style={dm}>
+                      {"live" in m && m.live ? <span className="pulse-dot shrink-0" /> : null}
+                      {m.v}
+                    </p>
                   </div>
                 ))}
                 {/* Tools — icon stack + names */}

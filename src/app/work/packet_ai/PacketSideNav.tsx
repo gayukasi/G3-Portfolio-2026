@@ -105,8 +105,12 @@ export default function PacketSideNav() {
         <p style={mono} className="text-[12.5px] uppercase tracking-[0.1em] text-white">what i did</p>
         <div className="mt-3 h-px w-full bg-white/15" />
         <p style={sans} className="mt-3.5 text-[13.5px] font-medium leading-[19px] text-white/85">
-          Research • Design • Branding • Front end • Ongoing since Aug 2026
+          Research • Design • Branding • Front end
         </p>
+        <span className="mt-3 inline-flex items-center gap-2 text-[13.5px] font-medium text-white/85" style={sans}>
+          <span className="pulse-dot shrink-0" />
+          Ongoing
+        </span>
         <div className="mt-3.5 flex items-center">
           {[
             <BrandLogo key="figma" name="figma" h={16} />,
