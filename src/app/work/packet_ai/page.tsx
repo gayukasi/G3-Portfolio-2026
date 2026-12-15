@@ -344,7 +344,7 @@ export default function PacketCase() {
           </p>
           {/* eight hand-typed products → one GPU data model → what it unlocks */}
           <DataModelFlow />
-          <div className="-mt-5 mb-9 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11.5px]" style={mono}>
+          <div className="-mt-3 mb-9 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11.5px]" style={mono}>
               {[
                 { c: "#E0A53A", t: "Card count" },
                 { c: "#8A5CF0", t: "Model" },
