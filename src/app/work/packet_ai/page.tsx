@@ -346,8 +346,8 @@ export default function PacketCase() {
       <Section tone="dark">
         <Wide className="pb-0 pt-16 md:pt-24">
           <h2
-            className="cs-fg text-center text-[20px] font-medium uppercase tracking-[0.18em] md:text-[26px]"
-            style={mono}
+            className="cs-fg text-[26px] font-semibold tracking-[-0.02em] md:text-[32px]"
+            style={dm}
           >
             Key problems &amp; solutions
           </h2>
