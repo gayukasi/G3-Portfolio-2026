@@ -29,6 +29,13 @@ const dm = { fontFamily: "var(--font-instrument-sans), sans-serif" } as CSSPrope
 const mono = { fontFamily: "var(--font-jetbrains-mono), monospace" } as CSSProperties;
 const PURPLE: CSSProperties = { ["--accent" as string]: "#6b5cf0" } as CSSProperties;
 
+/* Overview cards — lightish grey gradient with a fine grain. */
+const GREY_CARD: CSSProperties = { background: "linear-gradient(155deg, #2c2c33 0%, #1d1d23 55%, #17171c 100%)" };
+const GRAIN: CSSProperties = {
+  backgroundImage:
+    "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+};
+
 const ROLES = ["Research", "Design", "Branding", "Front end"];
 
 /* Section 01 — each gap the old deploy flow left open, paired with what I rebuilt. */
@@ -186,7 +193,8 @@ export default function PacketCase() {
       <section id="overview" className="relative z-20 scroll-mt-24 bg-[#07060d]">
         <div className="mx-auto max-w-[1000px] px-5 pb-4 pt-6 md:px-8 md:pt-8">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_320px]">
-            <div className="rounded-2xl bg-white/[0.04] p-6 backdrop-blur-xl md:p-7">
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] md:p-7" style={GREY_CARD}>
+              <span className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-overlay" style={GRAIN} aria-hidden />
               <div className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
                 {[
                   { k: "My role", v: "Research · Design · Branding · Front end" },
@@ -229,7 +237,8 @@ export default function PacketCase() {
               </div>
             </div>
 
-            <div className="flex flex-col rounded-2xl bg-white/[0.04] p-5 backdrop-blur-xl">
+            <div className="relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]" style={GREY_CARD}>
+              <span className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-overlay" style={GRAIN} aria-hidden />
               {/* map — transparent white dots, on the same borderless card as the meta block */}
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -249,17 +258,6 @@ export default function PacketCase() {
             </div>
           </div>
 
-          {/* How we gathered feedback — real build on Vercel, not Figma prototypes */}
-          <div className="mt-4 flex items-start gap-3 rounded-2xl bg-white/[0.04] p-4 backdrop-blur-xl md:p-5">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#17171f] shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
-              <VercelMark size={13} color="#fff" />
-            </span>
-            <p className="text-[13px] leading-[1.6] text-white/75" style={dm}>
-              <span className="font-medium text-white">Real build, not a prototype.</span> Instead of Figma click-throughs,
-              I hosted the actual build on Vercel and shared the link with the team — so they could feel how the product
-              really works, not imagine it. That&rsquo;s how feedback gets collected now, not the 2025 way.
-            </p>
-          </div>
         </div>
       </section>
 
@@ -348,8 +346,8 @@ export default function PacketCase() {
       <Section tone="dark">
         <Wide className="pb-0 pt-16 md:pt-24">
           <h2
-            className="cs-fg text-[26px] font-semibold tracking-[-0.02em] md:text-[32px]"
-            style={dm}
+            className="cs-fg text-center text-[20px] font-medium uppercase tracking-[0.18em] md:text-[26px]"
+            style={mono}
           >
             Key problems &amp; solutions
           </h2>
@@ -586,6 +584,15 @@ export default function PacketCase() {
             ].map((d) => (
               <BizCard key={d.title} {...d} />
             ))}
+          </div>
+
+          {/* Row 3 — how feedback was gathered */}
+          <div className="mt-4">
+            <BizCard
+              title="A live prototype, not Figma click-throughs"
+              why="I hosted the real build on Vercel and shared the link with a feedback widget on it — the team clicked through how packet actually works and left comments right on the page, instead of imagining it from static screens."
+              icon={<path d="M12 3 22 20H2Z" />}
+            />
           </div>
         </Wide>
       </Section>
