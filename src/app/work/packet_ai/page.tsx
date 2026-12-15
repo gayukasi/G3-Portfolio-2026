@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
 import ComputeEvolution from "./ComputeEvolution";
+import ContextFlow from "./ContextFlow";
 import PacketBadges from "./PacketBadges";
 import DataModelFlow from "./DataModelFlow";
 import LazyVideo from "../../LazyVideo";
@@ -273,14 +274,22 @@ export default function PacketCase() {
 
       {/* ── Context / the problem ── */}
       <div id="context" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark" className="!bg-[#222222]">
-        <Wide className="py-16 md:py-24">
+      <Section tone="dark" className="relative overflow-hidden !bg-[#3b3fb6]">
+        {/* packet sky — same clouds + purple wash as the hero / homepage card */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(180deg, rgba(7,6,13,0.92) 0%, rgba(20,16,70,0.55) 22%, rgba(20,16,70,0.6) 70%, rgba(7,6,13,0.95) 100%)" }}
+        />
+        <Wide className="relative py-16 md:py-24">
           <SectionTag label="Context" />
           <H2>Real traction, with a real credibility problem.</H2>
           <Sub>
             A CEO&rsquo;s weekend project with genuine product-market fit &mdash; but it still looked like an internal
             tool. My job: make it feel like a product people trust with real GPU spend.
           </Sub>
+          <ContextFlow />
         </Wide>
       </Section>
 
