@@ -274,15 +274,19 @@ export default function PacketCase() {
 
       {/* ── Context / the problem ── */}
       <div id="context" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark" className="relative overflow-hidden !bg-[#3b3fb6]">
-        {/* packet sky — same clouds + purple wash as the hero / homepage card */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img alt="" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(180deg, rgba(7,6,13,0.92) 0%, rgba(20,16,70,0.55) 22%, rgba(20,16,70,0.6) 70%, rgba(7,6,13,0.95) 100%)" }}
-        />
-        <Wide className="relative py-16 md:py-24">
+      <Section tone="dark" className="relative !bg-[#0b0a1a]">
+        {/* packet sky — held in place while you scroll through Context + Goals, gone after */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <div className="sticky top-0 h-screen w-full overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" loading="lazy" decoding="async" />
+            <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(20,16,70,0.5) 0%, rgba(20,16,70,0.6) 100%)" }} />
+          </div>
+        </div>
+        {/* soft fade in from the section above and out into Key problems */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40" style={{ background: "linear-gradient(180deg, #07060d, transparent)" }} aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48" style={{ background: "linear-gradient(0deg, #07060d, transparent)" }} aria-hidden />
+        <Wide className="relative pb-16 pt-24 md:pt-32">
           <SectionTag label="Context" />
           <H2>Real traction, with a real credibility problem.</H2>
           <Sub>
@@ -291,12 +295,8 @@ export default function PacketCase() {
           </Sub>
           <ContextFlow />
         </Wide>
-      </Section>
-
-      {/* ── Goals ── */}
-      <div id="goals" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark">
-        <Wide className="pb-4 pt-16 md:pt-24">
+        <Wide className="relative pb-24 pt-4 md:pb-32">
+          <div id="goals" className="scroll-mt-24" aria-hidden />
           <SectionTag label="Goals" />
           <H2>Three goals, set before any pixels.</H2>
           <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
