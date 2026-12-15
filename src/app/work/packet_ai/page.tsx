@@ -43,7 +43,7 @@ const ROLES = ["Research", "Design", "Branding", "Front end"];
 /* Subtext under each section title — bigger and airier than the shared Lead. */
 function Sub({ children }: { children: ReactNode }) {
   return (
-    <p className="cs-soft text-pretty mt-5 text-[16.5px] leading-[1.7] md:mt-6 md:text-[18px]">{children}</p>
+    <p className="cs-soft text-pretty mt-5 text-[14px] font-normal leading-[1.7] md:mt-6 md:text-[15.5px]">{children}</p>
   );
 }
 
@@ -343,8 +343,8 @@ export default function PacketCase() {
       </Section>
 
       {/* ── Key problems & solutions — intro to the numbered sections ── */}
-      <Section tone="dark">
-        <Wide className="pb-0 pt-16 md:pt-24">
+      <Section tone="dark" className="grid-paper-tight">
+        <Wide className="py-14 md:py-20">
           <h2
             className="cs-fg text-[26px] font-semibold tracking-[-0.02em] md:text-[32px]"
             style={dm}
@@ -356,7 +356,7 @@ export default function PacketCase() {
 
       {/* ── 01 · Single-click deploy ── */}
       <div id="deploy" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark" className="dot-grid">
+      <Section tone="dark" className="grid-paper-tight">
         <Wide className="py-16 md:py-24">
           <SectionTag n="01" label="One Click Deploy Flow" />
           <H2>Deploying a model took too long, and too many decisions.</H2>
@@ -389,7 +389,7 @@ export default function PacketCase() {
 
       {/* ── 02 · The messy data behind it ── */}
       <div id="data" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark">
+      <Section tone="dark" className="grid-paper-tight">
         <Wide className="py-16 md:py-24">
           <SectionTag n="02" label="Admin’s add new GPU flow" />
           <H2>One GPU, typed in eight times.</H2>
@@ -452,7 +452,7 @@ export default function PacketCase() {
 
       {/* ── 03 · Branding, 0→1 ── */}
       <div id="branding" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark">
+      <Section tone="dark" className="grid-paper-tight">
         <Wide className="py-16 md:py-24">
           <SectionTag n="03" label="design.md" />
           <H2>Setting up non-designers for success.</H2>
@@ -477,7 +477,7 @@ export default function PacketCase() {
 
       {/* ── 04 · Good artists steal ── */}
       <div id="research" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark" className="dot-grid">
+      <Section tone="dark" className="grid-paper-tight">
         <Wide className="py-16 md:py-24">
           <SectionTag n="04" label="Research on Inference UI best practices" />
           <H2>I studied the competition &mdash; for patterns worth keeping, and traps worth avoiding.</H2>
@@ -537,7 +537,7 @@ export default function PacketCase() {
 
       {/* ── 05 · Business decisions ── */}
       <div id="business" className="scroll-mt-24" aria-hidden />
-      <Section tone="light" className="dot-grid">
+      <Section tone="light" className="grid-paper-tight">
         <Wide className="py-16 md:py-24">
           <SectionTag n="05" label="Business driven micro-decisions" />
           <H2>The layout carries business decisions, not just pixels.</H2>
