@@ -447,7 +447,7 @@ export default function PacketCase() {
             <div className="cs-card relative min-h-[260px] overflow-hidden rounded-2xl border p-6 md:min-h-[280px]">
               <p className="relative z-10 text-[16px] font-semibold leading-tight text-white" style={dm}>Hosted on Vercel, with mock data</p>
               <div
-                className="absolute left-[8%] top-[86px] w-[118%] rounded-xl border border-white/12 bg-[#0d0c14] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+                className="absolute left-[8%] top-[124px] w-[118%] rounded-xl border border-white/12 bg-[#0d0c14] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
                 style={{ transform: "perspective(1400px) rotateX(14deg) rotateY(-16deg) rotateZ(-5deg)", transformOrigin: "top left" }}
                 aria-hidden
               >
@@ -476,7 +476,7 @@ export default function PacketCase() {
                 </div>
               </div>
               {/* Vercel badge, sitting on the browser */}
-              <span className="absolute left-[calc(8%-14px)] top-[64px] z-10 flex size-12 items-center justify-center rounded-full border border-white/15 bg-black shadow-[0_10px_30px_-6px_rgba(0,0,0,0.9)]">
+              <span className="absolute left-[calc(8%-14px)] top-[102px] z-10 flex size-12 items-center justify-center rounded-full border border-white/15 bg-black shadow-[0_10px_30px_-6px_rgba(0,0,0,0.9)]">
                 <VercelMark size={20} color="#fff" />
               </span>
             </div>
