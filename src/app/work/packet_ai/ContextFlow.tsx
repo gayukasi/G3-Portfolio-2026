@@ -81,7 +81,7 @@ export default function ContextFlow() {
   });
 
   return (
-    <div ref={root} className="mt-12">
+    <div ref={root} className="mt-12 rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-30px_rgba(0,0,0,0.6)] backdrop-blur-xl backdrop-saturate-150 md:p-8">
       <div ref={stage} className="relative w-full" style={{ height: CH * s }}>
         <div className="absolute left-0 top-0 origin-top-left" style={{ width: CW, height: CH, transform: `scale(${s})` }}>
           <svg className="absolute inset-0" width={CW} height={CH} aria-hidden>
