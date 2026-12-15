@@ -476,7 +476,7 @@ export default function PacketCase() {
                 </div>
               </div>
               {/* Vercel badge, sitting on the browser */}
-              <span className="absolute left-[calc(8%-14px)] top-[102px] z-10 flex size-12 items-center justify-center rounded-full border border-white/15 bg-black shadow-[0_10px_30px_-6px_rgba(0,0,0,0.9)]">
+              <span className="absolute left-[calc(8%-14px)] top-[74px] z-10 flex size-12 items-center justify-center rounded-full border border-white/15 bg-black shadow-[0_10px_30px_-6px_rgba(0,0,0,0.9)]">
                 <VercelMark size={20} color="#fff" />
               </span>
             </div>
