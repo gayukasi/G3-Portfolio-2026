@@ -60,7 +60,7 @@ export default function PacketSideNav() {
   return (
     <nav
       aria-label="Case study sections"
-      className="fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-y-auto border-r border-white/[0.06] bg-[#0b0a12] px-9 pb-8 pt-0 shadow-[6px_0_24px_-12px_rgba(0,0,0,0.6)] xl:flex"
+      className="fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-hidden border-r border-white/[0.06] bg-[#0b0a12] px-9 pb-8 pt-0 shadow-[6px_0_24px_-12px_rgba(0,0,0,0.6)] xl:flex"
     >
       {/* G3 — top-left, aligned with the header row */}
       <Link href="/" aria-label="Home" className="flex h-[70px] shrink-0 items-center">
@@ -70,15 +70,15 @@ export default function PacketSideNav() {
 
       {/* packet.ai wordmark */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/figma/packet-logo.png" alt="packet.ai — a hosted.ai project" className="mt-[64px] h-[28px] w-auto self-start" />
+      <img src="/figma/packet-logo.png" alt="packet.ai — a hosted.ai project" className="mt-8 h-[26px] w-auto self-start" />
 
       {/* case title */}
-      <h2 style={sans} className="mt-6 max-w-[236px] text-[18px] font-semibold leading-[1.28] tracking-[-0.01em] text-white">
+      <h2 style={sans} className="mt-4 max-w-[236px] text-[17px] font-semibold leading-[1.28] tracking-[-0.01em] text-white">
         Redesigning packet.ai into a self-serve inference product
       </h2>
 
       {/* scroll-spy nav */}
-      <ul className="mt-8 flex flex-col">
+      <ul className="mt-6 flex flex-col">
         {SECTIONS.map((s, i) => {
           const on = i === active;
           return (
@@ -88,7 +88,7 @@ export default function PacketSideNav() {
                 onClick={() => go(s.id)}
                 aria-current={on ? "true" : undefined}
                 style={{ ...sans, borderColor: on ? ACCENT : undefined }}
-                className={`flex w-full items-start gap-2 border-l-2 py-[6px] pl-4 text-left text-[13.5px] leading-[1.35] transition-colors ${
+                className={`flex w-full items-start gap-2 border-l-2 py-[5px] pl-4 text-left text-[13px] leading-[1.35] transition-colors ${
                   on ? "text-white" : "border-white/10 text-white/45 hover:text-white/75"
                 }`}
               >
@@ -101,13 +101,13 @@ export default function PacketSideNav() {
       </ul>
 
       {/* what I did */}
-      <div className="mt-10 max-w-[236px]">
+      <div className="mt-7 max-w-[236px]">
         <p style={mono} className="text-[12.5px] uppercase tracking-[0.1em] text-white">what i did</p>
         <div className="mt-3 h-px w-full bg-white/15" />
-        <p style={sans} className="mt-[18px] text-[14px] font-medium leading-[20px] text-white/85">
+        <p style={sans} className="mt-3.5 text-[13.5px] font-medium leading-[19px] text-white/85">
           Research • Design • Branding • Front end • Ongoing since Aug 2026
         </p>
-        <div className="mt-[18px] flex items-center">
+        <div className="mt-3.5 flex items-center">
           {[
             <BrandLogo key="figma" name="figma" h={16} />,
             <BrandLogo key="claude" name="claude" h={16} />,
@@ -133,7 +133,7 @@ export default function PacketSideNav() {
         target="_blank"
         rel="noopener noreferrer"
         style={sans}
-        className="mt-auto flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] px-4 py-3 text-[14px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(138,92,240,0.6)] transition-transform hover:scale-[1.02]"
+        className="mt-auto flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] px-4 py-3 text-[14px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(138,92,240,0.6)] transition-transform hover:scale-[1.02]"
       >
         View Demo <span aria-hidden>→</span>
       </a>
