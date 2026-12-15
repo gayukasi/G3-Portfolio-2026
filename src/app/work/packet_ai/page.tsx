@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
 import ComputeEvolution from "./ComputeEvolution";
+import DeployNuances from "./DeployNuances";
 import ContextFlow from "./ContextFlow";
 import PacketBadges from "./PacketBadges";
 import DataModelFlow from "./DataModelFlow";
@@ -469,12 +470,6 @@ export default function PacketCase() {
             overlay={{ label: "Before", items: ["5 step flow", "un-skimmable / explorable", "no option to queue up for sold ones"] }}
           />
 
-          <Vid
-            src="/work/packet_ai/new-deploy-flow.mp4"
-            caption="After — the new single-click deploy flow"
-            overlay={{ label: "After", items: ["No scroll", "One click view"] }}
-          />
-
           {/* how the compute page got here — six iterations */}
           <h3 className="mt-14 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
             Six iterations to one page
@@ -483,6 +478,15 @@ export default function PacketCase() {
             How the compute page evolved &mdash; what changed at each step, and why.
           </p>
           <ComputeEvolution />
+
+          <Vid
+            src="/work/packet_ai/new-deploy-flow.mp4"
+            caption="After — the new single-click deploy flow"
+            overlay={{ label: "After", items: ["No scroll", "One click view"] }}
+          />
+
+          {/* the nuances, one at a time */}
+          <DeployNuances />
         </Wide>
       </Section>
 

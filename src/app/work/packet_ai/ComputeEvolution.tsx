@@ -130,9 +130,25 @@ export default function ComputeEvolution() {
 
         {/* caption — real HTML from captions.json */}
         <div aria-live="polite" className="flex flex-col">
-          <p className="cs-accent text-[12px] font-medium tracking-[0.12em]" style={mono}>
-            {pad(step + 1)} / {pad(N)}
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="cs-accent text-[12px] font-medium tracking-[0.12em]" style={mono}>
+              {pad(step + 1)} / {pad(N)}
+            </p>
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Iterations">
+              {STEPS.map((x, i) => (
+                <button
+                  key={x.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === step}
+                  aria-label={`Step ${pad(i + 1)}: ${x.title}`}
+                  onClick={() => goTo(i)}
+                  className="h-2 rounded-full transition-all duration-300"
+                  style={{ width: i === step ? 18 : 8, background: i === step ? "var(--accent)" : "rgba(255,255,255,0.22)" }}
+                />
+              ))}
+            </div>
+          </div>
           <h3 key={s.title} className="cs-fg mt-2 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] md:text-[24px]" style={dm}>
             {s.title}
           </h3>
@@ -150,29 +166,6 @@ export default function ComputeEvolution() {
         </div>
       </div>
 
-      {/* step markers */}
-      <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6" role="tablist" aria-label="Iterations">
-        {STEPS.map((x, i) => {
-          const on = i === step;
-          return (
-            <button
-              key={x.title}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              onClick={() => goTo(i)}
-              className="group flex flex-col gap-1.5 rounded-lg px-1 py-1.5 text-left"
-            >
-              <span className="relative block h-[3px] overflow-hidden rounded-full bg-white/10">
-                <span className="absolute inset-0 rounded-full transition-opacity" style={{ background: "var(--accent)", opacity: on ? 1 : i < step ? 0.45 : 0 }} />
-              </span>
-              <span className={`truncate text-[11.5px] ${on ? "cs-fg" : "cs-dim group-hover:cs-muted"}`} style={dm}>
-                <span style={mono}>{pad(i + 1)}</span> {x.title}
-              </span>
-            </button>
-          );
-        })}
-      </div>
     </figure>
   );
 }
