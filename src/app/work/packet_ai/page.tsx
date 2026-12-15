@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
 import ComputeEvolution from "./ComputeEvolution";
 import DeployNuances from "./DeployNuances";
+import ResearchBento from "./ResearchBento";
 import { COMPETITORS } from "../../competitors";
 import ContextFlow from "./ContextFlow";
 import PacketBadges from "./PacketBadges";
@@ -391,52 +392,7 @@ export default function PacketCase() {
               {COMPETITORS.map((c) => c.name).join(" · ")}
             </span>
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {[
-              {
-                name: "Baseten",
-                domain: "baseten.co",
-                tag: "Copy key in one click",
-                body: "API key right there to copy, no digging. I brought that same frictionless copy into packet.",
-              },
-              {
-                name: "Fireworks AI",
-                domain: "fireworks.ai",
-                tag: "Same core, many surfaces",
-                body: "Serverless shown many ways, same core loop. Shaped how I present serverless vs reserved.",
-              },
-              {
-                name: "Vast AI",
-                domain: "vast.ai",
-                tag: "Paused ≠ free",
-                body: "A paused instance still billed — I burned ~$30 of company cash before I noticed.",
-                lesson: "Became clearer pricing signals around dynamic GPUs.",
-              },
-            ].map((c) => (
-              <div key={c.name} className="cs-card flex flex-col gap-4 rounded-2xl border p-5 md:p-6">
-                <div className="flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    alt=""
-                    src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
-                    className="size-9 shrink-0 rounded-full bg-white object-contain p-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
-                    loading="lazy"
-                  />
-                  <div>
-                    <p className="cs-fg text-[15px] font-medium leading-tight" style={dm}>{c.name}</p>
-                    <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#9d92f5]" style={mono}>{c.tag}</p>
-                  </div>
-                </div>
-                <p className="cs-muted text-[13.5px] leading-[1.6]">{c.body}</p>
-                {c.lesson ? (
-                  <p className="mt-auto flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-400/5 p-3 text-[13px] leading-[1.55] text-amber-200/90">
-                    <span aria-hidden>⚡</span>
-                    <span>{c.lesson}</span>
-                  </p>
-                ) : null}
-              </div>
-            ))}
-          </div>
+          <ResearchBento />
 
           {/* Feedback */}
           <h3 className="mt-14 text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[22px]" style={dm}>
