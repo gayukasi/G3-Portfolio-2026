@@ -342,6 +342,105 @@ export default function PacketCase() {
         </Wide>
       </Section>
 
+      {/* ── Process: research & feedback ── */}
+      <div id="process" className="scroll-mt-24" aria-hidden />
+      <Section tone="dark" className="!bg-[#222222]">
+        <Wide className="pb-16 pt-12 md:pb-24 md:pt-16">
+          <SectionTag label="Process" />
+          <H2>Research up front, feedback all the way through.</H2>
+          <Sub>
+            Not a long process &mdash; two habits that ran alongside the build: learning from the products people
+            already use, and putting a real build in front of the team early and often.
+          </Sub>
+
+          {/* Research */}
+          <h3 className="mt-12 text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[22px]" style={dm}>
+            Competitive research
+          </h3>
+          <p className="cs-soft mt-2 text-[14px] leading-[1.7] md:text-[15.5px]">
+            Serverless inference is crowded. I went through the main players &mdash; what felt effortless, what
+            didn&rsquo;t, and where they quietly cost users money.
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              {
+                name: "Baseten",
+                domain: "baseten.co",
+                tag: "Copy key in one click",
+                body: "API key right there to copy, no digging. I brought that same frictionless copy into packet.",
+              },
+              {
+                name: "Fireworks AI",
+                domain: "fireworks.ai",
+                tag: "Same core, many surfaces",
+                body: "Serverless shown many ways, same core loop. Shaped how I present serverless vs reserved.",
+              },
+              {
+                name: "Vast AI",
+                domain: "vast.ai",
+                tag: "Paused ≠ free",
+                body: "A paused instance still billed — I burned ~$30 of company cash before I noticed.",
+                lesson: "Became clearer pricing signals around dynamic GPUs.",
+              },
+            ].map((c) => (
+              <div key={c.name} className="cs-card flex flex-col gap-4 rounded-2xl border p-5 md:p-6">
+                <div className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    alt=""
+                    src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
+                    className="size-9 shrink-0 rounded-full bg-white object-contain p-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p className="cs-fg text-[15px] font-medium leading-tight" style={dm}>{c.name}</p>
+                    <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#9d92f5]" style={mono}>{c.tag}</p>
+                  </div>
+                </div>
+                <p className="cs-muted text-[13.5px] leading-[1.6]">{c.body}</p>
+                {c.lesson ? (
+                  <p className="mt-auto flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-400/5 p-3 text-[13px] leading-[1.55] text-amber-200/90">
+                    <span aria-hidden>⚡</span>
+                    <span>{c.lesson}</span>
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+
+          {/* Feedback */}
+          <h3 className="mt-14 text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[22px]" style={dm}>
+            A live prototype for feedback
+          </h3>
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div className="cs-card flex flex-col gap-4 rounded-2xl border p-6">
+              <span className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-[#17171f]">
+                <VercelMark size={15} color="#fff" />
+              </span>
+              <p className="text-[16px] font-semibold leading-tight text-white" style={dm}>Hosted on Vercel, with mock data</p>
+              <p className="cs-muted text-[14px] leading-[1.6]">
+                Instead of Figma click-throughs, the real build lived on Vercel with mock data &mdash; one link anyone
+                could open, click through and comment on. Feedback came in while we built, not after.
+              </p>
+            </div>
+            <div className="cs-card flex flex-col gap-4 rounded-2xl border p-6">
+              <p className="mono text-[11px] uppercase tracking-[0.14em] text-[#9d92f5]" style={mono}>Shared with, in parallel</p>
+              <div className="flex flex-wrap gap-2">
+                {["Founders", "Marketing", "Sales", "QA", "Support"].map((t) => (
+                  <span key={t} className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[13px] text-white/85" style={dm}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <p className="cs-muted text-[13.5px] leading-[1.6]">
+                Each team saw the same live product and flagged what mattered to them &mdash; pricing, messaging,
+                edge cases, support questions.
+              </p>
+            </div>
+          </div>
+        </Wide>
+      </Section>
+
       {/* ── Key problems & solutions — intro to the numbered sections ── */}
       <Section tone="dark" className="grid-paper-tight !bg-[#222222]">
         <Wide className="py-14 md:py-20">
@@ -475,71 +574,11 @@ export default function PacketCase() {
         </Wide>
       </Section>
 
-      {/* ── 04 · Good artists steal ── */}
-      <div id="research" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark" className="grid-paper-tight !bg-[#222222]">
-        <Wide className="py-16 md:py-24">
-          <SectionTag n="04" label="Research on Inference UI best practices" />
-          <H2>I studied the competition &mdash; for patterns worth keeping, and traps worth avoiding.</H2>
-          <Sub>
-            Serverless inference is crowded. I went through the main players &mdash; what felt effortless, and where
-            they quietly cost users money.
-          </Sub>
-
-          <div className="my-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {[
-              {
-                name: "Baseten",
-                domain: "baseten.co",
-                tag: "Copy key in one click",
-                body: "API key right there to copy, no digging. I brought that same frictionless copy into packet.",
-              },
-              {
-                name: "Fireworks AI",
-                domain: "fireworks.ai",
-                tag: "Same core, many surfaces",
-                body: "Serverless shown many ways, same core loop. Shaped how I present serverless vs reserved.",
-              },
-              {
-                name: "Vast AI",
-                domain: "vast.ai",
-                tag: "Paused ≠ free",
-                body: "A paused instance still billed — I burned ~$30 of company cash before I noticed.",
-                lesson: "Became clearer pricing signals around dynamic GPUs.",
-              },
-            ].map((c) => (
-              <div key={c.name} className="cs-card flex flex-col gap-4 rounded-2xl border p-5 md:p-6">
-                <div className="flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    alt=""
-                    src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=64`}
-                    className="size-9 shrink-0 rounded-full bg-white object-contain p-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
-                    loading="lazy"
-                  />
-                  <div>
-                    <p className="cs-fg text-[15px] font-medium leading-tight" style={dm}>{c.name}</p>
-                    <p className="mono text-[11px] uppercase tracking-[0.12em] text-[#9d92f5]" style={mono}>{c.tag}</p>
-                  </div>
-                </div>
-                <p className="cs-muted text-[13.5px] leading-[1.6]">{c.body}</p>
-                {c.lesson ? (
-                  <p className="mt-auto flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-400/5 p-3 text-[13px] leading-[1.55] text-amber-200/90">
-                    <span aria-hidden>⚡</span>
-                    <span>{c.lesson}</span>
-                  </p>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </Wide>
-      </Section>
-
-      {/* ── 05 · Business decisions ── */}
+      {/* ── 04 · Business decisions ── */}
       <div id="business" className="scroll-mt-24" aria-hidden />
       <Section tone="light" className="grid-paper-tight">
         <Wide className="py-16 md:py-24">
-          <SectionTag n="05" label="Business driven micro-decisions" />
+          <SectionTag n="04" label="Business driven micro-decisions" />
           <H2>The layout carries business decisions, not just pixels.</H2>
           <Sub>
             A lot of the design choices were really business choices in disguise &mdash; where things sit, what&rsquo;s on
@@ -584,15 +623,6 @@ export default function PacketCase() {
             ].map((d) => (
               <BizCard key={d.title} {...d} />
             ))}
-          </div>
-
-          {/* Row 3 — how feedback was gathered */}
-          <div className="mt-4">
-            <BizCard
-              title="A live prototype, not Figma click-throughs"
-              why="I hosted the real build on Vercel and shared the link with a feedback widget on it — the team clicked through how packet actually works and left comments right on the page, instead of imagining it from static screens."
-              icon={<path d="M12 3 22 20H2Z" />}
-            />
           </div>
         </Wide>
       </Section>

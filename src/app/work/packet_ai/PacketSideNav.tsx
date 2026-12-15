@@ -11,11 +11,11 @@ const mono = { fontFamily: "var(--font-jetbrains-mono), monospace" } as React.CS
 const SECTIONS = [
   { id: "overview", label: "Overview & impact" },
   { id: "context", label: "Context & goals" },
+  { id: "process", label: "Process: research & feedback" },
   { id: "deploy", n: "01", label: "One Click Deploy Flow" },
   { id: "data", n: "02", label: "Admin’s add new GPU flow" },
   { id: "branding", n: "03", label: "design.md" },
-  { id: "research", n: "04", label: "Research on Inference UI best practices" },
-  { id: "business", n: "05", label: "Business driven micro-decisions" },
+  { id: "business", n: "04", label: "Business driven micro-decisions" },
   { id: "learnings", label: "Learnings" },
 ];
 
