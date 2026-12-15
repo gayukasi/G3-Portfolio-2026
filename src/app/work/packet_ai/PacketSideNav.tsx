@@ -60,7 +60,7 @@ export default function PacketSideNav() {
   return (
     <nav
       aria-label="Case study sections"
-      className="fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-hidden border-r border-white/[0.06] bg-[#0b0a12] px-9 pb-8 pt-0 shadow-[6px_0_24px_-12px_rgba(0,0,0,0.6)] xl:flex"
+      className="fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-r border-white/[0.06] bg-[#0b0a12] px-9 pb-8 pt-0 shadow-[6px_0_24px_-12px_rgba(0,0,0,0.6)] xl:flex"
     >
       {/* G3 — top-left, aligned with the header row */}
       <Link href="/" aria-label="Home" className="flex h-[70px] shrink-0 items-center">
