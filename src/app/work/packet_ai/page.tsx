@@ -283,7 +283,7 @@ export default function PacketCase() {
         </div>
         {/* soft fade in from the section above and out into Key problems */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40" style={{ background: "linear-gradient(180deg, #07060d, transparent)" }} aria-hidden />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64" style={{ background: "linear-gradient(0deg, #222222 0%, rgba(34,34,34,0.85) 30%, transparent 100%)" }} aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64" style={{ background: "linear-gradient(0deg, #111111 0%, rgba(17,17,17,0.85) 30%, transparent 100%)" }} aria-hidden />
         <Wide className="relative pb-16 pt-24 md:pt-32">
           <SectionTag label="Context" />
           <H2>Real traction, with a real credibility problem.</H2>
@@ -344,7 +344,7 @@ export default function PacketCase() {
 
       {/* ── Process: research & feedback ── */}
       <div id="process" className="scroll-mt-24" aria-hidden />
-      <Section tone="dark" className="!bg-[#222222]">
+      <Section tone="dark" className="!bg-[#111111]">
         <Wide className="pb-16 pt-12 md:pb-24 md:pt-16">
           <SectionTag label="Process" />
           <H2>Research up front, feedback all the way through.</H2>
