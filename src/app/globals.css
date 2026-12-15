@@ -289,3 +289,16 @@ body {
 
 /* lock page scroll while the password gate is up */
 html:has(.gate-open) { overflow: hidden; }
+
+/* Collapsible case-study rail — see src/app/work/rail.tsx */
+.rail-nav { transition: transform 0.3s ease; }
+html[data-rail="closed"] .rail-nav { transform: translateX(-100%); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
+@media (min-width: 1280px) {
+  .rail-pad { padding-left: 288px; transition: padding-left 0.3s ease; }
+  html[data-rail="closed"] .rail-pad { padding-left: 0; }
+  html[data-rail="closed"] .rail-reopen { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-nav, .rail-pad { transition: none !important; }
+}
+html[data-rail-instant] .rail-nav, html[data-rail-instant] .rail-pad { transition: none !important; }

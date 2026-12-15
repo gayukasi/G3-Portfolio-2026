@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { RailCollapse, RailReopen } from "../rail";
 import { BrandLogo, type LogoName } from "./ProcessFlow";
 
 const sans = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
@@ -52,15 +53,18 @@ export default function MeshSideNav() {
   };
 
   return (
+    <>
+    <RailReopen logo="/images/g3-logo-dark.svg" />
     <nav
       aria-label="Case study sections"
-      className="fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-y-auto border-r border-black/[0.06] bg-white px-9 pb-10 pt-0 shadow-[6px_0_24px_-12px_rgba(16,24,40,0.18)] xl:flex"
+      className="rail-nav fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-y-auto border-r border-black/[0.06] bg-white px-9 pb-10 pt-0 shadow-[6px_0_24px_-12px_rgba(16,24,40,0.18)] xl:flex"
     >
       {/* G3 — top-left, aligned with the header row */}
       <Link href="/" aria-label="Home" className="flex h-16 shrink-0 items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/g3-logo-dark.svg" alt="G3 — Gayathri Kasilingam" className="h-7 w-auto" />
       </Link>
+      <RailCollapse />
 
       {/* hosted.ai wordmark */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -131,5 +135,6 @@ export default function MeshSideNav() {
         </div>
       </div>
     </nav>
+    </>
   );
 }

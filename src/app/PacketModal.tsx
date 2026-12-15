@@ -2,6 +2,7 @@
 
 import posthog from "posthog-js";
 import { useEffect, useState } from "react";
+import { COMPETITORS } from "./competitors";
 
 /* Quick-win Packet modal. Any element can open it with:
    window.dispatchEvent(new Event("open-packet-modal")) */
@@ -14,13 +15,6 @@ export const openPacketModal = (e?: { preventDefault: () => void }) => {
 
 const DEMO_URL = "https://packet-ui-refresh-demo.vercel.app/gayakasi-demo";
 
-const COMPETITORS = [
-  { name: "Together AI", domain: "together.ai" },
-  { name: "Fireworks AI", domain: "fireworks.ai" },
-  { name: "Baseten", domain: "baseten.co" },
-  { name: "RunPod", domain: "runpod.io" },
-  { name: "Nebius", domain: "nebius.com" },
-];
 
 export default function PacketModal() {
   const [open, setOpen] = useState(false);

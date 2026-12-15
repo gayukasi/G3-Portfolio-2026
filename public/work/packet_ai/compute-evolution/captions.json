@@ -1,0 +1,75 @@
+{
+  "video": "compute-evolution-ui.mp4",
+  "poster": "poster.jpg",
+  "secondsPerStep": 5,
+  "steps": [
+    {
+      "step": 1,
+      "title": "GPU pods",
+      "image": "frames/01.jpg",
+      "videoStart": 0,
+      "what": [
+        "Launch moves out of a modal wizard onto its own page",
+        "GPU cards first, then allocation and billing"
+      ],
+      "why": "Let people browse what we sell before committing to a launch flow."
+    },
+    {
+      "step": 2,
+      "title": "Spec carousel",
+      "image": "frames/02.jpg",
+      "videoStart": 5,
+      "what": [
+        "GPU cards carry full specs and regions",
+        "Hourly and monthly price side by side, with the saving"
+      ],
+      "why": "Compare GPUs at a glance, without opening each one."
+    },
+    {
+      "step": 3,
+      "title": "List + detail",
+      "image": "frames/03.jpg",
+      "videoStart": 10,
+      "what": [
+        "Searchable GPU list on the left, one decision panel on the right",
+        "Dynamic marked Recommended; Running moves out"
+      ],
+      "why": "Scale past a handful of GPUs, and keep every choice in one place."
+    },
+    {
+      "step": 4,
+      "title": "Request a GPU",
+      "image": "frames/04.jpg",
+      "videoStart": 15,
+      "what": [
+        "\"Request a GPU\" under the list",
+        "Live availability check before prices show"
+      ],
+      "why": "Capture demand when stock is short, and never quote a GPU we cannot place."
+    },
+    {
+      "step": 5,
+      "title": "GPU instances — one page",
+      "image": "frames/05.jpg",
+      "videoStart": 20,
+      "what": [
+        "Everything pre-filled: pick a GPU, then deploy",
+        "Region, storage and app tucked into Advanced settings",
+        "\"Your selection\" card with the price"
+      ],
+      "why": "Fewer decisions to a running GPU; defaults for everything rarely changed."
+    },
+    {
+      "step": 6,
+      "title": "Launcher — light refresh",
+      "image": "frames/06.jpg",
+      "videoStart": 25,
+      "what": [
+        "Region and quick filters lead the list",
+        "What to run, allocation and GPUs beside it",
+        "One-click Deploy"
+      ],
+      "why": "Filter by where and what first, then deploy in one click."
+    }
+  ]
+}
