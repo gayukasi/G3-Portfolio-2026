@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { RailCollapse, RailReopen } from "../rail";
 import { BrandLogo } from "../mesh/ProcessFlow";
 
 const sans = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
@@ -58,15 +59,18 @@ export default function PacketSideNav() {
   };
 
   return (
+    <>
+    <RailReopen dark logo="/figma/g3-logo.svg" />
     <nav
       aria-label="Case study sections"
-      className="fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-r border-white/[0.06] bg-[#0b0a12] px-9 pb-8 pt-0 shadow-[6px_0_24px_-12px_rgba(0,0,0,0.6)] xl:flex"
+      className="rail-nav fixed left-0 top-0 z-[51] hidden h-screen w-[288px] flex-col overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-r border-white/[0.06] bg-[#0b0a12] px-9 pb-8 pt-0 shadow-[6px_0_24px_-12px_rgba(0,0,0,0.6)] xl:flex"
     >
       {/* G3 — top-left, aligned with the header row */}
       <Link href="/" aria-label="Home" className="flex h-[70px] shrink-0 items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/figma/g3-logo.svg" alt="G3 — Gayathri Kasilingam" className="h-[34px] w-auto" />
       </Link>
+      <RailCollapse dark />
 
       {/* packet.ai wordmark */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -142,5 +146,6 @@ export default function PacketSideNav() {
         View Demo <span aria-hidden>→</span>
       </a>
     </nav>
+    </>
   );
 }

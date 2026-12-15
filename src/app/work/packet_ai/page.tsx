@@ -162,7 +162,7 @@ export default function PacketCase() {
       <PacketSideNav />
 
       {/* content column — offset right of the constant left rail at xl+ */}
-      <div className="xl:pl-[288px]">
+      <div className="rail-pad">
 
       {/* ── Hero — packet sky ── */}
       <header className="relative overflow-hidden bg-[#3b3fb6]">

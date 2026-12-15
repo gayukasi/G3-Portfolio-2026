@@ -130,7 +130,7 @@ export default function MeshCase() {
       <MeshSideNav />
 
       {/* content column — offset right of the constant left rail at xl+ */}
-      <div className="xl:pl-[288px]">
+      <div className="rail-pad">
 
       {/* ── Hero — globe banner (full-bleed) ── */}
       <section id="top" className="mesh-hero w-full">
