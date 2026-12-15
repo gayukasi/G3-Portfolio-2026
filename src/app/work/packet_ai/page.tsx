@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
-import DeployNuances from "./DeployNuances";
+import ComputeEvolution from "./ComputeEvolution";
 import PacketBadges from "./PacketBadges";
 import DataModelFlow from "./DataModelFlow";
 import LazyVideo from "../../LazyVideo";
@@ -312,8 +312,14 @@ export default function PacketCase() {
             overlay={{ label: "After", items: ["No scroll", "One click view"] }}
           />
 
-          {/* the nuances, one at a time */}
-          <DeployNuances />
+          {/* how the compute page got here — six iterations */}
+          <h3 className="mt-14 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
+            Six iterations to one page
+          </h3>
+          <p className="cs-soft mt-3 text-[15.5px] leading-[1.7]">
+            How the compute page evolved &mdash; what changed at each step, and why.
+          </p>
+          <ComputeEvolution />
         </Wide>
       </Section>
 
