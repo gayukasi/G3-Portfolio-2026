@@ -283,7 +283,7 @@ export default function PacketCase() {
         </div>
         {/* soft fade in from the section above and out into Key problems */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40" style={{ background: "linear-gradient(180deg, #07060d, transparent)" }} aria-hidden />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48" style={{ background: "linear-gradient(0deg, #07060d, transparent)" }} aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64" style={{ background: "linear-gradient(0deg, #222222 0%, rgba(34,34,34,0.85) 30%, transparent 100%)" }} aria-hidden />
         <Wide className="relative pb-16 pt-24 md:pt-32">
           <SectionTag label="Context" />
           <H2>Real traction, with a real credibility problem.</H2>
