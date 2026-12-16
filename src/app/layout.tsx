@@ -85,7 +85,6 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${dmSans.variable} ${playfair.variable} ${jetbrainsMono.variable} ${inconsolata.variable} ${onest.variable}`}
     >
       <body className="bg-[#0b0b0c] text-white antialiased" suppressHydrationWarning>
-        <script src="https://inflight.co/widget.js" data-org="typ7d8e6" async></script>
         {/* restore a collapsed case-study rail before paint (no flash) */}
         <Script id="rail-boot" strategy="beforeInteractive">{RAIL_BOOT}</Script>
         {children}
