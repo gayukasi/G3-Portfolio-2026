@@ -8,7 +8,6 @@ import MeshGlobe from "./work/mesh/MeshGlobe";
 import PacketIntro from "./PacketIntro";
 import HoverGlow from "./HoverGlow";
 import ExperimentsSection from "./ExperimentsSection";
-import PacketModal, { openPacketModal } from "./PacketModal";
 
 /* Exact replica of Figma "Gayathri Kasilingam — simplified" (node 133:2067).
    1440-wide canvas, zoom-scaled to fit the viewport (zoom keeps position:sticky working).
@@ -777,7 +776,7 @@ function MobileHome({ onResume }: { onResume: () => void }) {
         </a>
 
         {/* packet.ai */}
-        <a href="/work/packet_ai" onClick={openPacketModal} aria-label="Open Packet.ai case study" className="relative block overflow-hidden rounded-[16px] bg-[#3b3fb6]" data-name="Card · Packet.ai (mobile)">
+        <a href="/work/packet_ai" aria-label="Open Packet.ai case study" className="relative block overflow-hidden rounded-[16px] bg-[#3b3fb6]" data-name="Card · Packet.ai (mobile)">
           <img alt="" loading="lazy" decoding="async" src="/figma/packet-intro/clouds-base.webp" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[rgba(20,16,70,0.45)] via-[rgba(20,16,70,0.15)] to-transparent" />
           <div className="relative flex flex-col items-start gap-[14px] px-[20px] pt-[22px]">
@@ -1091,7 +1090,6 @@ export default function FigmaHome() {
             {/* Card · Packet.ai (Token Factory) */}
             <a
               href="/work/packet_ai"
-              onClick={openPacketModal}
               aria-label="Open Packet.ai case study"
               className="group relative block h-[520px] w-full shrink-0 overflow-clip rounded-[16px]"
               style={{ cursor: gradientArrowCursor("#8a5cf0", "#46b6e6") }}
@@ -1229,7 +1227,6 @@ export default function FigmaHome() {
 
       {/* ───────────────── Craft strip (after the footer, full width) ───────────────── */}
       <CraftStrip />
-      <PacketModal />
     </div>
   );
 }
