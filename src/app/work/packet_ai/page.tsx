@@ -48,7 +48,7 @@ const GRAIN: CSSProperties = {
     "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
 };
 
-const ROLES = ["Research", "Design", "Branding", "Front end"];
+const ROLES = ["Research", "Design", "Branding", "Front end", "Consumer products"];
 
 /* Section 01 — each gap the old deploy flow left open, paired with what I rebuilt. */
 
@@ -97,7 +97,7 @@ function BizCard({
 /* Looping, scroll-triggered recording with a caption — consistent with the case kit. */
 function Vid({ src, caption, overlay }: { src: string; caption: string; overlay?: { label: string; items: string[] } }) {
   return (
-    <figure className="my-9 md:-mx-[10%] md:w-[120%]">
+    <figure className="my-12 md:-mx-[10%] md:w-[120%]">
       <div className="cs-border relative overflow-hidden rounded-2xl border bg-black">
         {overlay ? (
           <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-black/70 px-3.5 py-2 text-[12px] leading-[1.4] text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] ring-1 ring-white/10 backdrop-blur-md md:left-4 md:top-4 md:text-[13px]" style={dm}>
@@ -139,6 +139,27 @@ function SectionTag({ n, label }: { n?: string; label: string }) {
   );
 }
 
+/* Divided icon list — icon tile + title + supporting line, separated by hairlines. */
+function IconList({ items }: { items: { t: string; d: string; icon: ReactNode }[] }) {
+  return (
+    <div className="flex flex-col">
+      {items.map((it, i) => (
+        <div key={it.t} className={`flex gap-4 py-6 ${i === 0 ? "pt-0" : "cs-border border-t"}`}>
+          <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-[#6b5cf0]/12">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8f84f2" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              {it.icon}
+            </svg>
+          </span>
+          <div className="flex-1">
+            <p className="cs-fg text-[16px] font-semibold leading-tight" style={dm}>{it.t}</p>
+            <p className="cs-muted mt-2 text-[14px] leading-[1.6]">{it.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* Takeaways as cards, not bullets — bold point + supporting line. */
 function Cards({ items, stack = false }: { items: { t: string; d: string }[]; stack?: boolean }) {
   return (
@@ -153,6 +174,44 @@ function Cards({ items, stack = false }: { items: { t: string; d: string }[]; st
         </div>
       ))}
     </div>
+  );
+}
+
+/* The live demo the case study keeps pointing to. */
+const DEMO_URL = "https://packet-ui-refresh-demo.vercel.app/gayakasi-demo";
+
+/* Primary CTA — "View Demo" with the home-page arrow that swaps out on hover. */
+function DemoButton({
+  label = "View Demo",
+  size = "md",
+  className = "",
+}: {
+  label?: string;
+  size?: "md" | "lg";
+  className?: string;
+}) {
+  const pad = size === "lg" ? "py-3 pl-6 pr-3 text-[16px]" : "py-2.5 pl-5 pr-2.5 text-[14.5px]";
+  const circle = size === "lg" ? "size-8" : "size-7";
+  const Arrow = ({ cls }: { cls: string }) => (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`absolute ${cls}`} aria-hidden>
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+  return (
+    <a
+      href={DEMO_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={dm}
+      className={`group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#8a5cf0] to-[#46b6e6] font-semibold text-white shadow-[0_12px_34px_-10px_rgba(138,92,240,0.7)] transition-transform duration-200 hover:scale-[1.03] ${pad} ${className}`}
+    >
+      {label}
+      <span className={`relative flex ${circle} items-center justify-center overflow-hidden rounded-full bg-white/20`}>
+        <Arrow cls="transition-transform duration-300 group-hover:translate-x-5 group-hover:-translate-y-5" />
+        <Arrow cls="-translate-x-5 translate-y-5 transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
+      </span>
+    </a>
   );
 }
 
@@ -219,6 +278,11 @@ export default function PacketCase() {
                       {"live" in m && m.live ? <span className="pulse-dot shrink-0" /> : null}
                       {m.v}
                     </p>
+                    {m.k === "Timeline" ? (
+                      <div className="mt-5">
+                        <DemoButton />
+                      </div>
+                    ) : null}
                   </div>
                 ))}
                 {/* Tools — icon stack + names */}
@@ -273,11 +337,30 @@ export default function PacketCase() {
         </div>
       </section>
 
-      {/* ── Hero walkthrough video (placeholder) ── */}
+      {/* ── Hero walkthrough video — framed on a wallpaper, Screen Studio style ── */}
       <Section tone="dark">
         <Wide className="pb-10 pt-4 md:pb-16 md:pt-6">
-          <div className="cs-border flex aspect-video items-center justify-center rounded-2xl border border-dashed text-center">
-            <span className="cs-dim text-[13px]" style={mono}>▶ Hero walkthrough — video to drop in</span>
+          <div
+            className="overflow-hidden rounded-[20px] bg-[#1a1740] bg-cover bg-center p-[4.5%] shadow-[0_40px_120px_-40px_rgba(70,60,220,0.5)] md:-mx-[8%] md:w-[116%]"
+            style={{ backgroundImage: "url(/work/packet_ai/hero-wallpaper.webp)" }}
+          >
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the live packet.ai demo"
+              className="group relative block overflow-hidden rounded-[12px] ring-1 ring-black/15 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.55)]"
+            >
+              <LazyVideo
+                sources={[["/work/packet_ai/hero-intro.mp4", "video/mp4"]]}
+                poster="/work/packet_ai/hero-intro-poster.webp"
+                className="block h-auto w-full"
+                aria-label="packet.ai walkthrough — signing in and deploying a GPU"
+              />
+            </a>
+          </div>
+          <div className="mt-6 flex justify-center">
+            <DemoButton size="lg" />
           </div>
         </Wide>
       </Section>
@@ -395,7 +478,7 @@ export default function PacketCase() {
           <ResearchBento />
 
           {/* Feedback */}
-          <h3 className="mt-14 text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[22px]" style={dm}>
+          <h3 className="mt-20 text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[22px]" style={dm}>
             A live prototype for feedback
           </h3>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
@@ -457,6 +540,30 @@ export default function PacketCase() {
               </p>
             </div>
           </div>
+
+          {/* Design, build, ship — merged PRs as proof the work shipped */}
+          <h3 className="mt-20 text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[22px]" style={dm}>
+            Design, build, ship
+          </h3>
+          <p className="cs-soft mt-2 text-[14px] leading-[1.7] md:text-[15.5px]">
+            Not just mockups &mdash; I shipped the work myself: feature branches, reviews, and merged PRs into the
+            real packet.ai console.
+          </p>
+          <figure className="mt-6 md:-mx-[6%] md:w-[112%]">
+            <div className="cs-border overflow-hidden rounded-2xl border bg-[#eef0f3] p-2 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.6)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/work/packet_ai/ship-prs.webp"
+                alt="Merged pull requests in the packet-ui repo, authored by Gayathri"
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded-xl"
+              />
+            </div>
+            <figcaption className="mono cs-dim mt-3 text-center text-[12px]" style={mono}>
+              Merged pull requests in packet-ui — design, build and ship in one loop
+            </figcaption>
+          </figure>
         </Wide>
       </Section>
 
@@ -475,7 +582,7 @@ export default function PacketCase() {
       {/* ── 01 · Single-click deploy ── */}
       <div id="deploy" className="scroll-mt-24" aria-hidden />
       <Section tone="dark" className="grid-paper-tight !bg-[#222222]">
-        <Wide className="py-16 md:py-24">
+        <Wide className="py-24 md:py-36">
           <SectionTag n="01" label="One Click Deploy Flow" />
           <H2>Deploying a model took too long, and too many decisions.</H2>
           <Sub>
@@ -489,7 +596,7 @@ export default function PacketCase() {
           />
 
           {/* how the compute page got here — six iterations */}
-          <h3 className="mt-14 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
+          <h3 className="mt-20 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
             Six iterations to one page
           </h3>
           <p className="cs-soft mt-3 text-[15.5px] leading-[1.7]">
@@ -504,6 +611,12 @@ export default function PacketCase() {
           />
 
           {/* the nuances, one at a time */}
+          <h3 className="mt-20 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
+            Good design lies in the details
+          </h3>
+          <p className="cs-soft mt-3 text-[15.5px] leading-[1.7]">
+            The small deploy-flow choices that make the one-click path actually feel effortless.
+          </p>
           <DeployNuances />
         </Wide>
       </Section>
@@ -511,7 +624,7 @@ export default function PacketCase() {
       {/* ── 02 · The messy data behind it ── */}
       <div id="data" className="scroll-mt-24" aria-hidden />
       <Section tone="dark" className="grid-paper-tight !bg-[#222222]">
-        <Wide className="py-16 md:py-24">
+        <Wide className="py-24 md:py-36">
           <SectionTag n="02" label="Admin’s add new GPU flow" />
           <H2>One GPU, typed in eight times.</H2>
           <Sub>
@@ -527,7 +640,7 @@ export default function PacketCase() {
           />
 
           {/* 2 · Deciphering the data model */}
-          <h3 className="mt-14 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
+          <h3 className="mt-20 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
             Deciphering the data model
           </h3>
           <p className="cs-soft mt-3 text-[15.5px] leading-[1.7]">
@@ -551,22 +664,18 @@ export default function PacketCase() {
 
 
 
-          {/* 3 · The solution — media to drop in */}
-          <h3 className="mt-14 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
+          {/* 3 · The solution — the new add-GPU flow */}
+          <h3 className="mt-20 text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[26px]" style={dm}>
             The solution
           </h3>
-          <div className="cs-border my-7 flex aspect-video items-center justify-center rounded-2xl border border-dashed text-center md:-mx-[10%] md:w-[120%]">
-            <span className="cs-dim text-[13px]" style={mono}>▶ New add-GPU flow — video to drop in</span>
-          </div>
-
-          <Cards
-            items={[
-              { t: "Structure over strings", d: "Facts are fields now, not words to parse." },
-              { t: "Type two prices, not eight", d: "Type the 1× price; the rest calculate." },
-              { t: "Pools filtered, not hunted", d: "One pick narrows 20 pools to 2." },
-            ]}
+          <p className="cs-soft mt-3 text-[15.5px] leading-[1.7]">
+            One GPU, entered once &mdash; every variant becomes a cell in a grid, not its own form.
+          </p>
+          <Vid
+            src="/work/packet_ai/new-admin-flow.mp4"
+            caption="After — the new add-GPU flow: the GPU entered once, variants as a grid"
+            overlay={{ label: "After", items: ["GPU entered once", "variants as a grid"] }}
           />
-
 
         </Wide>
       </Section>
@@ -574,9 +683,9 @@ export default function PacketCase() {
       {/* ── 03 · Branding, 0→1 ── */}
       <div id="branding" className="scroll-mt-24" aria-hidden />
       <Section tone="dark" className="grid-paper-tight !bg-[#222222]">
-        <Wide className="py-16 md:py-24">
+        <Wide className="py-24 md:py-36">
           <SectionTag n="03" label="design.md" />
-          <H2>Setting up non-designers for success.</H2>
+          <H2>A design.md that sets non-designers up for success.</H2>
           <Sub>
             A fast AI build looks generic and untrustworthy. Branding was how packet earned credibility &mdash; a real
             product, not a templated dashboard.
@@ -584,12 +693,23 @@ export default function PacketCase() {
           {/* animation (60%) + the three points beside it */}
           <div className="my-10 grid grid-cols-1 items-center gap-5 md:-mx-[10%] md:w-[120%] md:grid-cols-[60%_1fr]">
             <PacketBadges className="" />
-            <Cards
-              stack
+            <IconList
               items={[
-                { t: "A real foundation", d: "design.md defines colour, type, voice." },
-                { t: "Mobile-friendly first", d: "Holds up on the go, not just desktop." },
-                { t: "Its own identity", d: "The purple/sky system — not a template." },
+                {
+                  t: "A real foundation",
+                  d: "design.md defines colour, type and voice — so every screen, and every AI-assisted build, stays on-brand.",
+                  icon: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></>,
+                },
+                {
+                  t: "Mobile-friendly first",
+                  d: "Built to hold up on the go, not just on desktop.",
+                  icon: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
+                },
+                {
+                  t: "Its own identity",
+                  d: "The purple/sky system you see here — not a generic dashboard look.",
+                  icon: <path d="m12 3 2.3 5.6 5.7.5-4.3 3.8 1.3 5.6L12 21.2 7 18.1l1.3-5.6-4.3-3.8 5.7-.5Z" />,
+                },
               ]}
             />
           </div>
@@ -599,7 +719,7 @@ export default function PacketCase() {
       {/* ── 04 · Business decisions ── */}
       <div id="business" className="scroll-mt-24" aria-hidden />
       <Section tone="light" className="grid-paper-tight">
-        <Wide className="py-16 md:py-24">
+        <Wide className="py-24 md:py-36">
           <SectionTag n="04" label="Business driven micro-decisions" />
           <H2>The layout carries business decisions, not just pixels.</H2>
           <Sub>
@@ -620,8 +740,8 @@ export default function PacketCase() {
               {
                 title: "Dynamic mode by default",
                 why: "Dynamic default, so idle GPU capacity earns instead of sitting.",
-                img: "/work/packet_ai/biz-dynamic.webp",
-                alt: "Deploy screen with Dynamic selected as the recommended default over Dedicated",
+                img: "/work/packet_ai/biz-dynamic-v2.webp",
+                alt: "Onboarding card framing Dynamic as the recommended way to run, next to Dedicated",
                 icon: <path d="M13 2 3 14h9l-1 8 10-12h-9z" />,
               },
             ].map((d) => (
@@ -652,26 +772,143 @@ export default function PacketCase() {
       {/* ── Learnings ── */}
       <div id="learnings" className="scroll-mt-24" aria-hidden />
       <Section tone="dark">
-        <Wide className="py-16 md:py-24">
+        <Wide className="py-24 md:py-36">
           <SectionTag label="Learnings" />
-          <H2>What I&rsquo;m taking into the next build.</H2>
-          <Cards
-            items={[
-              { t: "A foundation beats a coat of paint", d: "design.md first kept every screen on-brand." },
-              { t: "Ship the real thing for feedback", d: "A live Vercel build beats a Figma prototype." },
-              { t: "Branding is how you earn trust", d: "Escaping the AI-generated look earned real spend." },
-            ]}
-          />
+          <H2>Things I learned along the way.</H2>
+          <div className="mt-8 max-w-[760px]">
+            <IconList
+              items={[
+                {
+                  t: "Designing for scale vs. immediate wins",
+                  d: "Constantly learning between designing for scale & systems and delivering immediate, big wins.",
+                  icon: <><path d="M12 3v18" /><path d="m7 7-4 7h8Z" /><path d="m17 7-4 7h8Z" /><path d="M7 7h10" /></>,
+                },
+                {
+                  t: "Asserting my position",
+                  d: "Changing leadership and a new style — and learning to assert my position within it.",
+                  icon: <><path d="M4 22V4" /><path d="M4 4h12l-2.5 4L16 12H4" /></>,
+                },
+                {
+                  t: "Experimenting with agentic workflows",
+                  d: "Running agentic workflows on real screens — not toy demos — to move faster through design and build.",
+                  icon: <><rect x="4" y="4" width="16" height="12" rx="2" /><path d="M8 20h8" /><path d="M12 16v4" /><circle cx="12" cy="10" r="2.2" /></>,
+                },
+              ]}
+            />
+          </div>
         </Wide>
       </Section>
 
-      <CaseFooter
-        next={{
-          href: "/work/mesh",
-          kicker: "hosted.ai · Mesh",
-          title: "Could idle GPUs become someone else's cloud? A GPU marketplace, zero to revenue in 10 weeks.",
-        }}
-      />
+      {/* ── Closing CTA — one more push to the live demo ── */}
+      <Section tone="dark" className="!bg-black bg-[linear-gradient(to_bottom,#000000_0%,#0b0b0d_70%,#131316_100%)]">
+        <Wide className="py-24 text-center md:py-32">
+          <h2 className="cs-fg text-balance text-[26px] font-semibold tracking-[-0.02em] md:text-[34px]" style={dm}>
+            The work speaks best live.
+          </h2>
+          <p className="cs-muted mx-auto mt-3 max-w-[520px] text-[15px] leading-[1.6]">
+            Click through the real prototype — sign in with one tap, deploy a GPU, and poke around.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <DemoButton size="lg" />
+          </div>
+        </Wide>
+      </Section>
+
+      {/* ── Work with me (dark, photo bleeding in from the right) ── */}
+      <section id="contact" className="relative w-full overflow-hidden bg-[#0e0e10] text-white">
+        <div className="relative h-[260px] w-full md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[44%]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/figma/about-photo.webp"
+            alt="Gayathri working at her laptop"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-[60%_center]"
+          />
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e10] via-[#0e0e10]/20 to-transparent md:bg-gradient-to-r md:from-[#0e0e10] md:via-[#0e0e10]/30 md:to-transparent" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1100px] px-5 py-16 md:px-8 md:py-24">
+          <div className="w-full md:max-w-[58%]">
+            <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-white/50">Work with me</p>
+            <h2 style={dm} className="mt-4 text-[22px] font-semibold leading-[1.3] text-white md:text-[26px]">
+              Have a <span className="mr-[0.3em]">0→1</span> idea? Let&rsquo;s build it together.
+            </h2>
+            <p className="mt-5 max-w-[520px] text-[15px] leading-[1.6] text-white/65">
+              I take products from a fuzzy brief to real users &mdash; research, design, frontend and QA in one tight
+              loop. Fast to ship, with no shortcuts on quality.
+            </p>
+
+            <div className="mt-10 max-w-[560px] divide-y divide-white/10">
+              {[
+                {
+                  t: "Ship in weeks",
+                  b: "From a blank page to a real, shipping product — fast.",
+                  icon: <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />,
+                },
+                {
+                  t: "Quality built in",
+                  b: "One owner from research to QA, so nothing gets lost in handoff.",
+                  icon: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></>,
+                },
+                {
+                  t: "Live, not just Figma",
+                  b: "AI-assisted workflows turn designs into production code, fast.",
+                  icon: <><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></>,
+                },
+              ].map((s, i) => (
+                <div key={i} className="py-6 first:pt-0 last:pb-0">
+                  <div className="flex items-center gap-3">
+                    <span className="shrink-0 text-[#b4a9ff]" aria-hidden>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                        {s.icon}
+                      </svg>
+                    </span>
+                    <h3 style={dm} className="text-[18px] font-semibold text-white md:text-[19px]">{s.t}</h3>
+                  </div>
+                  <p className="mt-2 pl-8 text-[14px] leading-[1.6] text-white/60">{s.b}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:gayathrikasilingam@gmail.com"
+                style={dm}
+                className="rounded-full bg-white px-6 py-3 text-[14px] font-medium text-[#0e0e10] transition-colors hover:bg-white/90"
+              >
+                Let&rsquo;s talk →
+              </a>
+              <a
+                href="https://www.linkedin.com/in/gayathrikasilingam/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={dm}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-[14px] font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+              >
+                <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+                </svg>
+                Connect on LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* just a way back home */}
+      <footer className="border-t border-white/10 bg-[#0e0e10] py-10">
+        <div className="mx-auto flex max-w-[1100px] justify-center px-5 md:px-8">
+          <a
+            href="/"
+            aria-label="Back to home"
+            title="Back to home"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white hover:text-[#0e0e10]"
+          >
+            <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+          </a>
+        </div>
+      </footer>
       </div>
     </div>
   );
