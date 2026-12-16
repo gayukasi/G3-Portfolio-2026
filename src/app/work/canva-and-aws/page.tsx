@@ -1,25 +1,10 @@
-import SiteHeader from "../../SiteHeader";
 import type { Metadata } from "next";
-import Image from "next/image";
-import {
-  Section,
-  Tag,
-  Prose,
-  Wide,
-  Kicker,
-  H2,
-  Lead,
-  Body,
-  Figure,
-  VideoBlock,
-  Quote,
-  BeforeAfter,
-  Steps,
-  CaseFooter,
-  AwsIcon,
-  StorybookIcon,
-  SparkleIcon,
-} from "../_components";
+import SiteHeader from "../../SiteHeader";
+import LazyVideo from "../../LazyVideo";
+import { CaseFooter, AwsIcon, StorybookIcon, SparkleIcon } from "../_components";
+
+/* Amazon Nova × Canva — laid out to match the Framer version (gayakasi.framer.website/work/canva-and-aws),
+   set in the site's own type: Instrument Sans + JetBrains Mono. */
 
 const A = "/work/canva";
 
@@ -29,444 +14,472 @@ export const metadata: Metadata = {
     "Integrating Amazon Nova's Gen AI into Canva: designing AI-powered image editing. Showcased by Amazon at Canva Create 2025.",
 };
 
-const BEYOND = [
-  {
-    Icon: AwsIcon,
-    text:
-      "Ran prompts directly with AWS backend APIs to simulate and surface edge-case error scenarios, informing more resilient UX flows.",
-  },
-  {
-    Icon: StorybookIcon,
-    text:
-      "Proactively shared reusable components, interaction guidelines, from a Storybook library to speed up development cycles.",
-  },
-  {
-    Icon: SparkleIcon,
-    text:
-      "Conducted iterative testing with power users of generative AI image tools to uncover nuanced needs and validate design directions.",
-  },
-];
+const sans = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
+const mono = { fontFamily: "var(--font-jetbrains-mono), monospace" } as React.CSSProperties;
+const quoteFont = { fontFamily: "var(--font-playfair), serif" } as React.CSSProperties;
+const PURPLE = "#7d2ae7";
+const DARK = "bg-[#161616] dot-grid";
 
+/* ── icons (lucide-style strokes) ── */
+const Svg = ({ children, className = "size-8" }: { children: React.ReactNode; className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    {children}
+  </svg>
+);
+const AwardIcon = (p: { className?: string }) => (
+  <Svg {...p}><circle cx="12" cy="8" r="6" /><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11" /></Svg>
+);
+const MagicImageIcon = (p: { className?: string }) => (
+  <Svg {...p}>
+    <path d="M14 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-7" />
+    <circle cx="11" cy="11" r="3" />
+    <path d="M6.5 20a5 5 0 0 1 9 0" />
+    <path d="M19 2v4M17 4h4" />
+  </Svg>
+);
+const ChatIcon = (p: { className?: string }) => (
+  <Svg {...p}>
+    <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+    <path d="M8 11h.01M12 11h.01M16 11h.01" strokeWidth="2.6" />
+  </Svg>
+);
+const FeatherIcon = (p: { className?: string }) => (
+  <Svg {...p}><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" /><path d="M16 8 2 22M17.5 15H9" /></Svg>
+);
+const CloudUpIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-3.5" aria-hidden>
+    <path d="M16 16l-4-4-4 4M12 12v9" /><path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3" />
+  </svg>
+);
+
+/* ── shared pieces ── */
+function Video({ src, className = "", eager = false }: { src: string; className?: string; eager?: boolean }) {
+  return eager ? (
+    <video src={src} autoPlay muted loop playsInline className={`block h-auto w-full ${className}`} />
+  ) : (
+    <LazyVideo sources={[[src, "video/mp4"]]} className={`block h-auto w-full ${className}`} />
+  );
+}
+
+// eslint-disable-next-line @next/next/no-img-element
+const Img = (p: React.ImgHTMLAttributes<HTMLImageElement>) => <img loading="lazy" {...p} alt={p.alt ?? ""} />;
+
+function Presented() {
+  return (
+    <div className="text-center">
+      <p className="flex items-center justify-center gap-2.5 text-[18px] text-white md:text-[20px]" style={sans}>
+        <AwardIcon className="size-7 text-white" />
+        <span>
+          App was presented at <b className="font-semibold">Canva Create 2025&rsquo;</b>
+        </span>
+      </p>
+      <p className="mt-2 text-[14px] text-[#b0b0b0]" style={sans}>
+        The app we created was showcased by Amazon in the Canva conference in LA, 2025&rsquo;
+      </p>
+      <Img
+        src={`${A}/qXccHWAaEE45LmRPcCWcUCwkEk.png`}
+        alt="Canva Create 2025 — Uncharted, Hollywood Park, Los Angeles"
+        className="mx-auto mt-6 w-full max-w-[669px] rounded-2xl"
+      />
+    </div>
+  );
+}
+
+function Colours() {
+  return (
+    <div className="text-center">
+      <p className="text-[20px] text-white md:text-[24px]" style={sans}>
+        Also, wanna see how it works with colours?
+      </p>
+      <div className="mx-auto mt-6 max-w-[808px] overflow-hidden rounded-2xl">
+        <Video src={`${A}/lDVJ1v00fQCBYCF0azULYZhA1zo.mp4`} />
+      </div>
+    </div>
+  );
+}
+
+/* Two-column "label | content" rows used for My Role, Went beyond and Key learnings. */
+function SplitRow({ title, accent = false, children }: { title: string; accent?: boolean; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-6 md:grid-cols-[286px_1fr] md:gap-0">
+      <h2
+        className="max-w-[240px] text-[24px] font-semibold leading-[1.25] md:text-[28px]"
+        style={{ ...sans, color: accent ? PURPLE : "#343434" }}
+      >
+        {title}
+      </h2>
+      {children}
+    </div>
+  );
+}
+
+function Quote({ children, who, pill }: { children: React.ReactNode; who: string; pill: "purple" | "black" | "gradient" }) {
+  const bg =
+    pill === "purple" ? { background: PURPLE } : pill === "black" ? { background: "#000" } : { background: "linear-gradient(90deg,#2aa5d9,#7d2ae7)" };
+  return (
+    <>
+      <div className="flex gap-3">
+        <span className="-mt-3 h-10 shrink-0 text-[64px] leading-none" style={{ ...quoteFont, color: "#6420ff" }} aria-hidden>
+          &ldquo;
+        </span>
+        <p className="text-[15px] font-medium leading-[1.4] text-[#636363] md:text-[16px]" style={sans}>
+          {children}
+        </p>
+      </div>
+      <span className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[15px] font-semibold text-white" style={{ ...sans, ...bg }}>
+        {who}
+      </span>
+    </>
+  );
+}
+
+/* Grey before/after panel. */
+function Panel({ label, after = false, top = false, children }: { label: string; after?: boolean; top?: boolean; children: React.ReactNode }) {
+  const tag = (
+    <p className={`text-center text-[14px] ${after ? "font-medium text-black" : "text-[#636363]"}`} style={sans}>
+      {after ? "⭐ " : ""}
+      {label}
+    </p>
+  );
+  return (
+    <div className="flex flex-col gap-4 rounded-2xl bg-[#e9e9e9] p-3 md:p-4">
+      {top ? tag : null}
+      <div className="flex flex-1 items-start justify-center">{children}</div>
+      {top ? null : tag}
+    </div>
+  );
+}
+
+/* Mini Canva-style app panels (HTML, not screenshots), for the refine + verbiage cards. */
+const canva = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
+function MiniCard({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="w-full rounded-lg bg-white shadow-[0_1px_4px_rgba(0,0,0,0.12)]" style={canva}>
+      <p className="border-b border-black/10 px-3 py-2.5 text-[11px] font-medium text-[#0e1318]">{title}</p>
+      <div className="flex flex-col gap-2 p-2.5">{children}</div>
+    </div>
+  );
+}
+function Thumb({ src }: { src: string }) {
+  return (
+    <span className="relative inline-block">
+      <Img src={src} className="size-[30px] rounded-md object-cover" />
+      <span className="absolute -right-1 -top-1 flex size-3 items-center justify-center rounded-full bg-[#5a5a5a] text-[7px] leading-none text-white">×</span>
+    </span>
+  );
+}
+const Uploads = () => (
+  <span className="flex items-center justify-center gap-1.5 rounded-md border border-black/15 py-1.5 text-[11px] font-medium text-[#0e1318]">
+    <CloudUpIcon /> Choose from uploads
+  </span>
+);
+function Loading({ text }: { text: string }) {
+  return (
+    <div className="w-full rounded-lg bg-white p-2.5 shadow-[0_1px_4px_rgba(0,0,0,0.12)]" style={canva}>
+      <p className="text-[11px] text-[#0e1318]">{text}</p>
+      <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+        <span className="aspect-square rounded bg-[#ececec]" />
+        <span className="aspect-square rounded bg-[#ececec]" />
+      </div>
+    </div>
+  );
+}
+
+/* ── page ── */
 export default function CanvaCase() {
   return (
-    <div className="accent-purple min-h-screen bg-[#0b0b0c]">
+    <div className="min-h-screen bg-[#161616]">
       <SiteHeader mode="dark" />
 
-      {/* ── Hero (dark) ── */}
-      <Section tone="dark" className="dot-grid border-b border-white/5">
-        <div className="mx-auto max-w-[860px] px-5 pb-14 pt-16 text-center md:px-8 md:pb-20 md:pt-24">
-          <div className="mb-8 flex justify-center">
-            <Image
-              src={`${A}/OjpodVBAoAUpR0M1SE1zDyLkCSY.png`}
-              alt="AWS × Canva"
-              width={801}
-              height={214}
-              unoptimized
-              priority
-              className="h-auto w-[220px] md:w-[260px]"
-            />
-          </div>
-          <h1
-            className="mx-auto max-w-[760px] text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-white md:text-[48px]"
-            style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
-          >
-            Integrating Amazon Nova&apos;s Gen AI into Canva: Designing{" "}
-            <span className="serif-accent cs-accent">AI-Powered</span> Image Editing
+      {/* ── Hero + showcase (dark) ── */}
+      <section className={`${DARK} px-5 pb-24 pt-14 md:pt-20`}>
+        <div className="mx-auto max-w-[936px] text-center">
+          <Img src={`${A}/OjpodVBAoAUpR0M1SE1zDyLkCSY.png`} alt="AWS × Canva" className="mx-auto h-auto w-[200px]" loading="eager" />
+          <h1 className="mx-auto mt-6 max-w-[820px] text-[28px] font-medium leading-[1.25] tracking-[-0.01em] text-white md:text-[36px]" style={sans}>
+            Integrating Amazon Nova&rsquo;s Gen AI into Canva: Designing AI-Powered Image Editing
           </h1>
-          <p className="mx-auto mt-6 max-w-[620px] text-[14.5px] leading-[1.7] text-white/55">
-            Creating a Canva app for AWS Nova (Amazon&apos;s Gen AI platform) — to help users
-            apply GenAI effects to images directly: like generate images from prompts, replace an
-            object, create variations etc.
+          <p className="mx-auto mt-6 max-w-[780px] text-[14px] leading-[1.35] text-[#bcbcbc]" style={sans}>
+            Creating a Canva app for AWS Nova ( Amazon&apos;s Gen AI platform ) into Canva &ndash; to help users apply GenAI
+            effects to images directly: like Generate images from prompts, replace an object, create variations etc
           </p>
-          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-full border border-white/12 bg-white/[0.03] px-5 py-2.5">
-            <Tag>Gen AI</Tag>
-            <span className="cs-accent opacity-60">•</span>
-            <Tag>Tooling</Tag>
-            <span className="cs-accent opacity-60">•</span>
-            <Tag>Prompt Engineering</Tag>
+          <span className="mt-11 inline-block whitespace-nowrap rounded-full bg-[#2a2a2a] px-4 py-2 text-[11px] uppercase text-white sm:text-[14px] md:text-[16px]" style={mono}>
+            Gen AI &nbsp;• Tooling • Prompt Engineering
+          </span>
+          <div className="mt-14 overflow-hidden rounded-2xl">
+            <Video src={`${A}/ZS4hZtNfD8aI0bexQdADzkVZlT4.mp4`} eager />
           </div>
         </div>
-      </Section>
 
-      {/* ── Dark media montage: prototype → Canva Create → refined ── */}
-      <Section tone="dark" className="dot-grid">
-        <div className="py-12 md:py-16">
-          <Wide>
-            <VideoBlock
-              src={`${A}/ZS4hZtNfD8aI0bexQdADzkVZlT4.mp4`}
-              caption="View full prototype"
-            />
-          </Wide>
-          <Prose className="mt-6 text-center">
-            <p
-              className="text-[18px] font-medium text-white md:text-[20px]"
-              style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
-            >
-              App was presented at Canva Create 2025
-            </p>
-            <p className="mt-2 text-[14px] leading-[1.7] text-white/50">
-              The app we created was showcased by Amazon in the Canva conference in LA, 2025
-            </p>
-          </Prose>
-          <Wide className="mt-8">
-            <Figure
-              src={`${A}/qXccHWAaEE45LmRPcCWcUCwkEk.png`}
-              alt="App showcased at Canva Create 2025"
-              width={2676}
-              height={1272}
-            />
-          </Wide>
-
-          <div className="mt-14 md:mt-20">
-            <Prose>
-              <H2>
-                I refined an early, AWS-team-built prototype into a functional product experience
-              </H2>
-              <div className="mt-5">
-                <Body>
-                  Refined a non-user-friendly PoC for internal deployment inside Canva. Applied
-                  design best practices and Canva&apos;s system to elevate the experience.
-                </Body>
-              </div>
-            </Prose>
-            <Wide className="mt-8">
-              <Figure
-                src={`${A}/HpZGO21qctEc2lFKVRL2Uculd0.png`}
-                alt="Refined product experience"
-                width={2439}
-                height={1334}
-              />
-            </Wide>
-            <Prose className="mt-8 text-center">
-              <p className="text-[15px] text-white/60">
-                Also, wanna see how it works with colours?
-              </p>
-            </Prose>
-            <Wide className="mt-4">
-              <VideoBlock src={`${A}/lDVJ1v00fQCBYCF0azULYZhA1zo.mp4`} />
-            </Wide>
-          </div>
+        <div className="mx-auto mt-28 max-w-[936px]">
+          <Presented />
         </div>
-      </Section>
 
-      {/* ── My Role + how I went beyond (LIGHT) ── */}
-      <Section tone="light">
-        <div className="mx-auto max-w-[720px] px-5 py-16 md:px-8 md:py-24">
-          {/* My Role */}
-          <div className="grid gap-x-8 gap-y-4 md:grid-cols-[150px_1fr]">
-            <h2
-              className="cs-fg text-[24px] font-medium tracking-[-0.02em] md:text-[28px]"
-              style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
-            >
-              My Role
-            </h2>
-            <div className="flex flex-col gap-3">
-              <p className="cs-soft text-pretty text-[15.5px] leading-[1.7]">
-                Evaluated and enhanced the UX of a rough PoC for Canva.
-              </p>
-              <p className="cs-soft text-pretty text-[15.5px] leading-[1.7]">
-                Delivered a cleaner, more intuitive UI aligned with Canva&apos;s design system.
-              </p>
+        {/* refined PoC */}
+        <div className="mx-auto mt-32 max-w-[700px] text-center">
+          <MagicImageIcon className="mx-auto size-8 text-white" />
+          <h2 className="mt-4 text-[24px] font-medium leading-[1.25] text-white md:text-[28px]" style={sans}>
+            I refined an early, AWS team built prototype into a functional product experience
+          </h2>
+          <p className="mt-6 text-[16px] leading-[1.25] text-[#bcbcbc] md:text-[18px]" style={sans}>
+            Refined a non-user-friendly PoC for internal deployment inside Canva. Applied design best practices and
+            Canva&rsquo;s system to elevate the experience.
+          </p>
+        </div>
+        <Img
+          src={`${A}/HpZGO21qctEc2lFKVRL2Uculd0.png`}
+          alt="The app at the Canva Apps Marketplace booth, powered by AWS — “The best AI app on Canva”"
+          className="mx-auto mt-14 w-full max-w-[610px]"
+        />
+
+        <div className="mx-auto mt-28 max-w-[936px]">
+          <Colours />
+        </div>
+      </section>
+
+      {/* ── My role + how I went beyond (white) ── */}
+      <section className="bg-white px-5 py-24 md:py-32">
+        <div className="mx-auto flex max-w-[888px] flex-col gap-16">
+          <SplitRow title="My Role">
+            <div className="text-[16px] leading-[1.3] text-[#343434] md:text-[18px]" style={sans}>
+              <p>Evaluated and enhanced the UX of a rough PoC for Canva.</p>
+              <p>Delivered a cleaner, more intuitive UI aligned with Canva&rsquo;s design system.</p>
             </div>
-          </div>
-
-          {/* And, how I went beyond */}
-          <div className="mt-14 grid gap-x-8 gap-y-6 md:mt-16 md:grid-cols-[150px_1fr]">
-            <h2
-              className="cs-accent text-balance text-[24px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[28px]"
-              style={{ fontFamily: "var(--font-instrument-sans), sans-serif" }}
-            >
-              And, how I went beyond
-            </h2>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
-              {BEYOND.map(({ Icon, text }, i) => (
-                <div key={i} className="flex flex-col gap-3.5">
-                  <Icon className="cs-accent h-7 w-7" />
-                  <p className="cs-muted text-pretty text-[13.5px] leading-[1.65]">{text}</p>
+          </SplitRow>
+          <SplitRow title="And, how I went beyond" accent>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-[45px]">
+              {[
+                { Icon: AwsIcon, t: "Ran prompts directly with AWS backend APIs to simulate and surface edge-case error scenarios, informing more resilient UX flows." },
+                { Icon: StorybookIcon, t: "Proactively shared reusable components, interaction guidelines, from Storybook library to speed up development cycles." },
+                { Icon: SparkleIcon, t: "Conducted iterative testing with power users of generative AI image tools to uncover nuanced needs and validate design directions." },
+              ].map(({ Icon, t }) => (
+                <div key={t} className="flex flex-col gap-4">
+                  <span style={{ color: PURPLE }}><Icon className="h-9 w-9" /></span>
+                  <p className="text-[14px] leading-[1.3] text-[#636363]" style={sans}>{t}</p>
                 </div>
               ))}
             </div>
+          </SplitRow>
+        </div>
+      </section>
+
+      {/* ── Existing PoC → issues → observations (off-white) ── */}
+      <section className="bg-[#f9f9f9] px-5 py-24 md:py-32">
+        <div className="mx-auto max-w-[687px]">
+          <h2 className="text-[24px] font-semibold text-[#343434] md:text-[28px]" style={sans}>Existing Proof of concept&hellip;</h2>
+          <div className="mt-6 overflow-hidden rounded-2xl">
+            <Video src={`${A}/KbanuTXoQPnEa2nbcZagIlPeec.mp4`} />
           </div>
         </div>
-      </Section>
 
-      {/* ── Existing PoC + issues + observations + iterations (LIGHT) ── */}
-      <Section tone="light-2">
-        <div className="py-16 md:py-24">
-          <Prose>
-            <H2>Existing Proof of Concept…</H2>
-          </Prose>
-          <Wide className="mt-6">
-            <VideoBlock src={`${A}/KbanuTXoQPnEa2nbcZagIlPeec.mp4`} />
-          </Wide>
-          <Prose className="mt-6">
-            <Lead>…had many basic to severe UX &amp; UI issues…</Lead>
-          </Prose>
-          <Wide className="mt-6">
-            <Figure
-              src={`${A}/g0tFhaV23D6Pc6HM0VYDD4dAiI.png`}
-              alt="UX and UI issues in the existing PoC"
-              width={1572}
-              height={1523}
-            />
-          </Wide>
-          <Prose className="mt-8">
-            <Lead>… which then led to some initial observations 💡</Lead>
-          </Prose>
-          <Wide className="mt-6 flex flex-col gap-4">
-            <Figure
-              src={`${A}/GejpaeqbpAYstS23eaE9AECu1Y.png`}
-              alt="Initial observations"
-              width={1200}
-              height={897}
-            />
-            <Figure
-              src={`${A}/HPLlP5Wd3RQpjAPZ5BTgnXwQgg.png`}
-              alt="Initial observations continued"
-              width={1920}
-              height={1080}
-            />
-          </Wide>
-
-          <div className="mt-16 md:mt-20">
-            <Prose>
-              <Kicker>Initial Iterations</Kicker>
-              <Body>
-                The first iteration was done and later run with engineers, extensive
-                Gen-AI-for-image users, and with the official Canva team as well.
-              </Body>
-            </Prose>
-            <Wide className="mt-6">
-              <Figure
-                src={`${A}/b0YCEal0hXWycsdJ5AwDLeAHDyk.png`}
-                alt="Iteration 1"
-                width={813}
-                height={642}
-              />
-            </Wide>
-          </div>
+        <h2 className="mt-28 text-center text-[24px] font-semibold text-[#343434] md:text-[28px]" style={sans}>
+          had many basic to severe UX &amp; UI issues&hellip;
+        </h2>
+        <div className="mx-auto mt-10 max-w-[744px] bg-[#ebebeb]">
+          <Img
+            src={`${A}/g0tFhaV23D6Pc6HM0VYDD4dAiI.png`}
+            alt="The PoC, annotated: irrelevant responses, tiny image thumbnail, selected image/colours hidden"
+            className="w-full"
+          />
         </div>
-      </Section>
 
-      {/* ── Feedback-driven enhancements (LIGHT) ── */}
-      <Section tone="light">
-        <div className="py-16 md:py-24">
-          <Prose>
-            <Kicker>Feedback-Driven Design Enhancements</Kicker>
-            <H2>Turning real user &amp; team feedback into interaction changes</H2>
+        <h2 className="mt-28 text-center text-[24px] font-semibold text-[#343434] md:text-[28px]" style={sans}>
+          &hellip; which then led to some Initial observations 💡
+        </h2>
+        <Img
+          src={`${A}/GejpaeqbpAYstS23eaE9AECu1Y.png`}
+          alt="Research on Gen AI chat best practices, rough sketches, loading-state sketches and user-flow sketches"
+          className="mx-auto mt-10 w-full max-w-[1154px]"
+        />
+      </section>
 
-            <div className="mt-8">
-              <p className="cs-fg mb-3 text-[15px] font-medium">
-                User would likely want to replace the selected image too
-              </p>
-              <Quote author="Avid Gen AI user">
-                I want to replace my current image with a new image, especially when I use
-                remove-bg type functions.
-              </Quote>
-            </div>
-          </Prose>
-          <Wide className="mt-4">
-            <BeforeAfter
-              before={{
-                src: `${A}/gxhugzIDzblkaSSC4Yr0jzjCapA.jpg`,
-                alt: "Before — replace image flow",
-                width: 1100,
-                height: 1062,
-              }}
-              after={{
-                src: `${A}/63XHnCDqth8cT07mS4K5eFUZM6w.jpg`,
-                alt: "After — replace image flow",
-                width: 1100,
-                height: 1045,
-              }}
-              bg="#f0f0f0"
-            />
-            <Figure
-              src={`${A}/RoJ4QIMXsB7vR7mTZD8tCOsfR4.jpg`}
-              alt="Replace image interaction in context"
-              width={4096}
-              height={3072}
-            />
-          </Wide>
-
-          <Prose className="mt-12">
-            <p className="cs-fg mb-3 text-[15px] font-medium">
-              Continue chat with the generated image
+      {/* ── Initial iterations (dark) ── */}
+      <section className={`${DARK} px-5 py-24 md:py-32`}>
+        <div className="mx-auto grid max-w-[868px] items-center gap-10 md:grid-cols-[190px_1fr] md:gap-[87px]">
+          <div>
+            <MagicImageIcon className="size-8 text-white" />
+            <h2 className="mt-4 text-[24px] font-medium leading-[1.25] text-white md:text-[28px]" style={sans}>Initial Iterations</h2>
+            <p className="mt-6 text-[16px] leading-[1.3] text-[#bcbcbc] md:text-[18px]" style={sans}>
+              The Iteration 1 was done and later ran with engineers, extensive Gen AI for image users, and with the
+              official Canva team as well
             </p>
-            <Quote author="Avid Gen AI user">
-              I might also want to keep editing on it till I am happy with the generated image.
-            </Quote>
-          </Prose>
-          <Wide className="mt-4">
-            <BeforeAfter
-              before={{
-                src: `${A}/ji1aPo7ApFs3GPoc3xrTu6Xjo.png`,
-                alt: "Before — continue chat",
-                width: 512,
-                height: 534,
-              }}
-              after={{
-                src: `${A}/j7h2esm84Y2ycHxrOcjsSplnBA.png`,
-                alt: "After — continue chat",
-                width: 512,
-                height: 539,
-              }}
-              bg="#f0f0f0"
-            />
-          </Wide>
+          </div>
+          <Img src={`${A}/b0YCEal0hXWycsdJ5AwDLeAHDyk.png`} alt="Iteration 1: drag & drop to add to design, add an image states, loading" className="w-full" />
+        </div>
+      </section>
 
-          <Prose className="mt-12">
-            <p className="cs-fg mb-3 text-[15px] font-medium">
-              Refine &apos;adding image&apos; into the AI chat interaction
-            </p>
-            <Quote author="Sr. Designer">
-              Users might want to add images from the canvas to the AI chat in minimum clicks as
-              part of the workflow — refine it a bit.
-            </Quote>
-          </Prose>
-          <Wide className="mt-4 flex flex-col gap-4">
-            <Figure
-              src={`${A}/FkGDS34cD6h2t2AtmR0eWrBrHY.png`}
-              alt="Refined add-image interaction"
-              width={3538}
-              height={2362}
-            />
-            <Figure
-              src={`${A}/TpMw4XPHNSCSIa4wCXfeLymTU8.png`}
-              alt="Add-image interaction detail"
-              width={2425}
-              height={3622}
-            />
-          </Wide>
+      {/* ── Feedback-driven enhancements (light) ── */}
+      <section className="bg-[#f5f5f5] px-5 py-24 md:py-32">
+        <h2 className="flex items-center justify-center gap-4 text-center text-[24px] font-semibold text-[#343434] md:text-[28px]" style={sans}>
+          <span style={{ color: PURPLE }}><ChatIcon className="size-10 shrink-0" /></span>
+          <span>Feedback-Driven Design Enhancements</span>
+        </h2>
 
-          <Prose className="mt-12">
-            <p className="cs-fg mb-3 text-[15px] font-medium">Enhanced &amp; refined verbiage</p>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="cs-card rounded-xl border p-4">
-                <span className="mono cs-dim text-[11px] uppercase tracking-[0.14em]">Before</span>
-                <p className="cs-fg mt-2 text-[15px]">✨ Using AI magic...</p>
+        <div className="mx-auto mt-14 flex max-w-[930px] flex-col gap-6">
+          {[
+            {
+              title: "User would likely want to replace selected image too",
+              quote: "“I want to replace my current image with new image, especially when I use remove bg type functions\"",
+              before: { src: `${A}/gxhugzIDzblkaSSC4Yr0jzjCapA.jpg`, alt: "Before: a single Add to design button" },
+              after: { src: `${A}/63XHnCDqth8cT07mS4K5eFUZM6w.jpg`, alt: "After: Add as New Image, or Replace Selected Image" },
+            },
+            {
+              title: "Continue chat with generated image",
+              quote: "\"I might also want to keep on editing on it till I am happy with the generated image\"",
+              before: { src: `${A}/ji1aPo7ApFs3GPoc3xrTu6Xjo.png`, alt: "Before: generated image with Add to design" },
+              after: { src: `${A}/j7h2esm84Y2ycHxrOcjsSplnBA.png`, alt: "After: Use as reference image, Add as New Image, Replace Selected Image" },
+            },
+          ].map((c) => (
+            <article key={c.title} className="grid items-center gap-6 rounded-2xl bg-white p-4 shadow-[0_2px_12px_rgba(0,0,0,0.04)] md:grid-cols-[1fr_524px] md:p-4 md:pl-8">
+              <div className="flex flex-col py-4">
+                <h3 className="mb-10 text-[22px] font-semibold leading-[1.3] text-black md:text-[24px]" style={sans}>{c.title}</h3>
+                <Quote who="💬 Avid Gen AI user" pill="purple">{c.quote}</Quote>
               </div>
-              <div
-                className="rounded-xl border p-4"
-                style={{
-                  borderColor: "color-mix(in srgb, var(--accent) 30%, transparent)",
-                  background: "color-mix(in srgb, var(--accent) 6%, transparent)",
-                }}
-              >
-                <span className="mono cs-accent text-[11px] uppercase tracking-[0.14em]">
-                  ⭐ After
-                </span>
-                <p className="cs-fg mt-2 text-[15px]">✨ Using AI glow up…</p>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Panel label="before"><Img src={c.before.src} alt={c.before.alt} className="w-full max-w-[214px]" /></Panel>
+                <Panel label="after" after><Img src={c.after.src} alt={c.after.alt} className="w-full max-w-[214px]" /></Panel>
               </div>
-            </div>
-            <div className="mt-4">
-              <Quote author="Canva team">
-                Need to be careful with verbiage — let me help you out. Let&apos;s replace
-                &quot;…&quot; with &quot;…&quot;, like use &apos;magic&apos; only in native apps.
-              </Quote>
-            </div>
-          </Prose>
-        </div>
-      </Section>
+            </article>
+          ))}
 
-      {/* ── Edge cases / Errors + prompt engineering (DARK) ── */}
-      <Section tone="dark" className="dot-grid">
-        <div className="py-16 md:py-24">
-          <Prose>
-            <Kicker>Edge case scenarios / Errors</Kicker>
-            <H2>Biggest challenge with AI, uff.</H2>
-            <div className="mt-5">
-              <Body>
-                Making sure we gracefully fail when things go wrong — and help the user bounce back
-                as fast as they can.
-              </Body>
-            </div>
-            <Steps
-              items={[
-                { n: "1", text: "Tell what went wrong." },
-                { n: "2", text: "Tell what they can do to rectify it." },
-                {
-                  n: "3",
-                  text:
-                    "Understand what the model is capable of identifying as an error or wrong prompt.",
-                },
-              ]}
-            />
-          </Prose>
-          <Wide className="mt-6 flex flex-col gap-4">
-            <Figure
-              src={`${A}/QwMVcZ5bLk8zkrTTD2uWx5azbIo.png`}
-              alt="Error handling design"
-              width={836}
-              height={916}
-            />
-            <Figure
-              src={`${A}/dnE6HCwvA0TQ4XQ1VBYVsbiqU.png`}
-              alt="Error handling design detail"
-              width={548}
-              height={616}
-            />
-          </Wide>
-          <Prose className="mt-8">
-            <p className="cs-fg text-[15px] font-medium">
-              Help users recognize, diagnose, and recover from errors
-            </p>
-            <p className="cs-muted mt-2 text-[14px]">
-              e.g. failing to attach an image / attaching too many images.
-            </p>
-          </Prose>
+          <div className="grid gap-3 md:grid-cols-2">
+            {/* refine adding image */}
+            <article className="flex flex-col rounded-2xl bg-white p-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] md:p-2.5">
+              <h3 className="px-2.5 pb-6 pt-5 text-[22px] font-semibold leading-[1.3] text-black md:text-[24px]" style={sans}>
+                Refine &lsquo;adding image&rsquo; into AI chat interaction
+              </h3>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Panel label="before" top>
+                  <MiniCard title="Add an image">
+                    <div className="flex gap-1.5 pt-1"><Thumb src={`${A}/FkGDS34cD6h2t2AtmR0eWrBrHY.png`} /><Thumb src={`${A}/TpMw4XPHNSCSIa4wCXfeLymTU8.png`} /></div>
+                    <span className="flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-medium text-white" style={{ background: PURPLE }}>+ Add selected image</span>
+                    <Uploads />
+                  </MiniCard>
+                </Panel>
+                <Panel label="after" after top>
+                  <MiniCard title="Add reference image">
+                    <div className="pt-1"><Thumb src={`${A}/RoJ4QIMXsB7vR7mTZD8tCOsfR4.jpg`} /></div>
+                    <p className="pt-2 text-center text-[10px] text-[#0e1318]">Select an image in the canvas, or</p>
+                    <Uploads />
+                  </MiniCard>
+                </Panel>
+              </div>
+              <div className="flex flex-col px-2.5 pb-4 pt-10">
+                <Quote who="Sr. Designer  💬" pill="black">
+                  &quot;Users might want to add images from the canvas to the AI chat in min. clicks part of the workflow, refine it a bit &quot;
+                </Quote>
+              </div>
+            </article>
 
-          <div className="mt-16 md:mt-20">
-            <Prose>
-              <Kicker>Little bit of Prompt Engineering</Kicker>
-              <Body>
-                While decoding edge-case scenarios we had to play with the AI models directly to
-                understand how they react to different prompts — to nudge user behaviour
-                appropriately.
-              </Body>
-            </Prose>
-            <Wide className="mt-6">
-              <Figure
-                src={`${A}/5o1NYfPTYctXU7wHBtYLujm14.png`}
-                alt="Prompt engineering exploration"
-                width={1548}
-                height={794}
-              />
-            </Wide>
+            {/* verbiage */}
+            <article className="flex flex-col rounded-2xl bg-white p-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)] md:p-2.5">
+              <h3 className="px-2.5 pb-6 pt-5 text-[22px] font-semibold leading-[1.3] text-black md:text-[24px]" style={sans}>
+                Enhanced &amp; refined
+                <br />
+                verbiage
+              </h3>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Panel label="before" top><Loading text="✨ Using AI magic..." /></Panel>
+                <Panel label="after" after top><Loading text="✨ using AI glow up…" /></Panel>
+              </div>
+              <div className="flex flex-col px-2.5 pb-4 pt-10">
+                <Quote who="Canva team  💬" pill="gradient">
+                  &quot;Need to be careful with verbiage, let me help you out, lets replace &ldquo;...&rdquo; with &ldquo;...&rdquo;
+                  <br />
+                  like use &lsquo;magic&rsquo; only in native apps&quot;
+                </Quote>
+              </div>
+            </article>
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* ── Key learnings (LIGHT) ── */}
-      <Section tone="light">
-        <div className="py-16 md:py-24">
-          <Prose>
-            <Kicker>Key learnings &amp; takeaways</Kicker>
-            <div className="flex flex-col gap-4">
-              <Body>
-                It taught me how to be versatile and adaptable to new technologies, and how to
-                partner with tech and product teams to understand the nuances of emerging
-                technologies.
-              </Body>
-              <Body>
-                This project proved a testament to my fast learning abilities and how I thrive in
-                new creative environments — to put the user first in spite of whatever comes.
-              </Body>
-              <Body>
-                It taught me a lot about how to work alongside LLM models, examples of how they
-                behave, and how to understand their core more efficiently.
-              </Body>
+      {/* ── Edge cases + prompt engineering (dark) ── */}
+      <section className={`${DARK} px-5 py-24 md:py-32`}>
+        <div className="mx-auto grid max-w-[1012px] items-start gap-12 md:grid-cols-[326px_1fr] md:gap-[86px]">
+          <div>
+            <MagicImageIcon className="size-8 text-white" />
+            <h2 className="mt-4 text-[24px] font-medium leading-[1.25] text-white md:text-[28px]" style={sans}>
+              Edge case scenarios / Errors
+            </h2>
+            <span className="mt-5 inline-block whitespace-nowrap rounded-full bg-[#3a3a3a] px-4 py-2 text-[14px] text-white" style={mono}>
+              Biggest challenge with AI, uff.
+            </span>
+            <p className="mt-5 text-[12px] leading-[1.3] text-[#bcbcbc]" style={sans}>
+              Making sure we gracefully fail when things go wrong and help the user to bounce back as fast as they can
+            </p>
+            <ol className="mt-8 flex flex-col gap-3">
+              {["Tell what went wrong", "Tell what they can do to rectify it", "Understand what the model is capable of identifying as an error or wrong prompt"].map((t, i) => (
+                <li key={t} className="flex items-center gap-3 text-[16px] leading-[1.3] text-white" style={sans}>
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold text-[#eaeaea]" style={{ background: PURPLE }}>
+                    {i + 1}
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <div className="grid grid-cols-2 gap-4">
+              <Img src={`${A}/QwMVcZ5bLk8zkrTTD2uWx5azbIo.png`} alt="Error: multiple images attached — choose which one to edit" className="w-full rounded-2xl" />
+              <Img src={`${A}/dnE6HCwvA0TQ4XQ1VBYVsbiqU.png`} alt="Error: no image attached — upload the corresponding image" className="w-full rounded-2xl" />
             </div>
-          </Prose>
+            <p className="mt-10 text-center text-[15px] text-white md:text-[16px]" style={sans}>
+              Help Users Recognize, Diagnose, and Recover from Errors
+            </p>
+            <p className="text-center text-[15px] text-[#a8a8a8] md:text-[16px]" style={sans}>eg. Failing to attach image / attaching many images</p>
+          </div>
         </div>
-      </Section>
+
+        {/* prompt engineering */}
+        <div className="mx-auto mt-28 grid max-w-[1078px] items-center gap-10 rounded-[40px] bg-gradient-to-b from-[#454545] to-[#383838] px-8 py-16 md:grid-cols-[260px_1fr] md:gap-16 md:px-[136px] md:py-[120px]">
+          <div>
+            <FeatherIcon className="size-8 text-white" />
+            <h2 className="mt-4 text-[24px] font-medium leading-[1.25] text-white md:text-[28px]" style={sans}>
+              Little bit of Prompt engineering
+            </h2>
+            <p className="mt-6 text-[16px] leading-[1.3] text-[#bcbcbc] md:text-[18px]" style={sans}>
+              While decoding edge case scenarios we had to play with the AI models directly to understand how it reacts
+              to different prompts, to nudge user behaviour appropriately.
+            </p>
+          </div>
+          <Img src={`${A}/5o1NYfPTYctXU7wHBtYLujm14.png`} alt="Testing prompts against the models: gibberish input, replace the car with a bike, API logs" className="w-full" />
+        </div>
+      </section>
+
+      {/* ── Key learnings (white) ── */}
+      <section className="bg-white px-5 py-24 md:py-32">
+        <div className="mx-auto max-w-[888px]">
+          <SplitRow title="Key learnings & takeaways" accent>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-[45px]">
+              {[
+                "It taught me how to be versatile and adaptable to new technologies and how to partner with tech and product teams to understand the nuances of emerging technologies.",
+                "This project proved as a testament to my fast learning abilities and how I thrive in new creative environments. To put the user first in spite of whatever comes.",
+                "Taught me a lot about how to work alongside LLM models, examples of how they behave, and to understand its core more efficiently.",
+              ].map((t) => (
+                <p key={t} className="text-[14px] leading-[1.3] text-[#636363]" style={sans}>{t}</p>
+              ))}
+            </div>
+          </SplitRow>
+        </div>
+      </section>
+
+      {/* ── Full prototype (dark) ── */}
+      <section className={`${DARK} px-5 py-24 md:py-28`}>
+        <div className="mx-auto max-w-[936px]">
+          <p className="text-center text-[20px] text-white md:text-[24px]" style={sans}>View full Prototype</p>
+          <div className="mt-8 overflow-hidden rounded-2xl">
+            <Video src={`${A}/ZS4hZtNfD8aI0bexQdADzkVZlT4.mp4`} />
+          </div>
+          <div className="mt-28"><Presented /></div>
+          <div className="mt-28"><Colours /></div>
+        </div>
+      </section>
 
       <CaseFooter
         next={{
           href: "/work/target",
           kicker: "Target Retail · Growth Design",
-          title:
-            "Could a few user-generated content photos/videos boost trust, clicks, and revenue?",
+          title: "Could a few user-generated content photos/videos boost trust, clicks, and revenue?",
         }}
       />
     </div>
