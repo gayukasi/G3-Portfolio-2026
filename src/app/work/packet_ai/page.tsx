@@ -618,6 +618,30 @@ export default function PacketCase() {
             The small deploy-flow choices that make the one-click path actually feel effortless.
           </p>
           <DeployNuances />
+
+          {/* the result — the one number that matters */}
+          <div className="mt-16 overflow-hidden rounded-2xl border border-white/[0.07] bg-[#17171a] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] md:mt-20 md:p-9">
+            <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#9d92f5]" style={mono}>
+              The result
+            </p>
+            <p className="mt-4 max-w-[640px] text-balance text-[22px] font-medium leading-[1.3] tracking-[-0.01em] text-white md:text-[27px]" style={dm}>
+              Time to a running instance dropped ~80% &mdash; five clicks down to one.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-x-10 gap-y-5">
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[34px] font-semibold tracking-[-0.02em] text-white md:text-[40px]" style={dm}>5</span>
+                  <span className="text-white/35" aria-hidden>&rarr;</span>
+                  <span className="text-[34px] font-semibold tracking-[-0.02em] text-[#8f84f2] md:text-[40px]" style={dm}>1</span>
+                </div>
+                <p className="cs-soft mt-1.5 text-[13px]">clicks to deploy</p>
+              </div>
+              <div>
+                <div className="text-[34px] font-semibold tracking-[-0.02em] text-[#8f84f2] md:text-[40px]" style={dm}>~80%</div>
+                <p className="cs-soft mt-1.5 text-[13px]">fewer steps to first instance</p>
+              </div>
+            </div>
+          </div>
         </Wide>
       </Section>
 
