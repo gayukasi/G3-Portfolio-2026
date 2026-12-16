@@ -87,6 +87,18 @@ export default function RootLayout({
       <body className="bg-[#0b0b0c] text-white antialiased" suppressHydrationWarning>
         {/* restore a collapsed case-study rail before paint (no flash) */}
         <Script id="rail-boot" strategy="beforeInteractive">{RAIL_BOOT}</Script>
+        {/* Inflight review widget — preview deploys only, never the public gayakasi.com */}
+        <Script id="inflight-widget" strategy="afterInteractive">{`
+          (function () {
+            var h = location.hostname;
+            if (h === "gayakasi.com" || h === "www.gayakasi.com") return;
+            var s = document.createElement("script");
+            s.src = "https://inflight.co/widget.js";
+            s.setAttribute("data-org", "typ7d8e6");
+            s.async = true;
+            document.head.appendChild(s);
+          })();
+        `}</Script>
         {children}
       </body>
     </html>
