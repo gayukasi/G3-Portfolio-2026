@@ -21,6 +21,13 @@ const SECTIONS = [
 
 const STEP = 29; // row height (20px) + gap (9px)
 const TOOLS: LogoName[] = ["claude", "figma", "atlassian", "figjam", "git"];
+const TOOL_LABEL: Partial<Record<LogoName, string>> = {
+  figma: "Figma MCP",
+  figjam: "FigJam",
+  claude: "Claude Code",
+  git: "Git",
+  atlassian: "Atlassian MCP",
+};
 
 /* Constant left rail — case title, scroll-spy nav, and a "what I did" summary. */
 export default function MeshSideNav() {
@@ -126,7 +133,9 @@ export default function MeshSideNav() {
           {TOOLS.map((t, i) => (
             <span
               key={t}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_2px_4px_rgba(0,0,0,0.08)]"
+              title={TOOL_LABEL[t]}
+              aria-label={TOOL_LABEL[t]}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_2px_4px_rgba(0,0,0,0.08)] transition-transform hover:z-20 hover:-translate-y-0.5"
               style={{ marginLeft: i === 0 ? 0 : -9, zIndex: 10 - i }}
             >
               <BrandLogo name={t} h={18} />

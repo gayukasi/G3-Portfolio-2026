@@ -540,13 +540,14 @@ export default function WireframeJam() {
         </div>
 
         {/* scrubber */}
-        <div className="mx-auto mt-4 flex max-w-[520px] items-stretch gap-1.5">
+        <p style={mono} className="mx-auto mt-4 max-w-[520px] px-1 text-[10px] uppercase tracking-[0.12em] text-[#a3a4a9]">Tap a version to jump →</p>
+        <div className="mx-auto mt-1.5 flex max-w-[520px] items-stretch gap-1.5">
           {marks.map((m, i) => {
             const end = i < marks.length - 1 ? marks[i + 1].at : DUR.length;
             const total = DUR.slice(m.at, end).reduce((a, b) => a + b, 0);
             const elapsed = DUR.slice(m.at, Math.max(m.at, p)).reduce((a, b) => a + b, 0);
             return (
-              <button key={m.l} onClick={() => go(m.at)} className="group flex flex-1 flex-col gap-1.5 rounded-lg px-1 py-1 text-left" aria-label={`Show ${m.l}`}>
+              <button key={m.l} onClick={() => go(m.at)} className="group flex flex-1 cursor-pointer flex-col gap-1.5 rounded-lg px-1 py-1.5 text-left transition-colors hover:bg-black/[0.05]" aria-label={`Show ${m.l}`}>
                 <span className="relative block h-[3px] overflow-hidden rounded-full bg-black/10">
                   {i < activeMark ? <span className="absolute inset-0 bg-[#16a34a]" /> : null}
                   {i === activeMark ? (

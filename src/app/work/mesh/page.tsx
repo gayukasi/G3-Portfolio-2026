@@ -26,6 +26,14 @@ const META = [
   { k: "Tools", v: "Figma MCP · FigJam · Claude Code · Git · Atlassian MCP", stack: true },
 ];
 
+const TOOL_LABEL: Partial<Record<LogoName, string>> = {
+  figma: "Figma MCP",
+  figjam: "FigJam",
+  claude: "Claude Code",
+  git: "Git",
+  atlassian: "Atlassian MCP",
+};
+
 function ToolStack() {
   const tools: LogoName[] = ["figma", "figjam", "claude", "git", "atlassian"];
   return (
@@ -33,7 +41,9 @@ function ToolStack() {
       {tools.map((t, i) => (
         <span
           key={t}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+          title={TOOL_LABEL[t]}
+          aria-label={TOOL_LABEL[t]}
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-transform hover:z-20 hover:-translate-y-0.5"
           style={{ marginLeft: i === 0 ? 0 : -8, zIndex: 10 - i }}
         >
           <BrandLogo name={t} h={18} />
@@ -85,8 +95,8 @@ function PersonaCard({ role, desc, avatar, foot, items }: { role: string; desc: 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img loading="lazy" decoding="async" src={`${A}/icons/${avatar}`} alt="" className="h-12 w-12 shrink-0 object-contain" />
         <div>
-          <p style={mono} className="text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">{role}</p>
-          <p className="mt-0.5 text-[13px] leading-[1.45] text-[#6b6c73]">{desc}</p>
+          <p style={grotesk} className="text-[18px] font-semibold leading-none tracking-[-0.01em] text-[#16181d] md:text-[20px]">{role}</p>
+          <p className="mt-1 text-[13px] leading-[1.45] text-[#6b6c73]">{desc}</p>
         </div>
       </div>
       {/* the pain — headline */}
@@ -99,7 +109,7 @@ function PersonaCard({ role, desc, avatar, foot, items }: { role: string; desc: 
             <span className="flex h-10 w-10 items-end justify-start">
               <img loading="lazy" decoding="async" src={`${A}/icons/${it.icon}`} alt="" className={`max-h-10 max-w-10 object-contain object-left-bottom ${it.icon.endsWith(".svg") ? "h-11 w-11 -mb-1 -ml-1" : ""}`} />
             </span>
-            <span className="text-[13px] leading-[1.45] text-[#3a3b42]">{it.label}</span>
+            <span className="text-[13px] leading-[1.45] text-[#3a3b42] [text-wrap:balance]">{it.label}</span>
           </div>
         ))}
       </div>
@@ -166,7 +176,12 @@ export default function MeshCase() {
               {META.map((m) => <MetaItem key={m.k} {...m} />)}
             </div>
           </div>
-          <div className="flex flex-col rounded-2xl border border-white/60 bg-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_-10px_rgba(16,24,40,0.18)] backdrop-blur-xl backdrop-saturate-150 p-5">
+          <a
+            href="https://hosted.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col rounded-2xl border border-white/60 bg-white/20 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_10px_30px_-10px_rgba(16,24,40,0.18)] backdrop-blur-xl backdrop-saturate-150 transition duration-200 hover:-translate-y-0.5 hover:border-white/80 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_40px_-12px_rgba(16,24,40,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16a34a]/50"
+          >
             <div className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img loading="lazy" decoding="async" src={`${A}/hostedai-worldmap-sm.webp`} alt="hosted.ai global network" className="h-[150px] w-full rounded-lg object-cover mix-blend-multiply" />
@@ -181,7 +196,11 @@ export default function MeshCase() {
             <p style={dm} className="mt-2 text-[10.5px] leading-[1.4] text-black/60">
               Hosted.ai’s GPU-as-a-service uses virtualization / orchestration on GPUs for cloud service providers to make the best profits.
             </p>
-          </div>
+            <span style={mono} className="mt-3 inline-flex items-center gap-1 text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#16a34a] opacity-70 transition-opacity group-hover:opacity-100">
+              Visit hosted.ai
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+            </span>
+          </a>
         </div>
         </div>
         </ScrollRise>
@@ -359,7 +378,7 @@ export default function MeshCase() {
         <div className="mx-auto mt-10 max-w-[1100px]">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {/* LEFT — tiers (tall card: animation fills top, copy below) */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_28px_-8px_rgba(16,24,40,0.12)]">
+            <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.09] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_14px_34px_-10px_rgba(16,24,40,0.18)]">
               {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <LazyVideo
                 className="block w-full"
@@ -387,7 +406,7 @@ export default function MeshCase() {
             {/* RIGHT — supplier trust + grace period (animation beside copy) */}
             <div className="flex flex-col gap-5">
               {/* supplier transparency */}
-              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_28px_-8px_rgba(16,24,40,0.12)] sm:flex-row">
+              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.09] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_14px_34px_-10px_rgba(16,24,40,0.18)] sm:flex-row">
                 <div className="flex w-full items-center justify-center overflow-hidden sm:w-[65%]" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
@@ -415,7 +434,7 @@ export default function MeshCase() {
               </div>
 
               {/* grace period / edge cases */}
-              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_28px_-8px_rgba(16,24,40,0.12)] sm:flex-row">
+              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-black/[0.09] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_14px_34px_-10px_rgba(16,24,40,0.18)] sm:flex-row">
                 <div className="flex w-full items-center justify-center overflow-hidden p-5 sm:w-[65%] md:p-6" style={{ background: "linear-gradient(#eef1f7, #e9edf2)" }}>
                   {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                   <LazyVideo
