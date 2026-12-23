@@ -81,7 +81,7 @@ export default function SiteFooter({
         >
           <div className="flex flex-col gap-[6px]">
             <dt className={label}>Gayathri is open to</dt>
-            <dd className={value}>AI-native product builder / designer roles</dd>
+            <dd className={value}>AI-native product designer &amp; builder roles</dd>
           </div>
           <div className="flex flex-col gap-[6px]">
             <dt className={label}>She&apos;s based in</dt>

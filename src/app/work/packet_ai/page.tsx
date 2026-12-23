@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import NextCase from "../NextCase";
 import type { CSSProperties, ReactNode } from "react";
 import SiteHeader from "../../SiteHeader";
 import ComputeEvolution from "./ComputeEvolution";
@@ -919,6 +920,8 @@ export default function PacketCase() {
           </div>
         </div>
       </section>
+
+      <NextCase to="mesh" />
 
       {/* just a way back home */}
       <footer className="border-t border-white/10 bg-[#0e0e10] py-10">

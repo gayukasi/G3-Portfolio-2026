@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import NextCase from "../NextCase";
 import Link from "next/link";
 import SiteHeader from "../../SiteHeader";
 import MeshSideNav from "./MeshSideNav";
@@ -576,6 +577,8 @@ export default function MeshCase() {
           </div>
         </div>
       </section>
+
+      <NextCase to="packet" />
 
       {/* just a way back home */}
       <footer className="border-t border-white/10 bg-[#0e0e10] py-10">
