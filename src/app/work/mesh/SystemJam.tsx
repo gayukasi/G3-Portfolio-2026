@@ -132,7 +132,7 @@ export default function SystemJam() {
   };
 
   return (
-    <div ref={root} className="relative left-1/2 mt-6 w-screen -translate-x-1/2 px-3 sm:px-6 lg:px-10">
+    <div ref={root} className="relative left-1/2 mt-6 w-[calc(100vw-var(--rail,0px))] -translate-x-1/2 px-3 sm:px-6 lg:px-10">
       <style>{`
         @keyframes sj-pop { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
         @keyframes sj-in { from { opacity: 0; transform: scale(.94); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }

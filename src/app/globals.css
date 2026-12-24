@@ -294,8 +294,8 @@ html:has(.gate-open) { overflow: hidden; }
 .rail-nav { transition: transform 0.3s ease; }
 html[data-rail="closed"] .rail-nav { transform: translateX(-100%); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
 @media (min-width: 1280px) {
-  .rail-pad { padding-left: 288px; transition: padding-left 0.3s ease; }
-  html[data-rail="closed"] .rail-pad { padding-left: 0; }
+  .rail-pad { --rail: 288px; padding-left: var(--rail); transition: padding-left 0.3s ease; } /* --rail: full-bleed children subtract it from 100vw */
+  html[data-rail="closed"] .rail-pad { --rail: 0px; }
   html[data-rail="closed"] .rail-reopen { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) {

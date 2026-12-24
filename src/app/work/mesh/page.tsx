@@ -7,7 +7,9 @@ import MeshGlobe from "./MeshGlobe";
 import LazyVideo from "../../LazyVideo";
 import ScrollRise from "./ScrollRise";
 import MarketplaceShowcase from "./MarketplaceShowcase";
-import ProcessFlow, { BrandLogo, type LogoName } from "./ProcessFlow";
+import ProcessFlow from "./ProcessFlow";
+import ToolStack from "./ToolStack";
+import HostingerLogo from "./HostingerLogo";
 
 const dm = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
 const grotesk = { fontFamily: "var(--font-instrument-sans), sans-serif" } as React.CSSProperties;
@@ -23,42 +25,15 @@ export const metadata: Metadata = {
 const META = [
   { k: "My role", v: "Sole Product Design · Frontend · QA · Research" },
   { k: "Team", v: "VP of Engineering, Product Manager, Reviewed by CTO" },
-  { k: "Timeline", v: "Jan – Mar 2026", chip: "10 weeks" },
+  { k: "Timeline", v: "Jan – Mar 2026", chip: "10 weeks", customer: true },
   { k: "Tools", v: "Figma MCP · FigJam · Claude Code · Git · Atlassian MCP", stack: true },
 ];
 
-const TOOL_LABEL: Partial<Record<LogoName, string>> = {
-  figma: "Figma MCP",
-  figjam: "FigJam",
-  claude: "Claude Code",
-  git: "Git",
-  atlassian: "Atlassian MCP",
-};
-
-function ToolStack() {
-  const tools: LogoName[] = ["figma", "figjam", "claude", "git", "atlassian"];
-  return (
-    <div className="mt-3 flex items-center">
-      {tools.map((t, i) => (
-        <span
-          key={t}
-          title={TOOL_LABEL[t]}
-          aria-label={TOOL_LABEL[t]}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-transform hover:z-20 hover:-translate-y-0.5"
-          style={{ marginLeft: i === 0 ? 0 : -8, zIndex: 10 - i }}
-        >
-          <BrandLogo name={t} h={18} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 const LESSONS = [
-  { n: "01", t: "System before detail", b: "Piece-by-piece prompting without the full picture of personas and flows made local solutions that clashed. Treat the first prompt like an architecture brief." },
-  { n: "02", t: "Multi-persona is a systems problem", b: "The supplier / buyer split only surfaced once everything connected — it should have been a day-one constraint." },
-  { n: "03", t: "Language precision matters", b: "“Inspiration” and “use as-is” mean different things to a model. Ask it what’s wrong with the prompt instead of retrying." },
-  { n: "04", t: "Keeping up is a skill", b: "New capabilities dropped mid-project. Adapting your process in real time is now core design work." },
+  { n: "01", t: "I prompted in pieces, and the pieces clashed", b: "Without the full picture of personas and flows, every local fix fought the next one. Now the first prompt is an architecture brief." },
+  { n: "02", t: "Two sides should have been a day-one constraint", b: "The supplier / buyer split only surfaced once everything connected. It's a systems problem, not a screen problem." },
+  { n: "03", t: "The model took my words literally", b: "“Inspiration” and “use as-is” mean different things to a model. Asking what's wrong with the prompt beat retrying it." },
+  { n: "04", t: "The tools changed mid-project, so I did too", b: "Figma MCP landed halfway through. Adapting my process in real time became core design work." },
 ];
 
 /* Line icons for the lessons (white stroke on a black tile) */
@@ -73,17 +48,47 @@ const LESSON_ICONS: Record<string, React.ReactNode> = {
   "04": <><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></>,
 };
 
-function MetaItem({ k, v, chip, stack }: { k: string; v: string; chip?: string; stack?: boolean }) {
+function HostingerLink({ h, className = "" }: { h: number; className?: string }) {
+  return (
+    <a
+      href="https://www.hostinger.com/in/gpu-hosting"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hostinger GPU hosting (opens in a new tab)"
+      className={`group/host inline-flex items-center gap-2 ${className}`}
+    >
+      <HostingerLogo h={h} />
+      <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-50 transition-[opacity,transform] duration-150 group-hover/host:-translate-y-0.5 group-hover/host:translate-x-0.5 group-hover/host:opacity-100">
+        <path d="M7 17 17 7" />
+        <path d="M7 7h10v10" />
+      </svg>
+    </a>
+  );
+}
+
+function MetaItem({ k, v, chip, stack, customer }: { k: string; v: string; chip?: string; stack?: boolean; customer?: boolean }) {
   return (
     <div>
       <p style={mono} className="text-[11.5px] font-medium uppercase tracking-[0.14em] text-black/50">{k}</p>
-      <p style={grotesk} className="mt-2.5 text-[15px] font-medium leading-[1.5] text-[#16181d]">{v}</p>
-      {chip ? (
-        <span className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] text-black/70">
-          {chip}
-        </span>
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+        <p style={grotesk} className="text-[15px] font-medium leading-[1.5] text-[#16181d]">{v}</p>
+        {chip ? (
+          <span style={grotesk} className="inline-flex h-[22px] items-center gap-1.5 whitespace-nowrap rounded-full border border-black/10 bg-black/[0.04] px-2.5 text-[12.5px] font-medium leading-none text-black/70">
+            <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            {chip}
+          </span>
+        ) : null}
+      </div>
+      {customer ? (
+        <div className="mt-6 sm:mt-10">
+          <p style={mono} className="text-[11.5px] font-medium uppercase tracking-[0.14em] text-black/50">Notable customer</p>
+          <HostingerLink h={28} className="mt-3 text-[#16181d]" />
+        </div>
       ) : null}
-      {stack ? <ToolStack /> : null}
+      {stack ? <ToolStack tools={["figma", "figjam", "claude", "git", "atlassian"]} className="mt-3" /> : null}
     </div>
   );
 }
@@ -141,7 +146,7 @@ export default function MeshCase() {
       <MeshSideNav />
 
       {/* content column — offset right of the constant left rail at xl+ */}
-      <div className="rail-pad">
+      <div className="rail-pad overflow-x-clip">
 
       {/* ── Hero — globe banner (full-bleed) ── */}
       <section id="top" className="mesh-hero w-full">
@@ -158,7 +163,7 @@ export default function MeshCase() {
                   0&nbsp;<span className="font-bold text-[#16a34a]">→</span>&nbsp;1 • B2B Marketplace, AI Infra • MCP-driven build
                 </p>
                 <p style={dm} className="mt-5 max-w-[400px] text-[15px] leading-[1.6] text-[#444]">
-                  GPU Marketplace built for CloudFest 2026, making revenue right away with 350+ signups.
+                  I was the only designer on a team of four. Ten weeks later, V1 was live at CloudFest 2026 and earning from day one.
                 </p>
               </div>
             </div>
@@ -239,7 +244,7 @@ export default function MeshCase() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img loading="lazy" decoding="async" src={`${A}/cloudfest-logo.png`} alt="CloudFest" className="h-11 w-auto shrink-0 self-start sm:self-auto" style={{ filter: "brightness(0) invert(1)" }} />
               <p style={dm} className="max-w-[340px] text-[18px] font-medium leading-[1.4] text-white">
-                Our V1 hit the floor at the prestigious CloudFest conference in Germany.
+                Ten weeks in, V1 was live on the floor at CloudFest in Germany.
               </p>
             </div>
             <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
@@ -256,6 +261,10 @@ export default function MeshCase() {
                   <p className="mt-2 max-w-[180px] text-[12.5px] leading-[1.45] text-white/60">{s.l}</p>
                 </div>
               ))}
+            </div>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/10 pt-10">
+              <p style={mono} className="text-[11.5px] font-medium uppercase tracking-[0.14em] text-white/50">Notable customer</p>
+              <HostingerLink h={28} className="text-white" />
             </div>
           </div>
         </div>
@@ -310,7 +319,7 @@ export default function MeshCase() {
           <img loading="lazy" decoding="async" src={`${A}/icons/challenges-target.webp`} alt="" aria-hidden className="mx-auto mb-4 h-[45px] w-[45px] object-contain" />
           <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">The challenges &amp; constraints</p>
           <h2 style={grotesk} className="mt-4 text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-[#16181d] md:text-[34px]">
-            Lean team, short deadline, quickly changing AI-native flows.
+            Four people, ten weeks, and a way of working that was still being invented.
           </h2>
           <p className="mt-4 text-[13px] text-[#2f3037]">Did I mention we had just joined and were getting used to the industry &amp; project?</p>
         </div>
@@ -335,7 +344,7 @@ export default function MeshCase() {
           <img loading="lazy" decoding="async" src={`${A}/icons/process-gears.webp`} alt="" aria-hidden className="mx-auto mb-6 h-[112px] w-[112px] object-contain" />
           <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">A glimpse of the process</p>
           <h2 style={grotesk} className="mt-4 text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-[#16181d] md:text-[34px]">
-            An AI-native pipeline.
+            We figured out “AI-native” by doing it.
           </h2>
           <p className="mx-auto mt-5 max-w-[560px] text-[14px] leading-[1.7] text-[#55565d]">
             Where we were figuring out the definition of AI-native — a lot of experimentation and getting our hands dirty.
@@ -352,16 +361,24 @@ export default function MeshCase() {
         <div className="mx-auto max-w-[640px] text-center">
           <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">The Solution</p>
           <h2 style={grotesk} className="mt-4 text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-[#16181d] md:text-[34px]">
-            A B2B wholesale marketplace.
+            Put hosted.ai in the middle, and both sides get what they were missing.
           </h2>
-          <p className="mt-4 text-[15px] text-[#2f3037]">On-demand GPU compute for buyers, FIFO procurement for suppliers.</p>
+          <p className="mt-4 text-[15px] text-[#2f3037]">A B2B wholesale marketplace: on-demand GPU compute for buyers, FIFO procurement for suppliers.</p>
           <p className="mx-auto mt-5 max-w-[560px] text-[14px] leading-[1.7] text-[#55565d]">
             hosted.ai sits in the middle — central pricing, prepaid deposits, real-time metering, and weekly settlement.
             The same capacity serves a supplier’s own customers and Mesh buyers at once, first come, first served.
           </p>
         </div>
+
+        {/* for buyers — lead-in to the walkthrough */}
+        <div className="mx-auto mt-14 max-w-[1100px]">
+          <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">For buyers</p>
+          <h3 style={grotesk} className="mt-3 max-w-[620px] text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[24px]">
+            On-demand GPU, instead of $5M+ in capex and a 6–12 month wait.
+          </h3>
+        </div>
         {/* live marketplace walkthrough — the browse / procurement view */}
-        <div className="mx-auto mt-12 max-w-[1100px]">
+        <div className="mx-auto mt-6 max-w-[1100px]">
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <LazyVideo
             className="w-full rounded-xl border border-black/10 shadow-[0px_8px_30px_rgba(0,0,0,0.08)]"
@@ -375,8 +392,43 @@ export default function MeshCase() {
           />
         </div>
 
+        {/* for suppliers — the other half of the marketplace (text-only until a supplier-side clip exists) */}
+        <div className="mx-auto mt-16 max-w-[1100px]">
+          <p style={mono} className="text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#16a34a]">For suppliers</p>
+          <h3 style={grotesk} className="mt-3 max-w-[620px] text-[20px] font-medium leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[24px]">
+            Idle racks start earning, without giving up their own customers.
+          </h3>
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              {
+                t: "Publish a pool",
+                b: "List spare GPU capacity on Mesh and get paid when buyers consume it.",
+                icon: <><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24" /><polyline points="16 16 12 12 8 16" /><line x1="12" y1="12" x2="12" y2="21" /></>,
+              },
+              {
+                t: "Keep selling direct",
+                b: "Mesh is an extra revenue channel, not an exclusive one. The same capacity serves both, first come, first served.",
+                icon: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></>,
+              },
+              {
+                t: "Settled weekly",
+                b: "Central pricing and real-time metering, with payouts settled every week.",
+                icon: <><circle cx="12" cy="12" r="10" /><path d="M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5" /><path d="M12 6.5v1.5m0 8v1.5" /></>,
+              },
+            ].map((s) => (
+              <div key={s.t} className="rounded-2xl border border-black/[0.09] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_14px_34px_-10px_rgba(16,24,40,0.18)]">
+                <span className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a]/10 text-[#16a34a]" aria-hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{s.icon}</svg>
+                </span>
+                <h4 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">{s.t}</h4>
+                <p className="mt-2.5 text-[14px] leading-[1.6] text-[#55565d]">{s.b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* ── product-detail trailer: tiers · supplier trust · grace period ── */}
-        <div className="mx-auto mt-10 max-w-[1100px]">
+        <div className="mx-auto mt-16 max-w-[1100px]">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {/* LEFT — tiers (tall card: animation fills top, copy below) */}
             <div className="flex flex-col overflow-hidden rounded-2xl border border-black/[0.09] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_14px_34px_-10px_rgba(16,24,40,0.18)]">
@@ -395,7 +447,7 @@ export default function MeshCase() {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 9 4.5-9 4.5-9-4.5L12 2Z" /><path d="m3 12 9 4.5L21 12" /><path d="m3 17 9 4.5L21 17" /></svg>
                 </span>
                 <h4 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">
-                  Renamed Tier 1 / 2 / 3 into names that mean something
+                  “Tier 1, 2, 3” told buyers nothing. Premium, Standard and Agile do.
                 </h4>
                 <p className="mt-2.5 text-[14px] leading-[1.65] text-[#55565d]">
                   Premium, Standard, and Agile each name the sharing ratio and what the tier optimizes for — security, balance, or
@@ -425,11 +477,11 @@ export default function MeshCase() {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
                   </span>
                   <h4 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">
-                    Upfront about every supplier
+                    Buyers’ biggest fear: is this supplier trustworthy?
                   </h4>
                   <p className="mt-2.5 text-[14px] leading-[1.6] text-[#55565d]">
-                    Every pool shows verified identity, SLA-backed uptime, and 24/7 monitoring — so buyers can trust who they’re
-                    backing.
+                    So every pool shows verified identity, SLA-backed uptime, and 24/7 monitoring, enough to make an informed
+                    choice at a vital moment.
                   </p>
                 </div>
               </div>
@@ -453,10 +505,11 @@ export default function MeshCase() {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
                   </span>
                   <h4 style={grotesk} className="text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#16181d] md:text-[19px]">
-                    No one gets stranded
+                    What happens when a supplier pulls a pool?
                   </h4>
                   <p className="mt-2.5 text-[14px] leading-[1.6] text-[#55565d]">
-                    When a supplier pulls a pool, a 14-day countdown gives buyers time to move their workloads before it’s gone.
+                    Nothing breaks overnight. A 14-day countdown gives buyers time to move their workloads, without blocking the
+                    supplier.
                   </p>
                 </div>
               </div>

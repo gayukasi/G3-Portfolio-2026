@@ -418,7 +418,7 @@ export default function WireframeJam() {
   const isFinal = p === P_FINAL;
 
   return (
-    <div ref={root} className="relative left-1/2 mt-6 w-screen -translate-x-1/2 px-3 sm:px-6 lg:px-10">
+    <div ref={root} className="relative left-1/2 mt-6 w-[calc(100vw-var(--rail,0px))] -translate-x-1/2 px-3 sm:px-6 lg:px-10">
       <style>{`
         @keyframes wf-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
         @keyframes wf-morph { 0% { opacity: 0; filter: blur(6px); clip-path: inset(-10px 100% -10px -10px); } 100% { opacity: 1; filter: blur(0); clip-path: inset(-10px -10px -10px -10px); } }
