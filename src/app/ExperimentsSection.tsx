@@ -22,20 +22,8 @@ const CURSOR = (() => {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 22 22, pointer`;
 })();
 
-/* scroll runway, in viewport heights: the screen stays pinned for (RUNWAY - 1) */
-const RUNWAY = 2.6;
-/* share of the pinned scroll spent growing to full screen; the rest holds it there */
-const GROW = 0.42;
-/* starting height of the full-width band, as a share of the screen height */
-const START = 0.6;
-
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-
-/* Homepage "Experiments": its own black section. The clip starts as a full-width band, grows to fill the
-   screen as you scroll, holds there for a while, then the title and button follow below it.
-   Native scroll throughout (position: sticky), so nothing is hijacked. */
+/* Homepage "Experiments": its own black section. The clip fills the screen (full width, full height)
+   from the start, then the title and button follow below it. Plain native scroll, no pinning. */
 export default function ExperimentsSection() {
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -59,16 +47,8 @@ export default function ExperimentsSection() {
       fr.style.height = `${boxH}px`;
       // phones: the clip sits mid-screen, so pull the words up to meet it instead of leaving a black gap
       wd.style.marginTop = phone ? `${-(vh - boxH) / 2}px` : "";
-
-      // starting band: already edge to edge, just shorter; scrolling grows it to the full height
-      const tb0 = (boxH * (1 - START)) / 2;
-
-      const r = w.getBoundingClientRect();
-      const p = reduce ? 1 : ease(clamp(-r.top / (vh * (RUNWAY - 1) * GROW)));
-      const tb = mix(tb0, 0, p);
-      fr.style.clipPath = `inset(${tb}px 0px ${tb}px 0px)`;
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(render); };
+    const onResize = () => { if (!raf) raf = requestAnimationFrame(render); };
 
     // load + play only when near; pause when away
     const io = new IntersectionObserver(
@@ -86,13 +66,11 @@ export default function ExperimentsSection() {
     io.observe(w);
 
     render();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -100,9 +78,8 @@ export default function ExperimentsSection() {
 
   return (
     <section data-name="Experiments" className="relative z-[1] bg-[#0b0a09] text-white">
-      {/* pinned runway: the clip grows to full screen, then holds */}
-      <div ref={wrap} className="relative motion-reduce:!h-[100svh]" style={{ height: `${RUNWAY * 100}svh` }}>
-        <div ref={stage} className="sticky top-0 h-[100svh] w-full overflow-hidden">
+      <div ref={wrap} className="relative h-[100svh]">
+        <div ref={stage} className="relative h-[100svh] w-full overflow-hidden">
           <a
             href={MUSEUM.href}
             target="_blank"
@@ -110,7 +87,7 @@ export default function ExperimentsSection() {
             onClick={track("video")}
             aria-label="Open the GPU museum, an interactive experience, in a new tab"
             ref={frame}
-            className="absolute inset-x-0 top-0 block h-full bg-black will-change-[clip-path]"
+            className="absolute inset-x-0 top-0 block h-full bg-black"
             style={{ cursor: CURSOR }}
           >
             <video ref={video} poster={MUSEUM.poster} muted loop playsInline preload="none" aria-hidden className="size-full object-cover" />
